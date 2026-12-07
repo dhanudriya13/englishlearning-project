@@ -137,6 +137,8 @@ var ICONS = {
   bulb:'<path d="M32 6a16 16 0 0 1 10 28c-3 3-4 6-4 10H26c0-4-1-7-4-10A16 16 0 0 1 32 6z" fill="#fdf0c8" '+INK+'/>'+
        '<path d="M26 50h12M28 57h8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
   back:'<path d="M40 12L18 32l22 20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  shop:'<path d="M14 22h36l-4 30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z" fill="#f2b300" '+INK+'/>'+
+       '<path d="M24 22v-6a8 8 0 0 1 16 0v6" fill="none" stroke="currentColor" stroke-width="4"/>',
   eye:'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#fff" '+INK+'/>'+
       '<circle cx="32" cy="32" r="7" fill="#4c8df6" '+INK+'/>',
   'eye-off':'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#edf2f6" '+INK+'/>'+
@@ -178,7 +180,7 @@ var LABELS = {
   'check-badge':'tick badge for true', 'x-badge':'cross badge for false',
   close:'close', speaker:'speaker', 'speaker-off':'speaker off', leaf:'calm leaf',
   path:'winding learning path', gear:'settings', retry:'try again', bulb:'hint', back:'back arrow',
-  eye:'eye', 'eye-off':'eye with a slash',
+  eye:'eye', 'eye-off':'eye with a slash', shop:'shopping bag',
   lion:'lion', elephant:'elephant', rabbit:'rabbit'
 };
 
@@ -239,10 +241,22 @@ var FACES = {
         '<path d="M50 76q10 12 20 0z" fill="#243b53" '+INK2+'/>',
   think:DOTS+'<path d="M46 56q6-4 12-1" fill="none" '+INK2+'/><path d="M52 80q8 4 16 0" fill="none" '+INK2+'/>'
 };
-I.mascot = function(mood, size, label){
+/* Cali's store hats — tiny overlays drawn last so they sit on the head */
+var HATS = {
+  party:'<path d="M60 1l15 23H45z" fill="#f286b6" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/>'+
+        '<circle cx="60" cy="4" r="4" fill="#f2b300" stroke="#243b53" stroke-width="3"/>',
+  cap:'<path d="M34 24a26 18 0 0 1 52 0z" fill="#4c8df6" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/>'+
+      '<path d="M84 24h20a4 4 0 0 1 0 7H84z" fill="#2b5fc0" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/>',
+  crown:'<path d="M40 24l2-16 9 8 9-12 9 12 9-8 2 16z" fill="#f2b300" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/>',
+  flower:'<g stroke="#243b53" stroke-width="3">'+
+          '<circle cx="94" cy="16" r="7" fill="#f286b6"/><circle cx="84" cy="10" r="7" fill="#f2b300"/><circle cx="98" cy="6" r="6" fill="#95d5b2"/></g>'
+};
+I.mascot = function(mood, size, label, hatOverride){
   mood = FACES[mood] ? mood : 'idle';
   size = size || 96;
   label = label || 'Cali the calendar friend';
+  var hat = (hatOverride !== undefined && hatOverride !== null) ? hatOverride
+          : ((CAL.state && CAL.state.shop && CAL.state.shop.hat) || 'none');
   var arms = mood === 'cheer'
     ? '<path d="M12 62 L2 44" fill="none" '+INK2+'/><path d="M108 62 L118 44" fill="none" '+INK2+'/>'
     : '<path d="M10 64 l-8 8" fill="none" '+INK2+'/><path d="M110 64 l8 8" fill="none" '+INK2+'/>';
@@ -261,7 +275,8 @@ I.mascot = function(mood, size, label){
       '<ellipse cx="40" cy="116" rx="13" ry="8" fill="#ffffff" '+INK2+'/>'+
       '<ellipse cx="80" cy="116" rx="13" ry="8" fill="#ffffff" '+INK2+'/>';
   return '<svg class="ic ic-cali" viewBox="0 0 120 126" width="'+size+'" height="'+
-         Math.round(size*126/120)+'" role="img" aria-label="'+label+'"><title>'+label+'</title>'+inner+'</svg>';
+         Math.round(size*126/120)+'" role="img" aria-label="'+label+'"><title>'+label+'</title>'+
+         inner+(HATS[hat]||'')+'</svg>';
 };
 CAL.mascot = I.mascot;
 

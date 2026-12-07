@@ -160,6 +160,27 @@ function story(ttl, ico, text, lines, say){
   return {type:'story', ttl:ttl, ico:ico, text:text, lines:lines, say:say||text};
 }
 
+/* ================= STORE: spend stars (voluntary; stars are always
+   re-earnable and nothing is ever taken away) =================
+   Themes reskin accent colors via CSS variables; hats dress up Cali. */
+D.SHOP = {
+  themes:[
+    {id:'classic',   price:0,  nm:['Classic','Klasik'],                 sw:['#3cb878','#4c8df6','#f5fbf7']},
+    {id:'sunset',    price:15, nm:['Sunset','Matahari Terbenam'],       sw:['#ff8f5e','#ffd2a0','#fff8f2']},
+    {id:'ocean',     price:20, nm:['Ocean','Laut'],                     sw:['#2bb3c0','#a8e6f0','#f2fafc']},
+    {id:'bubblegum', price:25, nm:['Bubblegum','Permen Karet'],         sw:['#f286b6','#ffd6e8','#fff5fa']},
+    {id:'forest',    price:30, nm:['Forest','Hutan'],                   sw:['#8fb53f','#d4e8a8','#f6faf0']},
+    {id:'galaxy',    price:40, nm:['Galaxy','Galaksi'],                 sw:['#b8a1fb','#e0d4ff','#f5f3fc']}
+  ],
+  hats:[
+    {id:'none',   price:0,  nm:['No hat','Tanpa topi']},
+    {id:'party',  price:10, nm:['Party Hat','Topi Pesta']},
+    {id:'cap',    price:15, nm:['Baseball Cap','Topi Baseball']},
+    {id:'crown',  price:20, nm:['Crown','Mahkota']},
+    {id:'flower', price:25, nm:['Flower','Bunga']}
+  ]
+};
+
 /* ================= units & lessons (the path) =================
    Node order on the path = unlock order. */
 D.UNITS = [
@@ -329,7 +350,24 @@ D.T = {
   tabLearn:   ['Learn','Belajar'],
   tabQuiz:    ['Quiz','Kuis'],
   tabStickers:['Stickers','Stiker'],
+  tabStore:   ['Store','Toko'],
   tabSettings:['Settings','Pengaturan'],
+  storeNote:  ['Spend stars on themes and hats for Cali. Stars you spend come back as you play — nothing is ever taken away.','Belanjakan bintang untuk tema dan topi Cali. Bintang akan datang lagi saat kamu bermain — tidak ada yang hilang.'],
+  spendable:  ['{a} stars to spend','{a} bintang untuk dipakai'],
+  earnedTotal:['{a} stars earned so far','{a} bintang terkumpul'],
+  shopThemes: ['Themes','Tema'],
+  shopHats:   ['Cali hats','Topi Cali'],
+  buy:        ['Buy','Beli'],
+  use:        ['Use','Pakai'],
+  inUse:      ['In use','Dipakai'],
+  ownedLbl:   ['Owned','Dimiliki'],
+  free:       ['Free','Gratis'],
+  buyQ:       ['Buy {n} for {p} stars?','Beli {n} seharga {p} bintang?'],
+  buyNote:    ['You will have {a} stars left. You can use it any time, for free.','Sisa {a} bintang. Bisa dipakai kapan saja, gratis.'],
+  buyOk:      ['Buy for {p} stars','Beli {p} bintang'],
+  cancelBtn:  ['Not now','Nanti saja'],
+  boughtIt:   ['{n} is yours!','{n} milikmu!'],
+  notEnough:  ['You have {a} stars. Keep collecting — nothing is lost!','Kamu punya {a} bintang. Terus kumpulkan — tidak ada yang hilang!'],
   learnNote:  ['Read and listen first. No stars, no rush — the quiz is here when you feel ready.','Baca dan dengar dulu. Tidak ada bintang, tidak perlu buru-buru — kuisnya ada di sini saat kamu siap.'],
   allTopics:  ['All topics','Semua materi'],
   back:       ['Back','Kembali'],

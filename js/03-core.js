@@ -7,7 +7,7 @@ var D = CAL.D;
 
 /* Mutable shared objects (never reassigned, only mutated) */
 CAL.ui    = { sound:true, calm:false, lang:0, profile:0, unlockAll:false, voice:'', showTr:true };
-CAL.state = { stars:0, daysPlayed:0, lastDay:'', lessons:{} };
+CAL.state = { stars:0, daysPlayed:0, lastDay:'', lessons:{}, earned:0, shop:{owned:{}, theme:'classic', hat:'none'} };
 CAL.vars  = { app:null, tab:'learn', resetArmed:false };
 
 var h = CAL.h = {};
@@ -82,12 +82,20 @@ function blankLessons(){ var o={}; D.ORDER.forEach(function(id){ o[id]={stars:0,
 h.loadState = function(){
   var st = CAL.state;
   st.stars = 0; st.daysPlayed = 0; st.lastDay = ''; st.lessons = blankLessons();
+  st.earned = 0; st.shop = {owned:{}, theme:'classic', hat:'none'};
   try {
     var raw = localStorage.getItem(h.storeKey());
     if (raw){
       var s = JSON.parse(raw);
       if (s && typeof s === 'object'){
         if (typeof s.stars === 'number' && isFinite(s.stars) && s.stars >= 0) st.stars = Math.floor(s.stars);
+        if (typeof s.earned === 'number' && isFinite(s.earned) && s.earned >= 0) st.earned = Math.floor(s.earned);
+        else st.earned = st.stars;   /* pre-store saves: assume none spent */
+        if (s.shop && typeof s.shop === 'object'){
+          if (s.shop.owned && typeof s.shop.owned === 'object') st.shop.owned = s.shop.owned;
+          if (typeof s.shop.theme === 'string') st.shop.theme = s.shop.theme;
+          if (typeof s.shop.hat  === 'string') st.shop.hat  = s.shop.hat;
+        }
         if (typeof s.daysPlayed === 'number' && isFinite(s.daysPlayed) && s.daysPlayed > 0) st.daysPlayed = Math.floor(s.daysPlayed);
         if (typeof s.lastDay === 'string') st.lastDay = s.lastDay;
         if (s.lessons && typeof s.lessons === 'object'){
@@ -122,7 +130,7 @@ h.saveState = function(){
   try { localStorage.setItem(h.storeKey(), JSON.stringify(CAL.state)); }
   catch(e){ /* ignore */ }
 };
-h.addStars = function(n){ CAL.state.stars += n; h.saveState(); if (CAL.shell) CAL.shell.updateBar(); };
+h.addStars = function(n){ CAL.state.stars += n; CAL.state.earned += n; h.saveState(); if (CAL.shell) CAL.shell.updateBar(); };
 h.lessonDone = function(id){ return CAL.state.lessons[id] && CAL.state.lessons[id].plays > 0; };
 h.unitOf = function(id){
   var u = null;

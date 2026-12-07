@@ -8,7 +8,11 @@ sounds. No hearts, no timers, no failure screens, no competition.
 
 ## Structure
 
-Navigation: **Learn** (study material, no stars) · **Quiz** (the lesson path) · **Stickers** · **Settings**.
+Navigation: **Learn** (study material, no stars) · **Quiz** (the lesson path) · **Stickers** · **Store** · **Settings**.
+
+Store: children spend stars on 5 color themes and 4 hats for Cali. Spending is always a
+confirmed, deliberate choice; stars are re-earnable by replaying; owned items re-equip for
+free forever; "not enough stars" is a gentle nudge — nothing is ever taken away or lost.
 
 ```
 index.html          dev entry: shell markup + links to css/ and js/ (works via file:// or any static server)
@@ -27,6 +31,7 @@ js/08-rewards.js    sticker book
 js/09-settings.js   profiles, sound/calm/language, voice picker, teacher "unlock all", reset
 js/10-birthday.js   My Birthday activity
 js/11-learn.js      Learn tab: unscored study cards (PRD §4.3) with a "Try the quiz" bridge
+js/12-store.js      Store: spend stars on color themes and Cali hats (voluntary, nothing lost)
 js/99-app.js        boot
 build.js            zero-dependency bundler → dist/index.html
 qa/                 Playwright checks (see below)
@@ -52,7 +57,7 @@ everything else works.
 ## Save data (localStorage, wrapped in try/catch — the app works without it)
 
 - `cal` / `cal_p2` / `cal_p3` — per-profile progress:
-  `{stars, daysPlayed, lastDay, lessons:{id:{stars, plays}}}`
+  `{stars, earned, daysPlayed, lastDay, lessons:{id:{stars, plays}}, shop:{owned, theme, hat}}`
   (the old `{done, play}` shape is migrated automatically; stars carry over)
 - `cal_prefs` — `{sound, calm, lang, profile, unlockAll}`
 

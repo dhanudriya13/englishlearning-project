@@ -125,7 +125,10 @@ settings.render = function(){
       return;
     }
     CAL.vars.resetArmed = false;
-    CAL.state.stars = 0; CAL.state.lessons = (function(){ var o={}; D.ORDER.forEach(function(id){ o[id]={stars:0,plays:0}; }); return o; })();
+    CAL.state.stars = 0; CAL.state.earned = 0;
+    CAL.state.lessons = (function(){ var o={}; D.ORDER.forEach(function(id){ o[id]={stars:0,plays:0}; }); return o; })();
+    CAL.state.shop = {owned:{}, theme:'classic', hat:'none'};
+    CAL.store.apply();
     /* days played stays: we never punish or erase history */
     try { localStorage.removeItem(h.storeKey()); } catch(e){}
     h.saveState();

@@ -32,6 +32,7 @@ var TABS = [
   {id:'learn',    ico:'book',  lbl:function(){ return h.t('tabLearn'); }},
   {id:'quiz',     ico:'path',  lbl:function(){ return h.t('tabQuiz'); }},
   {id:'stickers', ico:'star',  lbl:function(){ return h.t('tabStickers'); }},
+  {id:'store',    ico:'shop',  lbl:function(){ return h.t('tabStore'); }},
   {id:'settings', ico:'gear',  lbl:function(){ return h.t('tabSettings'); }}
 ];
 function tabHtml(t, mobile){
@@ -55,6 +56,7 @@ shell.go = function(tab){
   CAL.vars.tab = tab;
   var fn = tab==='quiz'     ? (CAL.path && CAL.path.render)
         :  tab==='stickers' ? (CAL.rewards && CAL.rewards.render)
+        :  tab==='store'    ? (CAL.store && CAL.store.render)
         :  tab==='settings' ? (CAL.settings && CAL.settings.render)
         :  (CAL.learn && CAL.learn.render);
   if (fn) fn();

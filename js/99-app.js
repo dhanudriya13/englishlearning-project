@@ -6,7 +6,8 @@ var h = CAL.h, shell = CAL.shell;
 CAL.vars.app = h.$('app');
 
 h.loadPrefs();      /* sound / calm / language / profile / teacher unlock */
-h.loadState();      /* stars, lesson progress, days-played counter */
+h.loadState();      /* stars, lesson progress, days-played counter, store */
+CAL.store.apply();  /* bought theme before body paints */
 shell.updateBar();
 shell.wire();
 shell.go('learn');

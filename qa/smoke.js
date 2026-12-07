@@ -81,7 +81,7 @@ async function run(){
   await page.waitForTimeout(600);
 
   /* --- Learn tab (default) --- */
-  ok(await page.locator('#tabbar .tab').count() === 4, 'four tabs in navbar');
+  ok(await page.locator('#tabbar .tab').count() === 5, 'five tabs in navbar');
   ok(await page.locator('.ltile').count() === 6, 'six learn topics listed');
   await page.click('.ltile');
   await page.waitForSelector('.card .word');
@@ -154,19 +154,60 @@ async function run(){
   ok(topStars > 0, 'stars persisted in state (' + topStars + ')');
   await page.screenshot({ path: OUT + '/04-path-after-360.png' });
 
-  /* stickers + settings tabs */
+  /* stickers tab */
   await page.click('#tabbar .tab:nth-child(3)');
   ok(await page.locator('.stcard.won').count() === 1, 'one sticker earned');
   await page.screenshot({ path: OUT + '/05-stickers-360.png' });
+
+  /* store tab */
   await page.click('#tabbar .tab:nth-child(4)');
+  await page.waitForTimeout(200);
+  ok(await page.locator('.shopcard').count() === 11, 'store shows 6 themes + 5 hats');
+  /* too expensive right now (11 stars < 15): gentle toast, no modal, no charge */
+  const starsBefore = await page.evaluate(() => CAL.state.stars);
+  await page.click('[data-buy-theme="sunset"]');
+  await page.waitForTimeout(150);
+  ok(await page.locator('#toast').count() === 1 && await page.locator('.modal-dim').count() === 0,
+     'not-enough-stars is a gentle toast, no purchase');
+  ok(await page.evaluate(() => CAL.state.stars) === starsBefore, 'stars untouched by failed buy');
+  /* grant stars, buy sunset theme */
+  await page.evaluate(() => { CAL.state.stars = 100; CAL.store.render(); });
+  await page.click('[data-buy-theme="sunset"]');
+  await page.waitForSelector('.modal-dim');
+  await page.screenshot({ path: OUT + '/07-buy-confirm-360.png' });
+  await page.click('#mcOk');
+  await page.waitForTimeout(250);
+  ok(await page.evaluate(() => document.body.classList.contains('theme-sunset')), 'sunset theme applied after purchase');
+  ok(await page.evaluate(() => CAL.state.stars === 85 && CAL.state.earned === 11),
+     'balance debited by price; earned only counts real play');
+  /* buy a crown hat */
+  await page.click('[data-buy-hat="crown"]');
+  await page.waitForSelector('.modal-dim');
+  await page.click('#mcOk');
+  await page.waitForTimeout(250);
+  ok(await page.evaluate(() => CAL.state.shop.hat === 'crown'), 'crown equipped after buy');
+  await page.screenshot({ path: OUT + '/08-store-360.png' });
+  /* re-equip classic theme for free */
+  await page.click('[data-equip-theme="classic"]');
+  await page.waitForTimeout(200);
+  ok(await page.evaluate(() => !document.body.classList.contains('theme-sunset') && CAL.state.stars === 65),
+     'owned items re-equip free; balance unchanged');
+  /* theme persists across reload: re-equip sunset, then reload */
+  await page.click('[data-equip-theme="sunset"]');
+  await page.waitForTimeout(200);
+
+  /* settings tab */
+  await page.click('#tabbar .tab:nth-child(5)');
   ok(await page.locator('#setUnlock').count() === 1, 'teacher unlock switch present');
   await page.screenshot({ path: OUT + '/06-settings-360.png' });
 
   /* persistence across reload */
+  const starsNow = await page.evaluate(() => CAL.state.stars);
   await page.reload();
   await page.waitForTimeout(400);
   const after = await page.evaluate(() => CAL.state.stars);
-  ok(after === topStars, 'stars survive reload');
+  ok(after === starsNow, 'stars survive reload (' + after + ')');
+  ok(await page.evaluate(() => document.body.classList.contains('theme-sunset')), 'bought theme survives reload');
   await ctx.close();
 
   /* ============ PHASE 2: 1280px + keyboard-only ============ */
@@ -178,7 +219,7 @@ async function run(){
   await page.goto(URL);
   await page.waitForTimeout(500);
 
-  ok(await page.locator('#sidebar .tab').count() === 4, 'sidebar nav at 1280px');
+  ok(await page.locator('#sidebar .tab').count() === 5, 'sidebar nav at 1280px');
   await page.click('#sidebar .tab:nth-child(2)');   /* Quiz */
   await page.waitForTimeout(200);
   await page.screenshot({ path: OUT + '/10-home-1280.png' });

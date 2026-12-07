@@ -19,6 +19,11 @@
   --line:rgba(36,59,83,.22);
   --focus:#2b5fc0;
 
+  /* store themes override these three + --bg/--paper-2/--blue family;
+     semantic feedback colors (green correct, orange try-again, gold stars)
+     stay constant so their meaning never changes */
+  --accent:var(--green); --accent-d:var(--green-d); --accent-t:var(--green-t);
+
   /* shape — chunky 3D */
   --r:16px;               /* corner radius */
   --r-lg:22px;
@@ -83,3 +88,15 @@ noscript p{
   background:var(--gold-t);border:var(--bw) solid var(--ink);border-radius:14px;
   padding:12px;font-weight:700;margin-top:14px;
 }
+
+/* ---------- store themes (bought in the Store; light tints keep AA) ---------- */
+body.theme-sunset   {--bg:#fff8f2; --paper-2:#ffeede; --accent:#ff8f5e; --accent-d:#c85f2e; --accent-t:#ffe7d6;
+                     --blue:#ff8f5e; --blue-d:#c85f2e; --blue-t:#ffe7d6}
+body.theme-ocean    {--bg:#f2fafc; --paper-2:#d8eff4; --accent:#2bb3c0; --accent-d:#1a8590; --accent-t:#d5f2f6;
+                     --blue:#2bb3c0; --blue-d:#1a8590; --blue-t:#d9f2f7}
+body.theme-bubblegum{--bg:#fff5fa; --paper-2:#fde6f1; --accent:#f286b6; --accent-d:#c2407c; --accent-t:#ffe3f0;
+                     --blue:#f286b6; --blue-d:#c2407c; --blue-t:#ffe3f0}
+body.theme-forest   {--bg:#f6faf0; --paper-2:#e9f2d8; --accent:#8fb53f; --accent-d:#5c7a1e; --accent-t:#eef5d9;
+                     --blue:#8fb53f; --blue-d:#5c7a1e; --blue-t:#eef5d9}
+body.theme-galaxy   {--bg:#f5f3fc; --paper-2:#e8e2f8; --accent:#b8a1fb; --accent-d:#6d4fc4; --accent-t:#ece6ff;
+                     --blue:#b8a1fb; --blue-d:#6d4fc4; --blue-t:#ece6ff}
