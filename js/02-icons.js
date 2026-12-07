@@ -1,7 +1,7 @@
-/* 02-icons.js — inline SVG pictogram set (replaces emoji as the main illustrations).
-   Style rules: 64x64 viewBox, 4px round ink strokes, max two pastel fills,
-   one clear concept per symbol — modeled on AAC/PECS pictogram practice.
-   CAL.ico(key, size, hide): hide=true strips the label (use next to duplicate text). */
+/* 02-icons.js — inline SVG pictograms + the mascot "Cali".
+   Style rules: 64x64 viewBox, 4px round ink strokes, max two fills,
+   one clear concept per symbol (AAC/PECS practice). No Duolingo assets.
+   CAL.ico(key,size,hide) / CAL.mascot(mood,size,label) */
 (function(CAL){
 'use strict';
 var I = CAL.I = {};
@@ -19,7 +19,7 @@ var INK = 'stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-
 
 var ICONS = {
   /* days — Indonesian weekday symbols: Minggu=sun, Senin=moon, Selasa=fire,
-     Rabu=water, Kamis=thunder, Jumat=iron, Saturday=earth */
+     Rabu=water, Kamis=thunder, Jumat=iron, Sabtu=earth */
   sun:'<circle cx="32" cy="32" r="13" fill="#ffd43b" '+INK+'/>'+
       '<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">'+
       '<path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/></g>',
@@ -80,37 +80,25 @@ var ICONS = {
            '<path d="M8 24h48" fill="none" stroke="currentColor" stroke-width="4"/>'+
            '<path d="M20 6v10M44 6v10" fill="none" stroke="currentColor" stroke-width="4"/>'+
            '<g fill="#4dabf7"><circle cx="20" cy="34" r="3"/><circle cx="32" cy="34" r="3"/><circle cx="44" cy="34" r="3"/><circle cx="20" cy="46" r="3"/><circle cx="32" cy="46" r="3"/></g>'+
-           '<circle cx="44" cy="46" r="4.5" fill="#ff6b6b"/>',
-  sprout:'<path d="M32 58V28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'+
-         '<path d="M32 40c-9 0-14-5-15-14 9-1 14 4 15 14z" fill="#69db7c" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'+
-         '<path d="M32 34c9 0 14-5 15-14-9-1-14 4-15 14z" fill="#95d5b2" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+           '<circle cx="44" cy="46" r="4.5" fill="#ff9f43"/>',
+
+  /* lessons, tabs & UI */
+  badge1:'<rect x="6" y="16" width="52" height="32" rx="8" fill="#a5d8ff" '+INK+'/>'+
+         '<text x="32" y="39" font-size="19" text-anchor="middle" fill="#243b53" stroke="none" font-family="Fredoka,sans-serif" font-weight="700">1-10</text>',
+  badge2:'<rect x="6" y="16" width="52" height="32" rx="8" fill="#99e9f2" '+INK+'/>'+
+         '<text x="32" y="39" font-size="17" text-anchor="middle" fill="#243b53" stroke="none" font-family="Fredoka,sans-serif" font-weight="700">11-20</text>',
+  badge3:'<rect x="6" y="16" width="52" height="32" rx="8" fill="#d0bfff" '+INK+'/>'+
+         '<text x="32" y="39" font-size="17" text-anchor="middle" fill="#243b53" stroke="none" font-family="Fredoka,sans-serif" font-weight="700">21-31</text>',
   flower:'<g fill="#ff8fab" stroke="currentColor" stroke-width="3">'+
       '<circle cx="32" cy="16" r="7"/><circle cx="45" cy="24" r="7"/><circle cx="40" cy="39" r="7"/><circle cx="24" cy="39" r="7"/><circle cx="19" cy="24" r="7"/></g>'+
       '<circle cx="32" cy="28" r="6" fill="#ffd43b" '+INK+'/>'+
       '<path d="M32 35v23M32 48c6 0 9-3 10-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
-
-  /* lessons & games */
-  badge1:'<rect x="6" y="16" width="52" height="32" rx="8" fill="#a5d8ff" '+INK+'/>'+
-         '<text x="32" y="39" font-size="19" text-anchor="middle" fill="#17324d" stroke="none" font-family="Fredoka,sans-serif" font-weight="700">1-10</text>',
-  badge2:'<rect x="6" y="16" width="52" height="32" rx="8" fill="#99e9f2" '+INK+'/>'+
-         '<text x="32" y="39" font-size="17" text-anchor="middle" fill="#17324d" stroke="none" font-family="Fredoka,sans-serif" font-weight="700">11-20</text>',
-  badge3:'<rect x="6" y="16" width="52" height="32" rx="8" fill="#d0bfff" '+INK+'/>'+
-         '<text x="32" y="39" font-size="17" text-anchor="middle" fill="#17324d" stroke="none" font-family="Fredoka,sans-serif" font-weight="700">21-31</text>',
-  ladder:'<g fill="none" stroke="#ff922b" stroke-width="6" stroke-linecap="round"><path d="M20 4v56M44 4v56"/></g>'+
-         '<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M20 14h24M20 26h24M20 38h24M20 50h24"/></g>',
-  train:'<rect x="8" y="20" width="26" height="18" rx="4" fill="#4dabf7" '+INK+'/>'+
-        '<path d="M34 38V26h14l6 7v5z" fill="#74c0fc" '+INK+'/>'+
-        '<rect x="13" y="25" width="12" height="8" rx="2" fill="#d0ebff" stroke="currentColor" stroke-width="3"/>'+
-        '<circle cx="18" cy="45" r="6" fill="#fff" '+INK+'/>'+
-        '<circle cx="44" cy="45" r="6" fill="#fff" '+INK+'/>'+
-        '<circle cx="50" cy="12" r="4" fill="#e9ecef" stroke="currentColor" stroke-width="3"/>',
-  lock:'<rect x="14" y="28" width="36" height="26" rx="6" fill="#ffd43b" '+INK+'/>'+
+  lock:'<rect x="14" y="28" width="36" height="26" rx="6" fill="#c3d0dc" '+INK+'/>'+
        '<path d="M22 28v-6a10 10 0 0 1 20 0v6" fill="none" stroke="currentColor" stroke-width="4"/>'+
        '<circle cx="32" cy="39" r="4" fill="currentColor"/><path d="M32 42v6" fill="none" stroke="currentColor" stroke-width="4"/>',
   'lock-open':'<rect x="14" y="28" width="36" height="26" rx="6" fill="#ffd43b" '+INK+'/>'+
        '<path d="M22 28v-6a10 10 0 0 1 20-4" fill="none" stroke="currentColor" stroke-width="4"/>'+
-       '<circle cx="32" cy="39" r="4" fill="currentColor"/><path d="M32 42v6" fill="none" stroke="currentColor" stroke-width="4"/>'+
-       '<path d="M48 8l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#69db7c" stroke="none"/>',
+       '<circle cx="32" cy="39" r="4" fill="currentColor"/><path d="M32 42v6" fill="none" stroke="currentColor" stroke-width="4"/>',
   cake:'<path d="M12 32h40v12a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#ffc9c9" '+INK+'/>'+
        '<rect x="16" y="20" width="32" height="12" rx="3" fill="#fff0f6" '+INK+'/>'+
        '<path d="M32 20v-7" fill="none" stroke="currentColor" stroke-width="4"/>'+
@@ -125,6 +113,35 @@ var ICONS = {
   onin:'<rect x="12" y="32" width="40" height="24" rx="5" fill="#d0bfff" '+INK+'/>'+
        '<path d="M32 48s-8-4.5-8-9.5a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 9.5-8 10.5z" fill="#ff8fab" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'+
        '<path d="M32 8l3.5 7 7.5 1-5.5 5.4 1.3 7.6L32 25l-6.8 4 1.3-7.6L21 16l7.5-1z" fill="#ffd43b" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+  star:'<path d="M32 5l8 17 19 2.5-14 13 4 19-17-9.5L15 56.5l-4-19 14-13 19-2.5z" fill="#f2b300" '+INK+'/>',
+  'star-soft':'<path d="M32 5l8 17 19 2.5-14 13 4 19-17-9.5L15 56.5l-4-19 14-13 19-2.5z" fill="#edf2f6" '+INK+'/>',
+  check:'<path d="M12 34l13 13L52 19" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
+  'check-badge':'<circle cx="32" cy="32" r="24" fill="#dbf3e4" '+INK+'/>'+
+                '<path d="M20 33l8 9 16-19" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  'x-badge':'<circle cx="32" cy="32" r="24" fill="#edf2f6" '+INK+'/>'+
+            '<path d="M23 23l18 18M41 23L23 41" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+  close:'<path d="M16 16l32 32M48 16L16 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+  speaker:'<path d="M14 24h10l14-12v40L24 40H14z" fill="#a5d8ff" '+INK+'/>'+
+          '<path d="M46 20a14 14 0 0 1 0 24M52 12a24 24 0 0 1 0 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  'speaker-off':'<path d="M14 24h10l14-12v40L24 40H14z" fill="#edf2f6" '+INK+'/>'+
+          '<path d="M46 24l12 14M58 24L46 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  leaf:'<path d="M32 58C18 50 14 34 18 14c20-4 36 0 38 14 2 16-8 26-24 30z" fill="#95d5b2" '+INK+'/>'+
+       '<path d="M34 52c-6-10-8-20-6-32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  path:'<path d="M14 58c14-6 6-18 20-22s14-16 16-26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>'+
+       '<circle cx="14" cy="58" r="6" fill="#3cb878" '+INK+'/><circle cx="50" cy="10" r="6" fill="#f2b300" '+INK+'/>',
+  gear:'<circle cx="32" cy="32" r="10" fill="#edf2f6" '+INK+'/>'+
+       '<g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">'+
+       '<path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/></g>',
+  retry:'<path d="M48 26a17 17 0 1 1-5-13" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>'+
+        '<path d="M47 6l2 10-10 2" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  bulb:'<path d="M32 6a16 16 0 0 1 10 28c-3 3-4 6-4 10H26c0-4-1-7-4-10A16 16 0 0 1 32 6z" fill="#fdf0c8" '+INK+'/>'+
+       '<path d="M26 50h12M28 57h8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  back:'<path d="M40 12L18 32l22 20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  eye:'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#fff" '+INK+'/>'+
+      '<circle cx="32" cy="32" r="7" fill="#4c8df6" '+INK+'/>',
+  'eye-off':'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#edf2f6" '+INK+'/>'+
+      '<circle cx="32" cy="32" r="7" fill="#c3d0dc" '+INK+'/>'+
+      '<path d="M12 12l40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
 
   /* profiles */
   lion:'<g fill="#e8890c" stroke="currentColor" stroke-width="3">'+
@@ -153,19 +170,99 @@ var LABELS = {
   iron:'metal nut', earth:'planet earth',
   fireworks:'fireworks', heart:'heart', tulip:'tulip', rain:'rain cloud', hibiscus:'hibiscus flower',
   sun2:'big sun', melon:'watermelon slice', kite:'kite', book:'open book', pumpkin:'pumpkin',
-  turkey:'turkey', gift:'gift box', calendar:'calendar', sprout:'sprout', flower:'flower',
+  turkey:'turkey', gift:'gift box', calendar:'calendar', flower:'flower',
   badge1:'numbers one to ten', badge2:'numbers eleven to twenty', badge3:'numbers twenty-one to thirty-one',
-  ladder:'ladder', train:'train', lock:'closed lock', 'lock-open':'open lock', cake:'birthday cake',
+  lock:'closed lock', 'lock-open':'open lock', cake:'birthday cake',
   balloon:'balloon', tap:'calendar with pointer', onin:'box with heart inside and star on top',
+  star:'star', 'star-soft':'empty star', check:'check mark',
+  'check-badge':'tick badge for true', 'x-badge':'cross badge for false',
+  close:'close', speaker:'speaker', 'speaker-off':'speaker off', leaf:'calm leaf',
+  path:'winding learning path', gear:'settings', retry:'try again', bulb:'hint', back:'back arrow',
+  eye:'eye', 'eye-off':'eye with a slash',
   lion:'lion', elephant:'elephant', rabbit:'rabbit'
 };
 
 I.get = function(key, size, hide){
   size = size || 40;
   var inner = ICONS[key];
-  if (!inner) return '<span aria-hidden="true">❔</span>';
+  if (!inner) return '<span aria-hidden="true">?</span>';
   return P(inner, LABELS[key] || key, size, !!hide, key);
 };
 CAL.ico = I.get;
+
+/* a number inside a friendly shape — one shape per card so children
+   remember "the 11th lives in the star", not just a bare numeral */
+I.numBadge = function(shapeIdx, n, suffix, size, fill){
+  var F = fill || '#e0efff';
+  var T = '<text x="32" y="__TY" font-size="__FS" text-anchor="middle" fill="#243b53" stroke="none" font-family="Fredoka,sans-serif" font-weight="700">'+n+'<tspan font-size="0.55em" dy="-0.6em">'+suffix+'</tspan></text>';
+  var s = SHAPES[shapeIdx % SHAPES.length];
+  var inner = s.p.split('__F').join(F) + T.split('__TY').join(String(s.ty)).split('__FS').join(String(s.fs));
+  var label = 'the number ' + n + suffix;
+  return '<svg class="ic ic-nbadge" viewBox="0 0 64 64" width="'+size+'" height="'+size+
+         '" role="img" aria-label="'+label+'"><title>'+label+'</title>'+inner+'</svg>';
+};
+CAL.numBadge = I.numBadge;
+
+var SHAPES = [
+  /* circle */
+  {p:'<circle cx="32" cy="32" r="25" fill="__F" '+INK+'/>', ty:39, fs:20},
+  /* star */
+  {p:'<path d="M32 6l7.6 15.3 16.8 2.4-12.2 11.9 2.9 16.8L32 46l-15.1 6.4 2.9-16.8L7.6 23.7l16.8-2.4z" fill="__F" '+INK+'/>', ty:37, fs:17},
+  /* heart */
+  {p:'<path d="M32 54S11 41 11 26a10.5 10.5 0 0 1 21-4 10.5 10.5 0 0 1 21 4c0 15-21 28-21 28z" fill="__F" '+INK+'/>', ty:38, fs:17},
+  /* balloon */
+  {p:'<ellipse cx="32" cy="27" rx="18" ry="21" fill="__F" '+INK+'/>'+
+     '<path d="M29 48l3 4 3-4z" fill="__F" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>', ty:34, fs:18},
+  /* cloud */
+  {p:'<path d="M17 42h30a9 9 0 0 0 1-18 13 13 0 0 0-25-2 8 8 0 0 0-6 20z" fill="__F" '+INK+'/>', ty:38, fs:17},
+  /* sun */
+  {p:'<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">'+
+     '<path d="M32 4v7M32 53v7M4 32h7M53 32h7M12 12l5 5M47 47l5 5M52 12l-5 5M17 47l-5 5"/></g>'+
+     '<circle cx="32" cy="32" r="17" fill="__F" '+INK+'/>', ty:38, fs:17},
+  /* kite */
+  {p:'<path d="M32 5l18 19-18 23L14 24z" fill="__F" '+INK+'/>'+
+     '<path d="M32 5v42M14 24h36" fill="none" stroke="currentColor" stroke-width="3"/>', ty:31, fs:15},
+  /* flower */
+  {p:'<g fill="__F" stroke="currentColor" stroke-width="3">'+
+     '<circle cx="32" cy="13" r="8"/><circle cx="48" cy="24" r="8"/><circle cx="42" cy="43" r="8"/>'+
+     '<circle cx="22" cy="43" r="8"/><circle cx="16" cy="24" r="8"/></g>'+
+     '<circle cx="32" cy="29" r="14" fill="#ffffff" '+INK+'/>', ty:35, fs:16}
+];
+
+/* ---------- Cali: our original calendar mascot (no owl, no Duolingo) ---------- */
+var INK2 = 'stroke="#243b53" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+var DOTS = '<circle cx="44" cy="63" r="4.5" fill="#243b53"/><circle cx="76" cy="63" r="4.5" fill="#243b53"/>';
+/* each mood = complete face: eyes + mouth */
+var FACES = {
+  idle: DOTS+'<path d="M48 76q12 10 24 0" fill="none" '+INK2+'/>',
+  cheer:'<path d="M39 64q5-7 10 0" fill="none" '+INK2+'/><path d="M71 64q5-7 10 0" fill="none" '+INK2+'/>'+
+        '<path d="M50 76q10 12 20 0z" fill="#243b53" '+INK2+'/>',
+  think:DOTS+'<path d="M46 56q6-4 12-1" fill="none" '+INK2+'/><path d="M52 80q8 4 16 0" fill="none" '+INK2+'/>'
+};
+I.mascot = function(mood, size, label){
+  mood = FACES[mood] ? mood : 'idle';
+  size = size || 96;
+  label = label || 'Cali the calendar friend';
+  var arms = mood === 'cheer'
+    ? '<path d="M12 62 L2 44" fill="none" '+INK2+'/><path d="M108 62 L118 44" fill="none" '+INK2+'/>'
+    : '<path d="M10 64 l-8 8" fill="none" '+INK2+'/><path d="M110 64 l8 8" fill="none" '+INK2+'/>';
+  var inner =
+      '<rect x="28" y="8" width="10" height="20" rx="5" fill="#c3d0dc" '+INK2+'/>'+
+      '<rect x="82" y="8" width="10" height="20" rx="5" fill="#c3d0dc" '+INK2+'/>'+
+      '<rect x="10" y="22" width="100" height="86" rx="16" fill="#ffffff" '+INK2+'/>'+
+      '<path d="M26 22h68a16 16 0 0 1 16 16H10a16 16 0 0 1 16-16z" fill="#3cb878" '+INK2+'/>'+
+      '<ellipse cx="38" cy="75" rx="6" ry="4" fill="#ffc9c9" stroke="none" opacity=".9"/>'+
+      '<ellipse cx="82" cy="75" rx="6" ry="4" fill="#ffc9c9" stroke="none" opacity=".9"/>'+
+      FACES[mood]+
+      '<g fill="#edf2f6" stroke="#9fb0c0" stroke-width="3">'+
+      '<circle cx="30" cy="96" r="4"/><circle cx="46" cy="96" r="4"/><circle cx="74" cy="96" r="4"/><circle cx="90" cy="96" r="4"/></g>'+
+      '<circle cx="60" cy="96" r="6" fill="#f2b300" stroke="#243b53" stroke-width="3"/>'+
+      arms+
+      '<ellipse cx="40" cy="116" rx="13" ry="8" fill="#ffffff" '+INK2+'/>'+
+      '<ellipse cx="80" cy="116" rx="13" ry="8" fill="#ffffff" '+INK2+'/>';
+  return '<svg class="ic ic-cali" viewBox="0 0 120 126" width="'+size+'" height="'+
+         Math.round(size*126/120)+'" role="img" aria-label="'+label+'"><title>'+label+'</title>'+inner+'</svg>';
+};
+CAL.mascot = I.mascot;
 
 })(window.CAL);

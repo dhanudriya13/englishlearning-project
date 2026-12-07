@@ -3,39 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Calendar Adventure</title>
+<title>Cali's Calendar Club</title>
+<meta name="description" content="Learn English ordinals, days and months with Cali — a calm, no-pressure lesson path for young learners.">
+<meta name="theme-color" content="#3cb878">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/screens.css">
-<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/10-base.css">
+<link rel="stylesheet" href="css/20-ui.css">
+<link rel="stylesheet" href="css/30-screens.css">
+<link rel="stylesheet" href="css/40-fx.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="inner">
-    <button class="btn" id="navMap" type="button">🗺️ Map</button>
-    <span class="pill" id="starPill" aria-live="polite">⭐ <span id="starCount">0</span>&nbsp;<span id="starWord">stars</span></span>
-    <span class="spacer"></span>
-    <button class="btn" id="navLang" type="button">🇮🇩 Bahasa</button>
-    <button class="btn" id="navSound" type="button" aria-pressed="true">🔊 Sound: On</button>
-    <button class="btn" id="navCalm" type="button" aria-pressed="false">🌿 Calm: Off</button>
+<a class="skip-link" href="#app">Skip to content</a>
+
+<header id="topbar">
+  <div class="tb-in">
+    <button class="brand" id="brandHome" type="button" aria-label="Calendar Club home">
+      <span class="brand-cali" id="brandCali" aria-hidden="true"></span>
+      <span class="brand-name">Calendar Club</span>
+    </button>
+    <span class="pill gold" id="starPill" aria-live="polite"></span>
+    <span class="pill soft" id="dayPill" aria-live="polite"></span>
+    <span class="tb-spacer"></span>
+    <button class="chip" id="btnSound" type="button" aria-pressed="true"></button>
+    <button class="chip" id="btnLang"  type="button"></button>
+    <button class="chip" id="btnCalm"  type="button" aria-pressed="false"></button>
   </div>
 </header>
 
-<noscript><div class="wrap"><p>My Calendar Adventure needs JavaScript. Please ask a grown-up to turn it on.</p></div></noscript>
+<div id="layout">
+  <nav id="sidebar" aria-label="Main menu"></nav>
+  <main id="app" class="wrap" tabindex="-1"></main>
+</div>
 
-<main id="app" class="wrap"></main>
+<nav id="tabbar" aria-label="Main menu"></nav>
 
-<script src="js/01-data.js"></script>
+<!-- full-screen lesson focus mode -->
+<div id="player" role="dialog" aria-modal="true" aria-label="Lesson" hidden></div>
+
+<!-- confirmation dialogs (leave lesson, reset) -->
+<div id="modalRoot"></div>
+
+<!-- polite announcements: toasts, lesson events -->
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<noscript><div class="wrap"><p>Cali's Calendar Club needs JavaScript. Please ask a grown-up to turn it on.</p></div></noscript>
+
+<script src="js/01-content.js"></script>
 <script src="js/02-icons.js"></script>
 <script src="js/03-core.js"></script>
-<script src="js/04-fx.js"></script>
-<script src="js/05-home.js"></script>
-<script src="js/06-learn.js"></script>
-<script src="js/07-games.js"></script>
-<script src="js/08-birthday.js"></script>
-<script src="js/09-app.js"></script>
+<script src="js/04-shell.js"></script>
+<script src="js/05-path.js"></script>
+<script src="js/06-lesson.js"></script>
+<script src="js/07-exercises.js"></script>
+<script src="js/08-rewards.js"></script>
+<script src="js/09-settings.js"></script>
+<script src="js/10-birthday.js"></script>
+<script src="js/11-learn.js"></script>
+<script src="js/99-app.js"></script>
 </body>
 </html>

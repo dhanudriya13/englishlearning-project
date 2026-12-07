@@ -1,0 +1,249 @@
+/* QA smoke test: boots the app in Playwright Firefox, plays a full lesson,
+   checks console errors, overflow, keyboard flow, persistence, calm mode.
+   Run:  python3 -m http.server 8901 &   then   node qa/smoke.js */
+const { firefox } = require('playwright');
+const fs = require('fs');
+
+const URL = 'http://127.0.0.1:8901/index.html';
+const OUT = __dirname + '/shots'; fs.mkdirSync(OUT, { recursive: true });
+
+let failures = [];
+function ok(cond, label){
+  console.log((cond ? 'PASS  ' : 'FAIL  ') + label);
+  if (!cond) failures.push(label);
+}
+
+/* helper: answer the current step correctly using CAL.lesson._debug */
+async function answerCurrent(page, { wrong = false } = {}){
+  return page.evaluate(({ wrong }) => {
+    const run = CAL.lesson._debug();
+    if (!run) return 'closed';
+    const ex = run.queue[0].ex;
+    const q = document.getElementById('plStage');
+    const click = el => el && el.click();
+    const texts = Array.from(q.querySelectorAll('.opts .opt'));
+    if (ex.type === 'story'){ click(document.getElementById('plGo')); return 'story'; }
+    if (ex.type === 'activity'){ click(document.getElementById('didBtn')); return 'activity'; }
+    if (ex.type === 'match'){
+      const pickAll = () => {
+        const l = q.querySelector('.mt:not(.done)[data-side="l"]');
+        if (!l) return false;
+        const k = l.getAttribute('data-k');
+        const r = q.querySelector('.mt[data-side="r"][data-k="'+k+'"]:not(.done)') || q.querySelector('.mt[data-side="r"]:not(.done)');
+        if (wrong && r.getAttribute('data-k') === k) return false;
+        click(l); click(r);
+        return true;
+      };
+      let guard = 0;
+      while (pickAll() && guard++ < 10){}
+      return 'match';
+    }
+    if (ex.type === 'build'){
+      const pieces = ex.mode === 'words' ? ex.words : ex.target.split('');
+      for (const p of pieces){
+        const t = Array.from(q.querySelectorAll('.tiles .tile')).find(x => !x.disabled && x.textContent === p);
+        click(t);
+      }
+      return 'build';
+    }
+    if (ex.type === 'gap'){
+      const want = wrong ? (ex.answer === 'in' ? 'on' : 'in') : ex.answer;
+      const b = texts.find(x => x.textContent.includes(want));
+      click(b); return 'gap';
+    }
+    /* choice + listen */
+    const corr = ex.options.find(o => o.ok).text;
+    const wrongOpt = ex.options.find(o => !o.ok).text;
+    const want = wrong ? wrongOpt : corr;
+    const b = texts.find(x => x.textContent.includes(want));
+    click(b);
+    return 'choice';
+  }, { wrong });
+}
+
+async function checkAndContinue(page){
+  await page.click('#plCheck');
+  await page.waitForSelector('#plFb:not([hidden])');
+  await page.click('#fbCont');
+}
+
+async function run(){
+  const browser = await firefox.launch();
+
+  /* ============ PHASE 1: 360px touch flow ============ */
+  let ctx = await browser.newContext({ viewport:{ width:360, height:740 } });
+  let page = await ctx.newPage();
+  const errors = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', e => errors.push('pageerror: ' + String(e)));
+
+  await page.goto(URL);
+  await page.waitForTimeout(600);
+
+  /* --- Learn tab (default) --- */
+  ok(await page.locator('#tabbar .tab').count() === 4, 'four tabs in navbar');
+  ok(await page.locator('.ltile').count() === 6, 'six learn topics listed');
+  await page.click('.ltile');
+  await page.waitForSelector('.card .word');
+  await page.click('#nextBtn');
+  await page.waitForTimeout(150);
+  ok(await page.evaluate(() => document.getElementById('pageTitle').textContent.indexOf('2') === 5 ||
+                            /2/.test(document.getElementById('pageTitle').textContent)), 'learn card advances to Card 2');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(150);
+  ok(await page.evaluate(() => /3/.test(document.getElementById('pageTitle').textContent)), 'ArrowRight flips card');
+  await page.click('#topicsBtn');
+  await page.waitForSelector('.ltile');
+
+  /* --- Quiz tab (the path) --- */
+  await page.click('#tabbar .tab:nth-child(2)');
+  await page.waitForTimeout(200);
+  ok(await page.locator('.node.current').count() === 6, 'first quiz of each chapter is open (6 START nodes)');
+  ok(await page.locator('.node.locked').count() === 5, 'only later-in-chapter quizzes are locked (5)');
+  ok(await page.locator('.bubble-start').count() === 6, 'one START bubble per chapter');
+
+  /* locked tap => gentle toast, not an error */
+  await page.click('.node.locked');
+  ok(await page.locator('#toast').count() === 1, 'locked node shows toast');
+
+  const overflow360 = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+  ok(overflow360, 'no horizontal overflow at 360px');
+  await page.screenshot({ path: OUT + '/01-home-360.png', fullPage: false });
+
+  /* open the first lesson */
+  await page.click('.node.current');
+  await page.waitForSelector('#plStage .opt');
+  await page.screenshot({ path: OUT + '/02-lesson-360.png' });
+
+  /* deliberately get the first one wrong -> orange feedback, then keep going */
+  await answerCurrent(page, { wrong:true });
+  await checkAndContinue(page);
+  ok(true, 'wrong answer feedback shown and dismissed');
+
+  /* finish the whole lesson correctly */
+  let steps = 0;
+  while (steps < 40){
+    steps++;
+    const ph = await page.evaluate(() => {
+      const r = CAL.lesson._debug();
+      if (!r) return 'closed';
+      return r.phase === 'celeb' ? 'celeb' : 'q';
+    });
+    if (ph !== 'q') break;
+    const kind = await answerCurrent(page);
+    if (kind === 'story' || kind === 'activity'){ await page.waitForTimeout(300); continue; }
+    if (kind === 'match-none'){ await page.waitForTimeout(300); continue; }
+    if (await page.locator('#plCheck:enabled').count()) await page.click('#plCheck');
+    await page.waitForSelector('#plFb:not([hidden])');
+    await page.click('#fbCont');
+  }
+  ok(steps < 40, 'lesson completes (steps=' + steps + ')');
+  const celeb = await page.locator('.cele').count();
+  ok(celeb === 1, 'celebration screen shown');
+  const starsOnCeleb = await page.locator('.cele-stars .cs.on').count();
+  ok(starsOnCeleb >= 1 && starsOnCeleb <= 3, 'celebration shows 1-3 stars (' + starsOnCeleb + ')');
+  await page.screenshot({ path: OUT + '/03-celebrate-360.png' });
+
+  /* continue -> path: node 1 done w/ gold, node 2 current */
+  await page.click('#plDone');
+  await page.waitForSelector('.node');
+  ok(await page.locator('.node.done').count() === 1, 'one done node after lesson');
+  const currents = await page.locator('.node.current').evaluateAll(els => els.map(e => e.getAttribute('data-lesson')));
+  ok(currents.includes('ord2') && !currents.includes('ord1'), 'next quiz in chapter unlocked (ord2), one START per chapter still: ' + JSON.stringify(currents));
+  const topStars = await page.evaluate(() => CAL.state.stars);
+  ok(topStars > 0, 'stars persisted in state (' + topStars + ')');
+  await page.screenshot({ path: OUT + '/04-path-after-360.png' });
+
+  /* stickers + settings tabs */
+  await page.click('#tabbar .tab:nth-child(3)');
+  ok(await page.locator('.stcard.won').count() === 1, 'one sticker earned');
+  await page.screenshot({ path: OUT + '/05-stickers-360.png' });
+  await page.click('#tabbar .tab:nth-child(4)');
+  ok(await page.locator('#setUnlock').count() === 1, 'teacher unlock switch present');
+  await page.screenshot({ path: OUT + '/06-settings-360.png' });
+
+  /* persistence across reload */
+  await page.reload();
+  await page.waitForTimeout(400);
+  const after = await page.evaluate(() => CAL.state.stars);
+  ok(after === topStars, 'stars survive reload');
+  await ctx.close();
+
+  /* ============ PHASE 2: 1280px + keyboard-only ============ */
+  ctx = await browser.newContext({ viewport:{ width:1280, height:860 } });
+  page = await ctx.newPage();
+  const errors2 = [];
+  page.on('console', m => { if (m.type() === 'error') errors2.push(m.text()); });
+  page.on('pageerror', e => errors2.push('pageerror: ' + String(e)));
+  await page.goto(URL);
+  await page.waitForTimeout(500);
+
+  ok(await page.locator('#sidebar .tab').count() === 4, 'sidebar nav at 1280px');
+  await page.click('#sidebar .tab:nth-child(2)');   /* Quiz */
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: OUT + '/10-home-1280.png' });
+  const overflow1280 = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+  ok(overflow1280, 'no horizontal overflow at 1280px');
+
+  /* keyboard: focus the current node and Enter */
+  await page.evaluate(() => document.querySelector('.node.current').focus());
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#plStage');
+  /* number keys select options, Enter checks/continues */
+  await page.evaluate(() => document.activeElement.blur());
+  await page.keyboard.press('1');
+  await page.waitForTimeout(120);
+  const enabled = await page.evaluate(() => !document.getElementById('plCheck').disabled);
+  ok(enabled, 'keyboard "1" selects an option and enables CHECK');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#plFb:not([hidden])');
+  await page.screenshot({ path: OUT + '/11-feedback-1280.png' });
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(200);
+  ok(await page.evaluate(() => CAL.lesson._debug().solved) >= 1, 'Enter advanced the lesson');
+  await page.keyboard.press('Escape');
+  ok(await page.locator('.modal-dim').count() === 1, 'Escape opens the leave dialog');
+  await page.screenshot({ path: OUT + '/12-leave-1280.png' });
+  await page.keyboard.press('Enter');      /* keep learning */
+  await page.waitForTimeout(150);
+  ok(await page.locator('#player').isVisible(), 'still in lesson after Keep learning');
+  await ctx.close();
+
+  /* ============ PHASE 3: calm mode ============ */
+  ctx = await browser.newContext({ viewport:{ width:360, height:740 } });
+  page = await ctx.newPage();
+  const errors3 = [];
+  page.on('console', m => { if (m.type() === 'error') errors3.push(m.text()); });
+  page.on('pageerror', e => errors3.push('pageerror: ' + String(e)));
+  await page.goto(URL);
+  await page.click('#tabbar .tab:nth-child(2)');   /* Quiz */
+  await page.click('#btnCalm');
+  await page.click('.node.current');
+  await page.waitForSelector('#plStage .opt');
+  await answerCurrent(page);
+  await checkAndContinue(page);
+  /* finish quickly: click through remaining steps */
+  for (let i=0;i<30;i++){
+    const ph = await page.evaluate(() => { const r = CAL.lesson._debug(); return r ? r.phase : 'closed'; });
+    if (ph !== 'q') break;
+    const kind = await answerCurrent(page);
+    if (kind === 'story' || kind === 'activity' || kind === 'match-none'){ await page.waitForTimeout(300); continue; }
+    if (await page.locator('#plCheck:enabled').count()) await page.click('#plCheck');
+    await page.waitForSelector('#plFb:not([hidden])', { timeout: 6000 });
+    await page.click('#fbCont');
+  }
+  const fxCount = await page.evaluate(() => document.querySelectorAll('.fx-layer').length);
+  ok(fxCount === 0, 'calm mode: no confetti layers');
+  const anims = await page.evaluate(() => getComputedStyle(document.querySelector('.cele-stars .cs.on svg')).animationName);
+  ok(anims === 'none', 'calm mode: star animations disabled');
+  await page.screenshot({ path: OUT + '/13-celebrate-calm.png' });
+  await ctx.close();
+
+  const allErrors = errors.concat(errors2, errors3);
+  ok(allErrors.length === 0, 'no console errors (found: ' + JSON.stringify(allErrors.slice(0,6)) + ')');
+
+  await browser.close();
+  console.log(failures.length ? '\nFAILURES: ' + failures.length : '\nALL GREEN');
+  process.exit(failures.length ? 1 : 0);
+}
+run().catch(e => { console.error('SMOKE CRASH', e); process.exit(2); });

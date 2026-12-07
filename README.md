@@ -1,29 +1,43 @@
-# My Calendar Adventure
+# Cali's Calendar Club
 
-A gamified English learning website for elementary children (Unit 6: My Calendar). See `PRD.md`.
+A calm, gamified English learning website for elementary children — including children with
+special needs — based on Unit 6, "My Calendar". See `PRD.md` for the principles. The UI follows
+a lesson-path flow (structure, motion and feedback patterns inspired by language-learning apps)
+but is fully original: mascot **Cali** (an SVG calendar character), our own name, colours and
+sounds. No hearts, no timers, no failure screens, no competition.
 
 ## Structure
 
+Navigation: **Learn** (study material, no stars) · **Quiz** (the lesson path) · **Stickers** · **Settings**.
+
 ```
-index.html        dev entry: markup + links to css/ and js/ (works via file:// or any static server)
-css/base.css      theme, top bar, buttons, base motion rules
-css/screens.css   home, learn, game and birthday layout
-css/fx.css        celebration effects (confetti, floats, drops, rank-up)
-js/01-data.js     words, lessons, games, profiles, ranks, EN/ID strings
-js/02-icons.js    inline SVG pictogram set (~30 consistent icons; no emoji for learning content)
-js/03-core.js     state, storage, speech, i18n, screen plumbing
-js/04-fx.js       celebration engine (calm-mode & reduced-motion safe)
-js/05-home.js     map screen
-js/06-learn.js    lesson cards
-js/07-games.js    7 games + endings
-js/08-birthday.js My Birthday
-js/09-app.js      top bar wiring + init
-build.js          zero-dependency bundler → dist/index.html
+index.html          dev entry: shell markup + links to css/ and js/ (works via file:// or any static server)
+css/10-base.css     design tokens: palette as CSS variables, typography, focus, motion policy
+css/20-ui.css       chunky 3D buttons, pills, chips, tabs, sidebar, modal, toast
+css/30-screens.css  home path, lesson player, exercises, feedback, celebration, stickers, settings, birthday
+css/40-fx.css       keyframes + decoration-only effects (all disabled by Calm / reduced-motion)
+js/01-content.js    ALL learning content as data: units, lessons, exercises, EN/ID strings
+js/02-icons.js      inline SVG pictograms + Cali mascot (no emoji for learning content)
+js/03-core.js       state, storage, speech (en-GB + voice picker, energy styles), Web Audio UI sounds
+js/04-shell.js      top bar, bottom tabs / sidebar, router, confirm dialog, toast, confetti
+js/05-path.js       Quiz tab: winding unit path with locked / current / done nodes
+js/06-lesson.js     lesson player: progress, retry-at-end queue, feedback, celebration
+js/07-exercises.js  the five exercise kinds (choice, match, build, gap, listen)
+js/08-rewards.js    sticker book
+js/09-settings.js   profiles, sound/calm/language, voice picker, teacher "unlock all", reset
+js/10-birthday.js   My Birthday activity
+js/11-learn.js      Learn tab: unscored study cards (PRD §4.3) with a "Try the quiz" bridge
+js/99-app.js        boot
+build.js            zero-dependency bundler → dist/index.html
+qa/                 Playwright checks (see below)
 ```
+
+Adding a lesson: append to `D.LESSONS` in `js/01-content.js` and add its id to a unit's
+`lessons` list in `D.UNITS`. No UI code changes needed.
 
 ## Run
 
-- Just open `index.html` in a browser, **or**
+- Just open `index.html` (or `dist/index.html`) in a browser, **or**
 - `python3 -m http.server` (any static server works; there is no backend)
 
 ## Build (optional single-file artifact)
@@ -32,17 +46,36 @@ build.js          zero-dependency bundler → dist/index.html
 node build.js     # writes dist/index.html — everything inlined, no dependencies
 ```
 
-Hosting: serve `dist/index.html` anywhere, or just upload the folder. Fonts come from Google
-Fonts when online; the site falls back to system fonts offline and everything else works.
+Fonts come from Google Fonts when online; the app falls back to system fonts offline and
+everything else works.
 
-## Save data
+## Save data (localStorage, wrapped in try/catch — the app works without it)
 
-- `localStorage["cal"]` — profile 1 progress: `{stars, done, play}`
-- `localStorage["cal_p2"]`, `["cal_p3"]` — other profiles
-- `localStorage["cal_prefs"]` — sound, calm, language, active profile
+- `cal` / `cal_p2` / `cal_p3` — per-profile progress:
+  `{stars, daysPlayed, lastDay, lessons:{id:{stars, plays}}}`
+  (the old `{done, play}` shape is migrated automatically; stars carry over)
+- `cal_prefs` — `{sound, calm, lang, profile, unlockAll}`
 
-## Accessibility rules honored (PRD §2)
+"Days played" counts calendar days touched. It never resets and never scolds; reset keeps it.
 
-No timers/lives/loss; one task per screen; ≥52px targets; visible focus; never color- or
-sound-only; `prefers-reduced-motion` and Calm mode disable every animation, including the
-celebration confetti.
+## Accessibility rules honored (PRD §2 + redesign brief)
+
+- No timers/lives/loss anywhere; wrong answers come back at the end of the lesson as practice.
+- One task per screen; touch targets ≥ 60px; works at 360px wide with no horizontal scroll.
+- Full keyboard support: `Enter` checks/continues, `1-3` pick options, `Esc` asks to leave,
+  `←`/`→` flip Learn cards.
+- Visible focus rings, ARIA labels, `aria-live` feedback; every cue also has an icon + text.
+- `prefers-reduced-motion` and Calm mode disable all animation and confetti (Calm = none at all).
+- Speech (read-aloud) and UI sounds are optional: the app is fully usable without them.
+
+## QA
+
+```
+python3 -m http.server 8901 &                 # serve the repo
+npx playwright install firefox                # one-time
+node qa/smoke.js                              # full touch + keyboard flows, 360/1280, calm
+node qa/verify.js                             # edge cases: storage blocked, reduced motion,
+                                              # file:// bundle, retry queue, Bahasa
+```
+
+Both exit non-zero on any failure and expect "ALL GREEN".

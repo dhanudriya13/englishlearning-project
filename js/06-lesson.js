@@ -1,0 +1,268 @@
+/* 06-lesson.js — full-screen lesson player with Duolingo-like structure,
+   but no pressure: no hearts, no timers, no failing.
+   - one exercise per screen, thick progress bar, X asks before leaving
+   - CHECK (disabled until answered) → feedback panel slides up
+   - wrong answers come back at the END of the lesson as a gentle retry
+   - every finish is a celebration; stars are never taken away */
+(function(CAL){
+'use strict';
+var D = CAL.D, h = CAL.h, shell = CAL.shell;
+var lesson = CAL.lesson = {};
+
+var run = null;
+
+function denom(){ return run.solved + run.queue.length; }
+function pct(){ var d = denom(); return d ? Math.round(run.solved / d * 100) : 0; }
+
+/* ================= frame ================= */
+lesson.open = function(id){
+  var t = h.$('toast'); if (t && t.parentNode) t.parentNode.removeChild(t);
+  var L = D.LESSONS[id];
+  run = {
+    id:id, L:L,
+    queue: L.steps.map(function(s,i){ return {ex:s, si:i}; }),
+    solved:0,
+    attempts:{}, misses:0, points:0, firstTry:0,
+    phase:'q', fb:null, spokeAnswer:false, ended:false
+  };
+  document.body.classList.add('in-focus');
+  var p = h.$('player');
+  p.hidden = false;
+  p.innerHTML =
+      '<div class="pl-top">'
+    +   '<button class="xbtn" id="plX" type="button" aria-label="'+h.esc(h.t('leaveQ'))+'">'+CAL.ico('close',30,true)+'</button>'
+    +   '<div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson progress" id="plBar"><div class="pl-fill" id="plFill"></div></div>'
+    +   '<span class="pl-count" id="plCount" aria-hidden="true"></span>'
+    + '</div>'
+    + '<div class="pl-stage" id="plStage" tabindex="-1"></div>'
+    + '<div class="pl-foot"><div class="inner" id="plFootInner"></div></div>'
+    + '<div class="pl-fb" id="plFb" hidden></div>';
+  h.$('plX').addEventListener('click', askLeave);
+  renderStep();
+};
+
+lesson.isOpen = function(){ return !!run; };
+lesson._debug = function(){ return run; };   /* QA/console helper only — no UI depends on it */
+lesson.close = function(){
+  h.stopSpeech();
+  shell.clearFx();
+  var p = h.$('player');
+  p.hidden = true; p.innerHTML = '';
+  document.body.classList.remove('in-focus');
+  var r = run; run = null;
+  if (r && r.points){ h.addStars(r.points); }   /* points are kept even if you leave early */
+  shell.go('quiz');
+};
+lesson.redraw = function(){ if (run && run.phase==='q') renderStep(); };
+
+function askLeave(){
+  shell.confirm({
+    title: h.t('leaveQ'),
+    note:  h.t('leaveNote'),
+    primary: h.t('keepGoing'),
+    secondary: h.t('leaveBtn'),
+    onOk: function(){},               /* primary = stay, do nothing */
+    onCancel: function(){ lesson.close(); }
+  });
+}
+
+/* ================= step rendering ================= */
+function speakPrompt(ctl){
+  if (run.spokeThis) return;
+  run.spokeThis = true;
+  var s = ctl.say || (ctl.ex && ctl.ex.say);
+  if (s) h.speak(s, ctl.style || 'content');
+}
+
+function renderStep(){
+  run.phase = 'q';
+  run.spokeThis = false;
+  h.$('plFb').hidden = true;
+  var st = h.$('plStage');
+  st.innerHTML = '';
+  var item = run.queue[0];
+  var ctx = {
+    finish: function(correct){ grade(correct); },
+    announce: shell.announce
+  };
+  var ctl = CAL.ex.mount(item.ex, st, ctx);
+  run.ctl = ctl;
+  run.current = item;
+
+  /* progress */
+  h.$('plFill').style.width = pct() + '%';
+  h.$('plBar').setAttribute('aria-valuenow', String(pct()));
+  h.$('plCount').textContent = run.solved + '/' + denom();
+
+  /* footer */
+  var fi = h.$('plFootInner');
+  fi.innerHTML = '';
+  if (ctl.kind === 'story'){
+    mkBtn(fi, 'btn primary big', ctl.goLabel || h.t('storyGo'), function(){ run.solved++; advance(); }, 'plGo');
+  } else if (ctl.kind === 'activity'){
+    /* the activity's own button (inside the stage) calls ctx.finish */
+    fi.innerHTML = '<p style="margin:0;color:var(--ink-2)">'+h.esc(h.t('activityNote'))+'</p>';
+  } else if (ctl.auto){
+    fi.innerHTML = '<p style="margin:0;color:var(--ink-2)">'+h.esc(ctl.hintLine || '')+'</p>';
+  } else {
+    run.checkBtn = mkBtn(fi, 'btn primary big', h.t('check'), onCheck, 'plCheck');
+    run.checkBtn.disabled = true;
+    if (ctl.ready) run.checkBtn.disabled = !ctl.ready();
+    if (ctl.onSelect) ctl.onSelect(function(ok){ run.checkBtn.disabled = !ok; });
+  }
+
+  if (ctl.focusFirst) { var f = st.querySelector(ctl.focusFirst); if (f) f.focus(); }
+  else st.focus({preventScroll:true});
+  speakPrompt(ctl);
+}
+function mkBtn(parent, cls, label, fn, id){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = cls; b.id = id;
+  b.innerHTML = label;
+  b.addEventListener('click', fn);
+  parent.appendChild(b);
+  return b;
+}
+
+/* ================= grading + feedback ================= */
+function onCheck(){
+  if (!run.ctl || !run.checkBtn || run.checkBtn.disabled) return;
+  grade(run.ctl.check());
+}
+function grade(correct){
+  var item = run.current, si = item.si;
+  run.attempts[si] = (run.attempts[si] || 0) + 1;
+  if (correct){
+    var pts = run.attempts[si] === 1 ? 2 : 1;
+    run.points += pts;
+    if (run.attempts[si] === 1) run.firstTry++;
+    run.lastPts = pts;
+    CAL.sfx.correct();
+  } else {
+    run.misses++;
+    run.queue.push({ex:item.ex, si:si});   /* practice again at the end */
+    run.lastPts = 0;
+    CAL.sfx.tryagain();
+  }
+  run.solved++;
+  showFeedback(correct);
+}
+function advance(){
+  run.queue.shift();
+  h.$('plFb').hidden = true;
+  h.stopSpeech();
+  if (!run.queue.length) { celebrate(); return; }
+  renderStep();
+}
+function fbContinue(){
+  if (h.$('plFb').hidden) return;
+  advance();
+}
+
+function showFeedback(correct){
+  var fb = h.$('plFb');
+  var ctl = run.ctl;
+  var praise = h.rand(D.PRAISE);
+  var ans = ctl.answerHtml ? ctl.answerHtml() : '';
+  var hint = ctl.hintText ? ctl.hintText() : '';
+  var sayAns = ctl.answerSay || ans.replace(/<[^>]+>/g,'');
+
+  var head = correct
+    ? CAL.ico('check-badge',34,true)+' '+h.esc(praise) + ' <span style="color:var(--gold-d)">+'+run.lastPts+' '+h.esc(h.t('stars'))+'</span>'
+    : CAL.ico('retry',30,true)+' '+h.esc(h.t('goodTry'));
+  var ansLine = '<div class="fb-ans">'+CAL.ico(correct?'star':'bulb',22,true)
+    + '<span>'+(correct ? '' : h.esc(h.t('answerIs'))+': ')+'<span class="ans">'+ans+'</span></span>'
+    + '<button class="mini" id="fbHear" type="button" aria-label="'+h.esc(h.t('hear'))+'">'+CAL.ico('speaker',22,true)+'</button></div>';
+  var hintLine = (!correct && hint) ? '<p class="fb-hint">'+CAL.ico('leaf',20,true)+'<span>'+h.esc(hint)+'</span></p>' : '';
+  var retryLine = correct ? '' : '<p class="fb-hint">'+CAL.ico('path',20,true)+'<span>'+h.esc(h.t('retryNote'))+'</span></p>';
+
+  fb.className = 'pl-fb' + (correct ? '' : ' wrong');
+  fb.setAttribute('role','status');
+  fb.innerHTML = '<div class="inner"><div class="fb-head">'+head+'</div>'
+    + ansLine + hintLine + retryLine
+    + '<button class="btn big '+(correct?'primary':'warn')+'" id="fbCont" type="button">'+h.esc(h.t('cont'))+'</button></div>';
+  fb.hidden = false;
+
+  shell.announce((correct ? praise : h.t('goodTry')) + (correct ? '' : ' ' + h.t('answerIs') + ': ' + sayAns));
+
+  h.$('fbHear').addEventListener('click', function(){ h.speak(sayAns); });
+  h.$('fbCont').addEventListener('click', advance);
+  setTimeout(function(){ var b=h.$('fbCont'); if(b) b.focus(); }, 30);
+  if (correct) h.cheer(praise);
+  else h.speak('Good try! ' + h.t('answerIs') + ': ' + sayAns, 'gentle');
+}
+
+/* ================= celebration ================= */
+function lessonStars(){
+  if (run.L.steps.length === 1 && run.L.steps[0].type === 'activity') return 3;
+  if (run.misses === 0) return 3;
+  if (run.misses <= 2) return 2;
+  return 1;
+}
+function celebrate(){
+  run.phase = 'celeb';
+  var id = run.id, st = lessonStars();
+  var earned = run.points;
+  if (earned){ h.addStars(earned); run.points = 0; }
+  var rec = CAL.state.lessons[id] || {stars:0, plays:0};
+  rec.stars = Math.max(rec.stars, st);
+  rec.plays += 1;
+  CAL.state.lessons[id] = rec;
+  h.saveState();
+
+  var nm = h.lessonName(id);
+  var isNew = rec.plays === 1;
+  var goldNew = rec.plays === D.GOLD_AT;
+  var msg = st===3 ? h.t('threeStarMsg') : st===2 ? h.t('twoStarMsg') : h.t('oneStarMsg');
+  var stickerMsg = isNew ? h.tf('gotSticker',{n:nm})
+                : goldNew ? h.tf('goldenNew',{n:nm})
+                : h.tf('playForGold',{a:Math.max(D.GOLD_AT-rec.plays,0)});
+
+  var starsHtml = '';
+  for (var i=0;i<3;i++){
+    starsHtml += '<span class="cs'+(i<st?' on':'')+'">'+CAL.ico(i<st?'star':'star-soft',46,true)+'</span>';
+  }
+
+  var stg = h.$('plStage');
+  stg.innerHTML =
+      '<div class="cele'+(h.motionOK()?'':' soft-bg')+'">'
+    +   '<h2 id="celeTitle" class="pop">'+CAL.ico('star',30,true)+' '+h.esc(h.t('youDidIt'))+'</h2>'
+    +   '<p class="sub">'+h.esc(h.tf('lessonDone')) + ' — ' + h.esc(nm) + '</p>'
+    +   CAL.mascot('cheer', 128, 'Cali cheering')
+    +   '<div class="cele-stars" role="img" aria-label="'+h.esc(h.tf('starsEarned',{a:st}))+'">'+starsHtml+'</div>'
+    +   '<span class="cele-pts">'+CAL.ico('star',24,true)+' '+h.esc(h.tf('ptsEarned',{a:earned}))+'</span>'
+    +   '<p style="font-weight:700;margin:10px 0 0">'+h.esc(msg)+'</p>'
+    +   '<div class="cele-msg">'+CAL.ico(goldNew?'gift':'check-badge',26,true)+' '+h.esc(stickerMsg)+'</div>'
+    + '</div>';
+  h.$('plFootInner').innerHTML = '';
+  mkBtn(h.$('plFootInner'), 'btn primary big', h.t('backPath'), function(){ lesson.close(); }, 'plDone');
+  h.$('plDone').focus();
+
+  /* gentle rewards, never in calm mode */
+  if (h.motionOK()){ shell.confetti(); if (goldNew) shell.confetti(); }
+  CAL.sfx.complete();
+  h.speak('You did it! '+h.t('lessonDone')+' ' + msg + ' ' + stickerMsg, 'story');
+}
+
+/* ================= keyboard: Enter + 1-3 ================= */
+document.addEventListener('keydown', function(e){
+  if (!run || h.$('player').hidden) return;
+  if (document.querySelector('.modal-dim')) return;      /* dialog owns the keys */
+  var tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (e.key === 'Enter'){
+    if (tag === 'BUTTON' || tag === 'SELECT') return;    /* default activation */
+    e.preventDefault();
+    if (run.phase === 'celeb'){ lesson.close(); return; }
+    if (!h.$('plFb').hidden){ fbContinue(); return; }
+    if (run.checkBtn && !run.checkBtn.disabled) onCheck();
+    else { var g=h.$('plGo'); if (g) g.click(); }
+  } else if (/^[1-9]$/.test(e.key) && run.phase==='q'){
+    if (tag === 'SELECT') return;
+    var ctl = run.ctl;
+    if (ctl && ctl.select){ if (ctl.select(parseInt(e.key,10)-1)) e.preventDefault(); }
+  } else if (e.key === 'Escape'){
+    e.preventDefault();
+    if (run.phase === 'celeb') lesson.close(); else askLeave();
+  }
+});
+})(window.CAL);

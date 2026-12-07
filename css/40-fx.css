@@ -1,0 +1,29 @@
+/* 40-fx.css — keyframes and celebration effects.
+   Pure decoration: all information also exists as text/icons, and both
+   Calm mode and prefers-reduced-motion switch everything off (10-base.css). */
+
+@keyframes rise-in{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes pop-in{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes star-pop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1)}}
+@keyframes node-hop{0%,100%{transform:translateX(-50%) translateY(0)}18%{transform:translateX(-50%) translateY(-10px)}36%{transform:translateX(-50%) translateY(0)}}
+@keyframes bubble-hop{0%,100%{transform:translateX(-50%) translateY(0)}18%{transform:translateX(-50%) translateY(-6px)}36%{transform:translateX(-50%) translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes step-in{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+.pop{animation:pop-in var(--t-slow) var(--spring)}
+.step-in{animation:step-in var(--t) var(--spring)}
+
+/* ---------- confetti (celebration screen; never in calm mode) ---------- */
+.fx-layer{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.confetti{position:absolute;animation:confetti-fall var(--dur,2s) linear forwards}
+.confetti svg,.confetti .pc{display:block}
+@keyframes confetti-fall{
+  0%{transform:translate(0,0) rotate(0);opacity:0}
+  6%{opacity:1}
+  100%{transform:translate(var(--dx,0px),var(--dy,110vh)) rotate(var(--rot,540deg));opacity:.9}
+}
+@keyframes burst-fly{
+  0%{transform:translate(0,0) scale(.6);opacity:1}
+  100%{transform:translate(var(--dx,60px),var(--dy,120px)) rotate(var(--rot,360deg)) scale(1);opacity:0}
+}
+.confetti.burst{animation:burst-fly var(--dur,1s) ease-out forwards}

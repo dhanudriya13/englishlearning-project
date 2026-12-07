@@ -1,0 +1,448 @@
+/* 01-content.js — ALL learning content lives here, as plain data.
+   Teachers can add a lesson by adding an entry to D.LESSONS and its id to a
+   unit's lesson list — no UI code changes needed.
+
+   A lesson = ordered "steps". Step kinds:
+     story    — read/hear a card, no answer, Continue only
+     choice   — big display (number/icon/text) + 2-3 picture option cards
+     listen   — audio first, then tap the right option (cards or calendar)
+     match    — tap matching pairs (4th <-> fourth)
+     build    — tap letter/word tiles to build a word or sentence
+     gap      — fill the blank with in/on
+     activity — special full-screen activity (My Birthday)
+
+   Every answerable step has: say (en-GB read-aloud), a correct option,
+   and a hint shown in the gentle "Good try!" panel. */
+window.CAL = window.CAL || {};
+(function(CAL){
+'use strict';
+var D = CAL.D = {};
+
+/* ================= base word data (unchanged content) ================= */
+D.DAYS    = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+D.DAYS_ID = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+D.DAY_ICO = ['sun','moon','fire','water','thunder','iron','earth'];
+D.MONTHS  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+D.MONTH_ICO = ['fireworks','heart','tulip','rain','hibiscus','sun2','melon','kite','book','pumpkin','turkey','gift'];
+D.MONTH_LEN = [31,29,31,30,31,30,31,31,30,31,30,31]; /* Feb allows 29 */
+
+/* Ordinal words, index 1..31 */
+D.ORD = ['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth',
+'eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth','seventeenth','eighteenth','nineteenth','twentieth',
+'twenty-first','twenty-second','twenty-third','twenty-fourth','twenty-fifth','twenty-sixth','twenty-seventh','twenty-eighth','twenty-ninth','thirtieth','thirty-first'];
+
+D.oSuffix = function(n){
+  var s = n % 100;
+  if (s >= 11 && s <= 13) return 'th';
+  var m = n % 10;
+  return m === 1 ? 'st' : m === 2 ? 'nd' : m === 3 ? 'rd' : 'th';
+};
+D.oForm = function(n){ return String(n) + D.oSuffix(n); };
+
+/* Pastel card colours — light tints only, so dark ink text always keeps AA contrast.
+   Cards cycle through these with a per-topic offset so no two neighbours match. */
+D.PASTELS = ['#dff3e6','#e0efff','#ffe8d3','#eae3f9','#fdf0c8','#fce4ee','#d9f2f0','#eef5d9'];
+
+D.PRAISE = ['Great job!','Well done!','You got it!','Nice one!','Super!','Amazing!'];
+
+D.STORY_TEXT  = "Today is 6th April. It is Mala's 9th birthday. We put up balloons. We sing Happy Birthday. Our teacher gives her a cake. Mala is happy!";
+D.THANKS_TEXT = 'Thanksgiving is in November. It is a family day. We eat turkey. We say thank you. Children help in the kitchen.';
+
+D.PROFILES = [
+  {id:'p1', ico:'lion',     name:'Dhanu'},
+  {id:'p2', ico:'elephant', name:'Rewa'},
+  {id:'p3', ico:'rabbit',   name:'Sunanda'}
+];
+D.GOLD_AT = 3; /* plays needed to gold a sticker — practice reward, never lost */
+
+/* ================= exercise builders (data factories) =================
+   They only assemble plain objects from the word data above. */
+function hintNum(n){ return {k:'hintNum', v:{f:D.oForm(n), w:D.ORD[n]}}; }
+
+/* "Which one is 4th?" — big number card + word options */
+function ordChoice(n, wrongNs){
+  return {
+    type:'choice',
+    display:{kind:'num', n:n},
+    prompt:{k:'whichOne', v:{a:D.oForm(n)}},
+    say:'Which one is the '+D.ORD[n]+'?',
+    options:[{text:D.ORD[n], ok:true}].concat(wrongNs.map(function(w){return {text:D.ORD[w]};})),
+    hint:hintNum(n)
+  };
+}
+/* listen + word options */
+function ordListen(n, wrongNs){
+  var ex = ordChoice(n, wrongNs);
+  ex.type = 'listen';
+  delete ex.display;
+  return ex;
+}
+/* "Tap the 17th." on calendar-page cards */
+function calTap(n, wrongNs){
+  return {
+    type:'listen', style:'calendar',
+    prompt:{k:'tapThe', v:{a:D.oForm(n)}},
+    say:'Tap the '+D.ORD[n]+'.',
+    options:[{text:String(n), ok:true, say:D.ORD[n]}]
+      .concat(wrongNs.map(function(w){ return {text:String(w), say:D.ORD[w]}; })),
+    hint:hintNum(n)
+  };
+}
+/* day choice with picture cards: "Today is Sunday. What day comes next?" */
+function nextDay(i){
+  var next = D.DAYS[(i+1)%7];
+  var others = [D.DAYS[(i+3)%7], D.DAYS[(i+5)%7]];
+  var names = [next, others[0], others[1]];
+  return {
+    type:'choice',
+    prompt:{k:'todayNext', v:{a:D.DAYS[i]}},
+    say:'Today is '+D.DAYS[i]+'. What day comes next?',
+    options:names.map(function(d,k){ return {text:d, ok:k===0, icon:D.DAY_ICO[D.DAYS.indexOf(d)]}; }),
+    hint:{k:'hintDay', v:{i:D.DAYS_ID[(i+1)%7], a:next}}
+  };
+}
+function monthChoice(k, wrongKs){ /* k = 1..12 */
+  var ans = D.MONTHS[k-1];
+  var names = [ans].concat(wrongKs.map(function(w){return D.MONTHS[w-1];}));
+  return {
+    type:'choice',
+    prompt:{k:'whichMonth', v:{a:D.oForm(k)}},
+    say:'Which is the '+D.ORD[k]+' month?',
+    options:names.map(function(m){ return {text:m, ok:m===ans, icon:D.MONTH_ICO[D.MONTHS.indexOf(m)]}; }),
+    hint:{k:'hintMon', v:{x:ans.slice(0,3)}}
+  };
+}
+function monthListen(k, wrongKs){
+  var ex = monthChoice(k, wrongKs);
+  ex.type = 'listen';
+  return ex;
+}
+/* pairs [[left,right],…] */
+function match(pairs, hintKey, hintV){
+  return {
+    type:'match',
+    prompt:{k:'matchPairs'},
+    say:'Match the pairs.',
+    pairs:pairs.map(function(p){ return {l:p[0], r:p[1]}; }),
+    hint:hintKey ? {k:hintKey, v:hintV} : {k:'hintMatch'}
+  };
+}
+/* tap letters to spell a word */
+function buildLetters(word, show, sub){
+  return {
+    type:'build', mode:'letters', target:word,
+    display:show, sub:sub,
+    prompt:{k:'buildWord'},
+    say:'Spell the word: '+word+'.',
+    hint:{k:'hintSpell', v:{x:word.slice(0,2)}}
+  };
+}
+/* tap word tiles to build a sentence */
+function buildWords(words, display, sub){
+  return {
+    type:'build', mode:'words', target:words.join(' '),
+    words:words, display:display, sub:sub,
+    prompt:{k:'buildSentence'},
+    say:'Build the sentence: '+words.join(' ')+'.',
+    hint:{k:'hintPre'}
+  };
+}
+/* in/on gap */
+function gap(sentence, answer){
+  return {
+    type:'gap', sentence:sentence, answer:answer, options:['in','on'],
+    prompt:{k:'fillBlank'},
+    say:sentence.replace('___','blank')+' In or on?',
+    hint:{k:'hintPre'}
+  };
+}
+function story(ttl, ico, text, lines, say){
+  return {type:'story', ttl:ttl, ico:ico, text:text, lines:lines, say:say||text};
+}
+
+/* ================= units & lessons (the path) =================
+   Node order on the path = unlock order. */
+D.UNITS = [
+  {id:'ord',  hue:'h-blue',   nm:['Ordinal Numbers','Angka Urutan'], ico:'badge1', lessons:['ord1','ord2','ord3','tap']},
+  {id:'days', hue:'h-gold',   nm:['Days','Hari'],                    ico:'sun',    lessons:['days']},
+  {id:'mon',  hue:'h-green',  nm:['Months','Bulan'],                 ico:'flower', lessons:['mon1','mon2']},
+  {id:'pre',  hue:'h-orange', nm:['In and On','In dan On'],          ico:'onin',   lessons:['pre']},
+  {id:'party',hue:'h-blue',   nm:["Mala's Party",'Pesta Mala'],      ico:'cake',   lessons:['story','thank']},
+  {id:'bd',   hue:'h-gold',   nm:['My Birthday','Ulang Tahunku'],    ico:'gift',   lessons:['bday']}
+];
+
+D.LESSONS = {
+  /* --- Ordinal Numbers: 31 cards split into short lessons + date practice --- */
+  ord1:{ unit:'ord', hue:'h-blue', ico:'badge1', nm:['1st – 10th','ke-1 s/d ke-10'],
+    steps:[
+      ordChoice(1,[2,3]),
+      ordChoice(4,[5,1]),
+      match([[D.oForm(2),D.ORD[2]],[D.oForm(3),D.ORD[3]],[D.oForm(5),D.ORD[5]],[D.oForm(10),D.ORD[10]]]),
+      ordListen(7,[6,8]),
+      buildLetters('third', {kind:'num', n:3}),
+      ordChoice(8,[9,7])
+    ]},
+  ord2:{ unit:'ord', hue:'h-blue', ico:'badge2', nm:['11th – 20th','ke-11 s/d ke-20'],
+    steps:[
+      ordChoice(11,[1,12]),
+      ordChoice(12,[11,20]),
+      match([[D.oForm(13),D.ORD[13]],[D.oForm(15),D.ORD[15]],[D.oForm(17),D.ORD[17]],[D.oForm(20),D.ORD[20]]]),
+      ordListen(14,[4,19]),
+      ordChoice(19,[12,10]),
+      buildLetters('twelfth', {kind:'num', n:12})
+    ]},
+  ord3:{ unit:'ord', hue:'h-blue', ico:'badge3', nm:['21st – 31st','ke-21 s/d ke-31'],
+    steps:[
+      ordChoice(21,[31,23]),
+      ordChoice(24,[14,25]),
+      match([[D.oForm(22),D.ORD[22]],[D.oForm(27),D.ORD[27]],[D.oForm(30),D.ORD[30]],[D.oForm(31),D.ORD[31]]]),
+      ordListen(25,[15,26]),
+      ordChoice(30,[13,20]),
+      ordChoice(26,[22,27])
+    ]},
+  tap:{ unit:'ord', hue:'h-blue', ico:'tap', nm:['Date Tap','Ketuk Tanggal'],
+    steps:[ calTap(2,[5,9]), calTap(7,[1,4]), calTap(12,[21,2]), calTap(17,[7,13]), calTap(23,[3,31]), calTap(31,[13,30]) ]},
+
+  /* --- Days --- */
+  days:{ unit:'days', hue:'h-gold', ico:'sun', nm:['Seven Days','Tujuh Hari'],
+    steps:[
+      nextDay(0), /* Sunday -> Monday */
+      nextDay(3), /* Wednesday -> Thursday */
+      match([['Sunday','Minggu'],['Monday','Senin'],['Tuesday','Selasa'],['Thursday','Kamis']], 'hintMatch'),
+      buildLetters('Tuesday', {kind:'icon', icon:'fire'}, 'Selasa means Tuesday'),
+      { type:'listen',
+        prompt:{k:'whichOne', v:{a:'Friday'}},
+        say:'Listen. Which one is Friday?',
+        options:[{text:'Friday', ok:true, icon:'iron'},{text:'Wednesday', icon:'water'},{text:'Sunday', icon:'sun'}],
+        hint:{k:'hintDay', v:{i:'Jumat', a:'Friday'}} },
+      nextDay(5) /* Friday -> Saturday */
+    ]},
+
+  /* --- Months (two short lessons so each stays 5-8 steps) --- */
+  mon1:{ unit:'mon', hue:'h-green', ico:'flower', nm:['Months 1–6','Bulan 1–6'],
+    steps:[
+      monthChoice(1,[3,5]),
+      monthChoice(2,[4,6]),
+      match([['3rd','March'],['4th','April'],['5th','May'],['6th','June']]),
+      monthListen(4,[5,3]),
+      monthChoice(5,[1,2]),
+      buildLetters('March', {kind:'icon', icon:'tulip'}, 'The 3rd month')
+    ]},
+  mon2:{ unit:'mon', hue:'h-green', ico:'gift', nm:['Months 7–12','Bulan 7–12'],
+    steps:[
+      monthChoice(7,[6,8]),
+      monthChoice(8,[10,7]),
+      match([['9th','September'],['10th','October'],['11th','November'],['12th','December']]),
+      monthListen(10,[12,9]),
+      monthChoice(12,[7,11]),
+      buildLetters('July', {kind:'icon', icon:'melon'}, 'The 7th month')
+    ]},
+
+  /* --- In and On --- */
+  pre:{ unit:'pre', hue:'h-orange', ico:'onin', nm:['In and On','In dan On'],
+    steps:[
+      story('In and On','onin', null, [
+        {tag:'in + month', txt:'My birthday is in June.'},
+        {tag:'on + day',   txt:'The party is on Monday.'},
+        {tag:'on + date',  txt:'My birthday is on 3rd June.'}
+      ], 'in plus month. My birthday is in June. on plus day. The party is on Monday. on plus date. My birthday is on the third of June.'),
+      gap('My birthday is ___ June.', 'in'),
+      gap('The party is ___ Monday.', 'on'),
+      gap('My birthday is ___ 3rd June.', 'on'),
+      buildWords(['My','birthday','is','in','June'], {kind:'icon', icon:'calendar'}),
+      gap('We play ___ Sunday.', 'on'),
+      gap('School starts ___ July.', 'in')
+    ]},
+
+  /* --- Mala's Party (story reading, kept from the old game) --- */
+  story:{ unit:'party', hue:'h-blue', ico:'cake', nm:["Mala's Party",'Pesta Mala'],
+    steps:[
+      story("Mala's Party",'cake', D.STORY_TEXT),
+      {type:'choice', prompt:{t:"When is Mala's birthday?"}, say:"When is Mala's birthday?",
+       options:[{text:'6th April', ok:true, icon:'calendar'},{text:'16th April', icon:'calendar'},{text:'6th May', icon:'calendar'}],
+       hint:{k:'hintStory'}},
+      {type:'choice', prompt:{t:'What do we put up?'}, say:'What do we put up?',
+       options:[{text:'Balloons', ok:true, icon:'balloon'},{text:'Shoes', icon:'book'},{text:'Books', icon:'book'}],
+       hint:{k:'hintStory'}},
+      {type:'choice', prompt:{t:'What does the teacher give her?'}, say:'What does the teacher give her?',
+       options:[{text:'A cake', ok:true, icon:'cake'},{text:'A ball', icon:'balloon'},{text:'A hat', icon:'gift'}],
+       hint:{k:'hintStory'}},
+      {type:'choice', prompt:{t:'How does Mala feel?'}, say:'How does Mala feel?',
+       options:[{text:'Happy', ok:true, icon:'sun'},{text:'Sad', icon:'rain'},{text:'Angry', icon:'fire'}],
+       hint:{k:'hintStory'}}
+    ]},
+  thank:{ unit:'party', hue:'h-green', ico:'turkey', nm:['Thanksgiving','Thanksgiving'],
+    steps:[
+      story('Thanksgiving','turkey', D.THANKS_TEXT),
+      {type:'choice', prompt:{t:'Thanksgiving is in November. True or false?'}, say:'Thanksgiving is in November. True or false?', tf:true,
+       options:[{text:'True', ok:true, icon:'check-badge'},{text:'False', icon:'x-badge'}], hint:{k:'hintStory'}},
+      {type:'choice', prompt:{t:'We eat pizza. True or false?'}, say:'We eat pizza. True or false?', tf:true,
+       options:[{text:'True', icon:'check-badge'},{text:'False', ok:true, icon:'x-badge'}], hint:{k:'hintStory'}},
+      {type:'choice', prompt:{t:'We say thank you. True or false?'}, say:'We say thank you. True or false?', tf:true,
+       options:[{text:'True', ok:true, icon:'check-badge'},{text:'False', icon:'x-badge'}], hint:{k:'hintStory'}},
+      {type:'choice', prompt:{t:'Thanksgiving is in June. True or false?'}, say:'Thanksgiving is in June. True or false?', tf:true,
+       options:[{text:'True', icon:'check-badge'},{text:'False', ok:true, icon:'x-badge'}], hint:{k:'hintStory'}}
+    ]},
+
+  /* --- My Birthday: the birthday-maker activity --- */
+  bday:{ unit:'bd', hue:'h-gold', ico:'gift', nm:['My Birthday','Ulang Tahunku'],
+    steps:[ {type:'activity', act:'birthday'} ]}
+};
+
+D.ordinalCards = function(from,to){
+  var c=[];
+  for (var n=from;n<=to;n++)
+    c.push({pic:D.oForm(n), n:n, shape:(n-1)%7, big:D.ORD[n], sub:'Bahasa: ke-'+n, sent:'Today is the '+D.ORD[n]+'.', say:D.ORD[n]+'. Today is the '+D.ORD[n]+'.'});
+  return c;
+};
+
+/* ================= LEARN: study material (no scoring, PRD §4.3) =================
+   The old card viewer content, kept verbatim. `quiz` links a topic to its
+   quiz lesson — the last card offers the bridge. */
+D.CARD_TOPICS = [
+  {id:'ord1', ico:'badge1', hue:'h-blue',   coff:0, nm:['Numbers 1–10','Bilangan 1–10'],  quiz:'ord1', cards:D.ordinalCards(1,10)},
+  {id:'ord2', ico:'badge2', hue:'h-blue',   coff:3, nm:['Numbers 11–20','Bilangan 11–20'], quiz:'ord2', cards:D.ordinalCards(11,20)},
+  {id:'ord3', ico:'badge3', hue:'h-blue',   coff:5, nm:['Numbers 21–31','Bilangan 21–31'], quiz:'ord3', cards:D.ordinalCards(21,31)},
+  {id:'days', ico:'sun',    hue:'h-gold',   coff:1, nm:['Days','Hari'],   quiz:'days',
+   cards:D.DAYS.map(function(d,i){
+     return {pic:D.DAY_ICO[i], big:d, sub:'Bahasa: '+D.DAYS_ID[i], sent:'Today is '+d+'.', say:d+'. Today is '+d+'.'};
+   })},
+  {id:'mon', ico:'flower',  hue:'h-green',  coff:4, nm:['Months','Bulan'], quiz:'mon1',
+   cards:D.MONTHS.map(function(m,i){
+     return {pic:D.MONTH_ICO[i], big:m, sub:'', sent:'The '+D.oForm(i+1)+' month.', say:m+'. The '+D.ORD[i+1]+' month.'};
+   })},
+  {id:'pre', ico:'onin',    hue:'h-orange', coff:7, nm:['In and On','In dan On'], quiz:'pre',
+   cards:[
+     {pic:'calendar', big:'in', sub:'in + month', sent:'My birthday is in June.', say:'in. My birthday is in June.'},
+     {pic:'balloon',  big:'on', sub:'on + day',   sent:'The party is on Monday.', say:'on. The party is on Monday.'},
+     {pic:'cake',     big:'on', sub:'on + date',  sent:'My birthday is on 3rd June.', say:'on. My birthday is on the third of June.'}
+   ]}
+];
+
+/* flat path order = unlock order */
+D.ORDER = D.UNITS.reduce(function(acc,u){ return acc.concat(u.lessons); },[]);
+
+/* ================= UI strings  [English, Bahasa Indonesia] ================= */
+D.T = {
+  appName:    ["Cali's Calendar Club",'Klub Kalender Cali'],
+  tagline:    ['Learn first, then play. Take your time.','Belajar dulu, baru bermain. Santai, tidak perlu terburu-buru.'],
+  tabLearn:   ['Learn','Belajar'],
+  tabQuiz:    ['Quiz','Kuis'],
+  tabStickers:['Stickers','Stiker'],
+  tabSettings:['Settings','Pengaturan'],
+  learnNote:  ['Read and listen first. No stars, no rush — the quiz is here when you feel ready.','Baca dan dengar dulu. Tidak ada bintang, tidak perlu buru-buru — kuisnya ada di sini saat kamu siap.'],
+  allTopics:  ['All topics','Semua materi'],
+  back:       ['Back','Kembali'],
+  next:       ['Next','Lanjut'],
+  cardOf:     ['Card {a} of {b}','Kartu {a} dari {b}'],
+  nCards:     ['{a} cards','{a} kartu'],
+  trOn:       ['Translation: On','Terjemahan: Nyala'],
+  trOff:      ['Translation: Off','Terjemahan: Mati'],
+  learnAgain: ['Learn again','Belajar lagi'],
+  tryQuiz:    ['Try the quiz','Coba kuis'],
+  stars:      ['stars','bintang'],
+  daysPlayed: ['days played','hari bermain'],
+  soundOn:    ['Sound: On','Suara: Nyala'],
+  on:         ['On','Nyala'],
+  off:        ['Off','Mati'],
+  soundOff:   ['Sound: Off','Suara: Mati'],
+  calmOn:     ['Calm: On','Tenang: Nyala'],
+  calmOff:    ['Calm: Off','Tenang: Mati'],
+  langBtn:    ['Bahasa','English'],
+
+  start:      ['START','MULAI'],
+  check:      ['CHECK','CEK'],
+  cont:       ['CONTINUE','LANJUT'],
+  hear:       ['Hear it','Dengar'],
+  leaveQ:     ['Leave this lesson?','Tinggalkan pelajaran ini?'],
+  leaveNote:  ['Your stars are safe. Nothing is lost.','Bintangmu aman. Tidak ada yang hilang.'],
+  keepGoing:  ['Keep learning','Lanjut belajar'],
+  leaveBtn:   ['Leave lesson','Keluar pelajaran'],
+  lockedTip:  ['Finish “{a}” first. Take your time!','Selesaikan “{a}” dulu ya. Santai!'],
+  of:         ['{a} of {b}','{a} dari {b}'],
+
+  matchPairs: ['Match the pairs','Jodohkan pasangan'],
+  buildWord:  ['Spell the word','Eja kata ini'],
+  buildSentence:['Build the sentence','Susun kalimat ini'],
+  fillBlank:  ['Choose the right word','Pilih kata yang benar'],
+  listenTap:  ['Listen and tap the right one','Dengar dan ketuk yang benar'],
+  storyRead:  ['Read the story. Take your time.','Baca ceritanya. Santai ya.'],
+  storyGo:    ['I am ready!','Aku siap!'],
+  activityNote:['Make your card, read it out, then press the green button.','Buat kartumu, bacakan, lalu tekan tombol hijau.'],
+  iDidIt:     ['I did it!','Aku sudah!'],
+  tapThe:     ['Tap the {a}.','Ketuk yang ke-{a}.'],
+  caldate:    ['DATE','TANGGAL'],
+  matchHowto: ['Tap a card, then find its pair','Ketuk satu kartu, lalu cari pasangannya'],
+  whichOne:   ['Which one is {a}?','Yang mana {a}?'],
+  todayNext:  ['Today is {a}. What day comes next?','Hari ini {a}. Hari berikutnya apa?'],
+  whichMonth: ['Which is the {a} month?','Apa bulan ke-{a}?'],
+  inoronsub:  ['Month only: in. Day or date: on.','Bulan saja: in. Hari atau tanggal: on.'],
+  hintDay:    ['“{i}” means {a}.','“{i}” artinya {a}.'],
+  hintMon:    ['It starts with “{x}”.','Diawali dengan “{x}”.'],
+  hintPre:    ['Month only: in. Day or date: on.','Bulan saja: in. Hari atau tanggal: on.'],
+  hintStory:  ['Read the story again.','Baca lagi ceritanya.'],
+  hintNum:    ['“{f}” reads as “{w}”.','“{f}” dibaca “{w}”.'],
+  hintMatch:  ['Say each card, then find its pair.','Bacakan tiap kartu, lalu cari pasangannya.'],
+  hintSpell:  ['It starts with “{x}…”.','Diawali dengan “{x}…”.'],
+
+  goodTry:    ['Good try!','Kerja bagus sudah mencoba!'],
+  answerIs:   ['The answer is','Jawabannya'],
+  retryNote:  ['We will practice this again at the end.','Ini akan kita latih lagi di akhir.'],
+  notMatch:   ['Not a match yet. Try another pair!','Belum berpasangan. Coba pasangan lain!'],
+  matchedAll: ['You matched them all!','Semua berhasil dipasangkan!'],
+
+  lessonDone: ['Lesson complete!','Pelajaran selesai!'],
+  youDidIt:   ['You did it!','Kamu berhasil!'],
+  starsEarned:['You earned {a} stars','Kamu mendapat {a} bintang'],
+  ptsEarned:  ['+{a} stars this lesson','+{a} bintang dari pelajaran ini'],
+  oneStarMsg: ['Great practice — play again any time!','Latihan bagus — main lagi kapan pun!'],
+  twoStarMsg: ['Nice work! Almost perfect!','Kerja bagus! Hampir sempurna!'],
+  threeStarMsg:['Perfect! First try on everything!','Sempurna! Benar dari percobaan pertama!'],
+  gotSticker: ['You earned the {n} sticker!','Kamu dapat stiker {n}!'],
+  hadSticker: ['You already have this sticker — nice practice!','Stiker ini sudah kamu punya — latihan yang bagus!'],
+  goldenNew:  ['Golden sticker for {n}! You practiced a lot!','Stiker emas untuk {n}! Rajin sekali!'],
+  allGold:    ['All stickers are golden!','Semua stiker sudah emas!'],
+  playForGold:['Play {a} more times for the golden sticker','Main {a} kali lagi untuk stiker emas'],
+  playAgain:  ['Play again','Main lagi'],
+  backPath:   ['Continue','Lanjut'],
+
+  bookOf:     ['Stickers: {a} of {b}','Stiker: {a} dari {b}'],
+  lessonsDone:['{a} of {b} lessons done','{a} dari {b} pelajaran selesai'],
+  champion:   ['You did all {b} lessons. Well done!','Semua {b} pelajaran selesai. Hebat!'],
+  stickersIntro:['Finish a lesson to win its sticker. Play it 3 times for gold!','Selesaikan pelajaran untuk dapat stiker. Main 3 kali untuk emas!'],
+  stickerEmpty:['Not yet','Belum'],
+
+  bdayTitle:  ['My Birthday','Ulang Tahunku'],
+  bdaySub:    ['Say your birthday','Katakan ulang tahunmu'],
+  month:      ['Month','Bulan'],
+  day:        ['Day','Hari'],
+  sayit:      ['Say it with me','Katakan bersamaku'],
+
+  whoPlays:   ['Who is playing?','Siapa yang main?'],
+  setSound:   ['Sound','Suara'],
+  setSoundD:  ['Cheer sounds and reading aloud','Suara sorak dan membaca keras'],
+  setCalm:    ['Calm mode','Mode tenang'],
+  setCalmD:   ['No animations, no confetti','Tanpa animasi, tanpa konfeti'],
+  setLang:    ['Language','Bahasa'],
+  setLangD:   ['Buttons and hints in Bahasa or English','Tombol dan petunjuk Bahasa Indonesia atau English'],
+  setUnlock:  ['Teacher: unlock all lessons','Guru: buka semua pelajaran'],
+  setUnlockD: ['Children can start any lesson','Anak bisa memulai pelajaran mana pun'],
+  setVoice:   ['Reading voice','Suara baca'],
+  setVoiceD:  ['Pick the voice actor for questions and stories. Names with ★ sound the most lively. ★ = lively voices.','Pilih pengisi suara untuk soal dan cerita. Nama dengan ★ terdengar paling hidup.'],
+  voiceAuto:  ['Auto — best available','Otomatis — yang terbaik'],
+  voicePreview:['Hear an example','Dengar contoh'],
+  voiceNone:  ['No voices found in this browser. Try Edge or Chrome for lively voices.','Tidak ada suara di browser ini. Coba Edge atau Chrome untuk suara yang lebih hidup.'],
+  setReset:   ['Reset progress','Atur ulang kemajuan'],
+  setResetD:  ['Stars, stickers and lessons start over. Days played stay.','Bintang, stiker, dan pelajaran diulang. Hari bermain tetap.'],
+  daysLine:   ['Days played: {a}','Hari bermain: {a}'],
+  startover:  ['Start over','Mulai dari awal'],
+  confirmRst: ['Tap again to confirm reset','Ketuk lagi untuk menghapus'],
+  resetDone:  ['All clean! Start whenever you are ready.','Semua bersih! Mulai kapan pun siap.'],
+  okBtn:      ['OK','OK']
+};
+
+/* ================= lesson player copy for exercises ================= */
+D.UNIT_OF = {};
+D.UNITS.forEach(function(u){ u.lessons.forEach(function(l){ D.UNIT_OF[l] = u.id; }); });
+
+})(window.CAL);

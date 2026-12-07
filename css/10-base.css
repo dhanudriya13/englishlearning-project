@@ -1,0 +1,85 @@
+/* 10-base.css — design tokens (our own palette), reset, typography, motion prefs.
+   Everything brand-related lives here as CSS variables so the whole look can
+   be re-themed in one place. All text/background pairs below hold WCAG AA. */
+:root{
+  /* ink + surfaces */
+  --ink:#243b53;          /* main text, outlines (L≈0.041 — AA on every tint below) */
+  --ink-2:#4f6479;        /* secondary text — 4.9:1 on white */
+  --bg:#f5fbf7;           /* near-white page */
+  --paper:#ffffff;
+  --paper-2:#ecf5ef;
+
+  /* brand hues (semantic) */
+  --green:#3cb878;  --green-d:#26794f;  --green-t:#dbf3e4;   /* primary, correct, CTA */
+  --blue:#4c8df6;   --blue-d:#2b5fc0;   --blue-t:#e3edfd;    /* secondary, selection */
+  --gold:#f2b300;   --gold-d:#9a7100;   --gold-t:#fdf0c8;    /* stars, done */
+  --orange:#ff9f43; --orange-d:#b96a12; --orange-t:#ffe8d3;  /* “good try”, never red */
+  --grey:#c3d0dc;   --grey-d:#8fa2b4;   --grey-t:#edf2f6;    /* locked */
+
+  --line:rgba(36,59,83,.22);
+  --focus:#2b5fc0;
+
+  /* shape — chunky 3D */
+  --r:16px;               /* corner radius */
+  --r-lg:22px;
+  --edge:4px;             /* solid bottom edge that compresses on press */
+  --bw:3px;               /* ink border weight */
+
+  /* motion */
+  --t-fast:150ms; --t:200ms; --t-slow:250ms;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+
+  --shadow:0 4px 0 rgba(36,59,83,.16);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{overflow-x:hidden}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Andika','Comic Sans MS',Verdana,sans-serif;   /* rounded, kid-readable fallbacks */
+  font-size:18px;
+  line-height:1.45;
+  min-height:100vh;
+  overflow-x:hidden;
+  padding-bottom:88px;                                        /* room for the bottom tabs */
+}
+h1,h2,h3,button,.f{font-family:'Fredoka','Andika',system-ui,sans-serif}
+h1{font-size:clamp(1.55rem,6vw,2.2rem);margin:10px 0 6px}
+h2{font-size:1.3rem;margin:22px 0 10px}
+p{margin:8px 0}
+img,svg{max-width:100%}
+b,strong{font-weight:700}
+
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+
+/* ---------- focus + a11y helpers ---------- */
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px;border-radius:12px}
+button:focus-visible,[tabindex]:focus-visible,select:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.sr-only{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  clip:rect(0 0 0 0);clip-path:inset(50%);overflow:hidden;white-space:nowrap;
+}
+.skip-link{
+  position:absolute;left:12px;top:-60px;z-index:99;
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:12px;
+  padding:10px 16px;font-weight:700;text-decoration:none;color:var(--ink);
+  transition:top var(--t-fast) ease;
+}
+.skip-link:focus{top:10px}
+
+/* ---------- motion policy ----------
+   Calm mode = no motion at all. prefers-reduced-motion = same.
+   Nothing here may hide information — every animation is decoration. */
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* lesson focus mode: freeze the background */
+body.in-focus{overflow:hidden}
+
+noscript p{
+  background:var(--gold-t);border:var(--bw) solid var(--ink);border-radius:14px;
+  padding:12px;font-weight:700;margin-top:14px;
+}
