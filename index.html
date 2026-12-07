@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Calendar Adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <button class="btn" id="navMap" type="button">🗺️ Map</button>
+    <span class="pill" id="starPill" aria-live="polite">⭐ <span id="starCount">0</span>&nbsp;<span id="starWord">stars</span></span>
+    <span class="spacer"></span>
+    <button class="btn" id="navLang" type="button">🇮🇩 Bahasa</button>
+    <button class="btn" id="navSound" type="button" aria-pressed="true">🔊 Sound: On</button>
+    <button class="btn" id="navCalm" type="button" aria-pressed="false">🌿 Calm: Off</button>
+  </div>
+</header>
+
+<noscript><div class="wrap"><p>My Calendar Adventure needs JavaScript. Please ask a grown-up to turn it on.</p></div></noscript>
+
+<main id="app" class="wrap"></main>
+
+<script src="js/01-data.js"></script>
+<script src="js/02-icons.js"></script>
+<script src="js/03-core.js"></script>
+<script src="js/04-fx.js"></script>
+<script src="js/05-home.js"></script>
+<script src="js/06-learn.js"></script>
+<script src="js/07-games.js"></script>
+<script src="js/08-birthday.js"></script>
+<script src="js/09-app.js"></script>
+</body>
+</html>

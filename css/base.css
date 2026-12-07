@@ -1,0 +1,100 @@
+/* base.css — theme, top bar, buttons, layout, base motion rules */
+:root{
+  --bg:#dff1fb;
+  --ink:#17324d;
+  --accent:#ffd23f;
+  --card:#ffffff;
+  --line:rgba(23,50,77,.24);
+  --soft:#eaf6fd;
+  /* rainbow set (decoration only — every cue also has text or a symbol) */
+  --red:#ff6b6b;      --red-p:#ffdfdf;
+  --orange:#ff9f43;   --orange-p:#ffecd2;
+  --yellow:#ffd23f;   --yellow-p:#fff6d4;
+  --green:#51cf66;    --green-p:#ddf8e0;
+  --teal:#20c997;     --teal-p:#d8f7ec;
+  --blue:#4dabf7;     --blue-p:#e0efff;
+  --violet:#9775fa;   --violet-p:#ece4ff;
+  --pink:#f783ac;     --pink-p:#ffe3ef;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(255,167,207,.45) 0 90px, transparent 91px),
+    radial-gradient(circle at 94% 24%, rgba(153,217,255,.5) 0 70px, transparent 71px),
+    radial-gradient(circle at 88% 88%, rgba(168,230,161,.5) 0 120px, transparent 121px),
+    radial-gradient(circle at 6% 78%, rgba(255,225,133,.5) 0 85px, transparent 86px),
+    radial-gradient(circle at 50% 108%, rgba(151,117,250,.25) 0 130px, transparent 131px);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:'Andika',Verdana,'Segoe UI',sans-serif;
+  font-size:18px;
+  line-height:1.45;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+h1,h2,h3,.word,.numbig,.tile .nm,.choice,button{
+  font-family:'Fredoka','Andika',system-ui,sans-serif;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 48px}
+
+/* ---------- top bar ---------- */
+header.topbar{
+  position:sticky;top:0;z-index:10;
+  background:rgba(223,241,251,.97);
+  border-bottom:4px solid var(--yellow);
+  box-shadow:0 2px 0 var(--orange), 0 4px 14px rgba(23,50,77,.15);
+}
+.topbar .inner{
+  max-width:860px;margin:0 auto;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:8px 12px;
+}
+.spacer{flex:1}
+.pill{
+  position:relative;
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:52px;padding:6px 14px;border-radius:26px;
+  border:3px solid var(--ink);background:var(--yellow-p);
+  font-weight:700;font-size:1rem;
+  box-shadow:0 3px 0 rgba(23,50,77,.18);
+}
+
+/* ---------- buttons (chunky 3D style) ---------- */
+.btn{
+  min-height:52px;padding:10px 18px;
+  border-radius:16px;border:3px solid var(--ink);
+  background:var(--card);color:var(--ink);
+  font-size:1rem;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 4px 0 rgba(23,50,77,.22);
+}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(23,50,77,.22)}
+.btn.primary{background:var(--accent)}
+.btn.danger{background:var(--red-p);border-style:dashed}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn:focus-visible,
+.choice:focus-visible,
+.tile:focus-visible,
+.avatar:focus-visible,
+select:focus-visible,
+[tabindex="-1"]:focus-visible{
+  outline:4px solid var(--ink);outline-offset:3px;border-radius:14px;
+}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.row.center{justify-content:center}
+.center{text-align:center}
+
+/* ---------- base motion ---------- */
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.pop{animation:pop .45s ease-out}
+body.calm .pop{animation:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+noscript p{
+  background:var(--accent);border:3px solid var(--ink);border-radius:14px;
+  padding:12px;font-weight:700;
+}
