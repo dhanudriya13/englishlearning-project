@@ -112,6 +112,7 @@ learn.renderCard = function(autoSpeak){
     h.$('nextBtn').addEventListener('click', function(){ view.card++; learn.renderCard(true); });
   }
   if (autoSpeak) h.speak(c.say, 'content');
+  h.preload(t.cards.map(function(x){ return x.say; }));   /* next card is ready instantly */
   h.$('pageTitle') && h.$('pageTitle').focus({preventScroll:true});
 };
 

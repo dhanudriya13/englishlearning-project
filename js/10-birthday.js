@@ -17,6 +17,7 @@ birthday.mount = function(stage, ctx){
     return 'My birthday is in '+D.MONTHS[bd.m]+'. It is on the '+D.ORD[bd.d]+' of '+D.MONTHS[bd.m]+'.';
   }
   function draw(){
+    h.preload([sayText()]);
     stage.innerHTML =
         '<div style="width:100%;display:flex;flex-direction:column;align-items:center">'
       + '<h2 class="pl-q" style="margin:6px 0 2px">'+CAL.ico('cake',28,true)+' '+h.esc(h.t('bdayTitle'))+'</h2>'

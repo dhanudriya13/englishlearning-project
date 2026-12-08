@@ -30,19 +30,23 @@ css/30-screens.css  home path, lesson player, exercises, feedback, celebration, 
 css/40-fx.css       keyframes + decoration-only effects (all disabled by Calm / reduced-motion)
 js/01-content.js    ALL learning content as data: units, lessons, exercises, EN/ID strings
 js/02-icons.js      inline SVG pictograms + Cali mascot (no emoji for learning content)
-js/03-core.js       state, storage, speech (en-GB + voice picker, energy styles), Web Audio UI sounds
+js/02b-voicemap.js  GENERATED exact-text → clip-id map for the recorded voice (do not edit)
+js/03-core.js       state, storage, voice (MP3-first + speechSynthesis fallback), Web Audio UI sounds
 js/04-shell.js      top bar, bottom tabs / sidebar, router, confirm dialog, toast, confetti
 js/05-path.js       Quiz tab: winding unit path with locked / current / done nodes
 js/06-lesson.js     lesson player: progress, retry-at-end queue, feedback, celebration
 js/07-exercises.js  the five exercise kinds (choice, match, build, gap, listen)
 js/08-rewards.js    sticker book
-js/09-settings.js   profiles, sound/calm/language, voice picker, teacher "unlock all", reset
+js/09-settings.js   profiles, sound/calm/language, voice speed + fallback voice, teacher "unlock all", reset
 js/10-birthday.js   My Birthday activity
 js/11-learn.js      Learn tab: unscored study cards (PRD §4.3) with a "Try the quiz" bridge
 js/12-store.js      Store: spend stars on color themes and Cali hats (voluntary, nothing lost)
 js/99-app.js        boot
-build.js            zero-dependency bundler → dist/index.html
+build.js            zero-dependency bundler → dist/index.html + copies audio/ → dist/audio/
+tools/              voice pipeline: tts.config.json, build-manifest.js, gen-audio.js
+audio/              generated MP3 clips (audio/id/ = Bahasa lines) + manifest.json
 qa/                 Playwright checks (see below)
+vercel.json         static deploy: build `node build.js`, publish `dist/`
 ```
 
 Adding a lesson: append to `D.LESSONS` in `js/01-content.js` and add its id to a unit's
@@ -62,12 +66,119 @@ node build.js     # writes dist/index.html — everything inlined, no dependenci
 Fonts come from Google Fonts when online; the app falls back to system fonts offline and
 everything else works.
 
+## Cali's recorded voice (ElevenLabs → pre-generated MP3s)
+
+Every spoken line plays a pre-generated MP3 of one friendly voice (currently
+**George**, ElevenLabs `eleven_multilingual_v2`, `mp3_44100_64`). How it works:
+
+- `h.speak(text)` looks the **exact text** up in `js/02b-voicemap.js` (generated) and
+  plays `audio/<id>.mp3`; Bahasa lines live in `audio/id/<id>.mp3`.
+- Missing/blocked/failed files fall back to the browser's `speechSynthesis`
+  (en-US preferred, slow rate), so the app never goes silent.
+- Nothing plays before the first tap (mobile autoplay rules); the one line a screen
+  wanted is replayed right after that first tap.
+- The **Sound** toggle stops playback immediately.
+- Voice id / model / per-kind settings (word, sentence, instruction, praise,
+  tryagain, id) live in `tools/tts.config.json` — nothing is hardcoded.
+- **The API key is never in the repo or the browser**: `tools/gen-audio.js` reads
+  `ELEVENLABS_API_KEY` from the environment or from the git-ignored `.env`.
+  Speech **recognition** (the "Say it out loud!" exercises) is unchanged.
+
+### Workflow
+
+```
+node tools/build-manifest.js        # scan js/01-content.js → audio/manifest.json + js/02b-voicemap.js
+node tools/gen-audio.js --dry-run   # count lines/characters first — no API calls
+node tools/gen-audio.js --jobs 1    # generate what's missing (free plans reject concurrency)
+node tools/gen-audio.js --only praise --force   # redo one kind after tweaking settings
+node build.js                       # dist/index.html + dist/audio/ for Vercel
+```
+
+The clip id is `sha1(text + voiceId + kind + settings)` (first 10 hex chars): change a
+lesson line, the voice or the settings and the id changes, so re-running the commands
+above only requests what's genuinely new. `gen-audio.js` never overwrites an existing
+file unless you pass `--force`. It stops cleanly on 401/quota/voice-access and retries
+429/409/5xx with backoff.
+
+### Character budget (current state)
+
+| set | lines | chars | status |
+|---|---|---|---|
+| core (words, instructions, sentences, praise, retry, celebration, Bahasa) | 287 | 7,338 | ✅ generated in `audio/` |
+| birthday combinations ("… It is on the eleventh of June.") | 366 | 21,727 | ⏳ deferred — free plan ≈ 10k chars/month |
+
+Missing birthday lines read with the browser voice until generated; after each monthly
+quota reset re-run `node tools/gen-audio.js --jobs 1` — it continues where it left off
+(one birthday line already exists from the sample pass).
+
+### Swap the voice or hand-record a line
+
+- **New voice:** put its id in `tools/tts.config.json` (`voiceId`/`voiceName`), re-run
+  `build-manifest.js`, then `gen-audio.js --jobs 1`, then `node build.js`.
+  Note: free plans cannot synthesize *library* voices via the API (`paid_plan_required`)
+  — use your own Voice Design voice; George works on free.
+- **Human recording:** record any line, encode as mp3, and overwrite the file directly,
+  e.g. `cp my-recording.mp3 audio/e2ffadd42c.mp3` ("Great job!"). The app plays whatever
+  the file contains; the generator never touches existing files (skip-when-not-forced).
+  Re-run `node build.js` to refresh `dist/`.
+
+### Bahasa Indonesia lines to check yourself
+
+These 34 lines (kind `id`) are spoken by the English voice — please listen and check the
+pronunciation (files in `audio/id/`):
+
+| file | text |
+|---|---|
+| `0825c51e35.mp3` | Kamu berhasil! Pelajaran selesai! |
+| `17a41c485a.mp3` | Kerja bagus! Hampir sempurna! |
+| `2ba55f3186.mp3` | Latihan bagus — main lagi kapan pun! |
+| `638ca64c7a.mp3` | Sempurna! Benar dari percobaan pertama! |
+| `99044157c7.mp3` | Stiker ini sudah kamu punya — latihan yang bagus! |
+| `df4b9a3f80.mp3` | Belum berpasangan. Coba pasangan lain! |
+| `8ebf6adeb7.mp3` | Main 1 kali lagi untuk stiker emas |
+| `b314ea0407.mp3` | Main 2 kali lagi untuk stiker emas |
+| `5a577628c6.mp3` | Minggu |
+| `85ce159926.mp3` | Senin |
+| `4c8a152017.mp3` | Selasa |
+| `80bdcaa0cf.mp3` | Kamis |
+| `84cbc2377d.mp3` | Kamu dapat stiker Bulan 1–6! |
+| `38f2e16f5c.mp3` | Kamu dapat stiker Bulan 7–12! |
+| `4045e76c6f.mp3` | Kamu dapat stiker In dan On! |
+| `2fc803c62f.mp3` | Kamu dapat stiker ke-1 s/d ke-10! |
+| `fdb211e7bc.mp3` | Kamu dapat stiker ke-11 s/d ke-20! |
+| `c5291e91b6.mp3` | Kamu dapat stiker ke-21 s/d ke-31! |
+| `1eeac48a16.mp3` | Kamu dapat stiker Ketuk Tanggal! |
+| `fc5971f177.mp3` | Kamu dapat stiker Pesta Mala! |
+| `52c30fed49.mp3` | Kamu dapat stiker Thanksgiving! |
+| `69e7f68280.mp3` | Kamu dapat stiker Tujuh Hari! |
+| `f1a068c53b.mp3` | Kamu dapat stiker Ulang Tahunku! |
+| `91ac082588.mp3` | Stiker emas untuk Bulan 1–6! Rajin sekali! |
+| `e8affe9bea.mp3` | Stiker emas untuk Bulan 7–12! Rajin sekali! |
+| `217c89a08e.mp3` | Stiker emas untuk In dan On! Rajin sekali! |
+| `6904d9e881.mp3` | Stiker emas untuk ke-1 s/d ke-10! Rajin sekali! |
+| `937cbdc34a.mp3` | Stiker emas untuk ke-11 s/d ke-20! Rajin sekali! |
+| `43cab9fc78.mp3` | Stiker emas untuk ke-21 s/d ke-31! Rajin sekali! |
+| `55d67f486a.mp3` | Stiker emas untuk Ketuk Tanggal! Rajin sekali! |
+| `36bbf11f19.mp3` | Stiker emas untuk Pesta Mala! Rajin sekali! |
+| `8ddef10bf8.mp3` | Stiker emas untuk Thanksgiving! Rajin sekali! |
+| `9b1277661f.mp3` | Stiker emas untuk Tujuh Hari! Rajin sekali! |
+| `7384e8c6dc.mp3` | Stiker emas untuk Ulang Tahunku! Rajin sekali! |
+
+If a line pronounces badly, the quickest fix is a human recording: overwrite
+`audio/id/<id>.mp3` (see above).
+
+### Deploy (Vercel)
+
+`vercel.json` sets `buildCommand: node build.js` and `outputDirectory: dist`, so the
+deployed site serves `dist/index.html` **and** `dist/audio/`. Keep the MP3s committed —
+Vercel never calls the ElevenLabs API.
+
 ## Save data (localStorage, wrapped in try/catch — the app works without it)
 
 - `cal` / `cal_p2` / `cal_p3` — per-profile progress:
   `{stars, earned, daysPlayed, lastDay, lessons:{id:{stars, plays}}, shop:{owned, theme, hat}}`
   (the old `{done, play}` shape is migrated automatically; stars carry over)
-- `cal_prefs` — `{sound, calm, lang, profile, unlockAll}`
+- `cal_prefs` — `{sound, calm, lang, profile, unlockAll, voice, showTr, speed}`
 
 "Days played" counts calendar days touched. It never resets and never scolds; reset keeps it.
 
@@ -89,6 +200,8 @@ npx playwright install firefox                # one-time
 node qa/smoke.js                              # full touch + keyboard flows, 360/1280, calm
 node qa/verify.js                             # edge cases: storage blocked, reduced motion,
                                               # file:// bundle, retry queue, Bahasa
+node qa/voice.js                              # recorded voice: manifest coverage, clip routing,
+                                              # fallback on missing file, Sound-off silence, speed
 ```
 
 Both exit non-zero on any failure and expect "ALL GREEN".

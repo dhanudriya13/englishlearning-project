@@ -1,0 +1,3267 @@
+[
+ {
+  "id": "da647b373c",
+  "text": "Amazing!",
+  "kind": "praise"
+ },
+ {
+  "id": "49e08d1e70",
+  "text": "Fantastic!",
+  "kind": "praise"
+ },
+ {
+  "id": "e2ffadd42c",
+  "text": "Great job!",
+  "kind": "praise"
+ },
+ {
+  "id": "516f186b37",
+  "text": "Great practice — play again any time!",
+  "kind": "praise"
+ },
+ {
+  "id": "9dec3de323",
+  "text": "Nice one!",
+  "kind": "praise"
+ },
+ {
+  "id": "710fd124eb",
+  "text": "Nice work! Almost perfect!",
+  "kind": "praise"
+ },
+ {
+  "id": "1818a27a27",
+  "text": "Perfect! First try on everything!",
+  "kind": "praise"
+ },
+ {
+  "id": "d61b9d95d0",
+  "text": "Well done!",
+  "kind": "praise"
+ },
+ {
+  "id": "5107918454",
+  "text": "Wow, super!",
+  "kind": "praise"
+ },
+ {
+  "id": "069f0c0c49",
+  "text": "You already have this sticker — nice practice!",
+  "kind": "praise"
+ },
+ {
+  "id": "8223ac6205",
+  "text": "You are a star!",
+  "kind": "praise"
+ },
+ {
+  "id": "fb5f517770",
+  "text": "You did it! Lesson complete!",
+  "kind": "praise"
+ },
+ {
+  "id": "029398a02c",
+  "text": "You got it!",
+  "kind": "praise"
+ },
+ {
+  "id": "f631a08112",
+  "text": "Almost there! Try another one.",
+  "kind": "tryagain"
+ },
+ {
+  "id": "ec4a5605b4",
+  "text": "Good try! Let’s look again.",
+  "kind": "tryagain"
+ },
+ {
+  "id": "615049f3c7",
+  "text": "Nice try! Listen one more time.",
+  "kind": "tryagain"
+ },
+ {
+  "id": "9b640d5fad",
+  "text": "Not a match yet. Try another pair!",
+  "kind": "tryagain"
+ },
+ {
+  "id": "c26936ec1c",
+  "text": "Play 1 more times for the golden sticker",
+  "kind": "tryagain"
+ },
+ {
+  "id": "76bddcb22e",
+  "text": "Play 2 more times for the golden sticker",
+  "kind": "tryagain"
+ },
+ {
+  "id": "60c8032176",
+  "text": "So close! Think about it one more time.",
+  "kind": "tryagain"
+ },
+ {
+  "id": "6bd3673298",
+  "text": "Take your time. Tap the speaker to hear it.",
+  "kind": "tryagain"
+ },
+ {
+  "id": "f8a9dd83f3",
+  "text": "That’s okay. Have another go!",
+  "kind": "tryagain"
+ },
+ {
+  "id": "df4b9a3f80",
+  "text": "Belum berpasangan. Coba pasangan lain!",
+  "kind": "id"
+ },
+ {
+  "id": "80bdcaa0cf",
+  "text": "Kamis",
+  "kind": "id"
+ },
+ {
+  "id": "0825c51e35",
+  "text": "Kamu berhasil! Pelajaran selesai!",
+  "kind": "id"
+ },
+ {
+  "id": "84cbc2377d",
+  "text": "Kamu dapat stiker Bulan 1–6!",
+  "kind": "id"
+ },
+ {
+  "id": "38f2e16f5c",
+  "text": "Kamu dapat stiker Bulan 7–12!",
+  "kind": "id"
+ },
+ {
+  "id": "4045e76c6f",
+  "text": "Kamu dapat stiker In dan On!",
+  "kind": "id"
+ },
+ {
+  "id": "2fc803c62f",
+  "text": "Kamu dapat stiker ke-1 s/d ke-10!",
+  "kind": "id"
+ },
+ {
+  "id": "fdb211e7bc",
+  "text": "Kamu dapat stiker ke-11 s/d ke-20!",
+  "kind": "id"
+ },
+ {
+  "id": "c5291e91b6",
+  "text": "Kamu dapat stiker ke-21 s/d ke-31!",
+  "kind": "id"
+ },
+ {
+  "id": "1eeac48a16",
+  "text": "Kamu dapat stiker Ketuk Tanggal!",
+  "kind": "id"
+ },
+ {
+  "id": "fc5971f177",
+  "text": "Kamu dapat stiker Pesta Mala!",
+  "kind": "id"
+ },
+ {
+  "id": "52c30fed49",
+  "text": "Kamu dapat stiker Thanksgiving!",
+  "kind": "id"
+ },
+ {
+  "id": "69e7f68280",
+  "text": "Kamu dapat stiker Tujuh Hari!",
+  "kind": "id"
+ },
+ {
+  "id": "f1a068c53b",
+  "text": "Kamu dapat stiker Ulang Tahunku!",
+  "kind": "id"
+ },
+ {
+  "id": "17a41c485a",
+  "text": "Kerja bagus! Hampir sempurna!",
+  "kind": "id"
+ },
+ {
+  "id": "2ba55f3186",
+  "text": "Latihan bagus — main lagi kapan pun!",
+  "kind": "id"
+ },
+ {
+  "id": "8ebf6adeb7",
+  "text": "Main 1 kali lagi untuk stiker emas",
+  "kind": "id"
+ },
+ {
+  "id": "b314ea0407",
+  "text": "Main 2 kali lagi untuk stiker emas",
+  "kind": "id"
+ },
+ {
+  "id": "5a577628c6",
+  "text": "Minggu",
+  "kind": "id"
+ },
+ {
+  "id": "4c8a152017",
+  "text": "Selasa",
+  "kind": "id"
+ },
+ {
+  "id": "638ca64c7a",
+  "text": "Sempurna! Benar dari percobaan pertama!",
+  "kind": "id"
+ },
+ {
+  "id": "85ce159926",
+  "text": "Senin",
+  "kind": "id"
+ },
+ {
+  "id": "91ac082588",
+  "text": "Stiker emas untuk Bulan 1–6! Rajin sekali!",
+  "kind": "id"
+ },
+ {
+  "id": "e8affe9bea",
+  "text": "Stiker emas untuk Bulan 7–12! Rajin sekali!",
+  "kind": "id"
+ },
+ {
+  "id": "217c89a08e",
+  "text": "Stiker emas untuk In dan On! Rajin sekali!",
+  "kind": "id"
+ },
+ {
+  "id": "6904d9e881",
+  "text": "Stiker emas untuk ke-1 s/d ke-10! Rajin sekali!",
+  "kind": "id"
+ },
+ {
+  "id": "937cbdc34a",
+  "text": "Stiker emas untuk ke-11 s/d ke-20! Rajin sekali!",
+  "kind": "id"
+ },
+ {
+  "id": "43cab9fc78",
+  "text": "Stiker emas untuk ke-21 s/d ke-31! Rajin sekali!",
+  "kind": "id"
+ },
+ {
+  "id": "55d67f486a",
+  "text": "Stiker emas untuk Ketuk Tanggal! Rajin sekali!",
+  "kind": "id"
+ },
+ {
+  "id": "36bbf11f19",
+  "text": "Stiker emas untuk Pesta Mala! Rajin sekali!",
+  "kind": "id"
+ },
+ {
+  "id": "8ddef10bf8",
+  "text": "Stiker emas untuk Thanksgiving! Rajin sekali!",
+  "kind": "id"
+ },
+ {
+  "id": "9b1277661f",
+  "text": "Stiker emas untuk Tujuh Hari! Rajin sekali!",
+  "kind": "id"
+ },
+ {
+  "id": "7384e8c6dc",
+  "text": "Stiker emas untuk Ulang Tahunku! Rajin sekali!",
+  "kind": "id"
+ },
+ {
+  "id": "99044157c7",
+  "text": "Stiker ini sudah kamu punya — latihan yang bagus!",
+  "kind": "id"
+ },
+ {
+  "id": "5de9245680",
+  "text": "10th",
+  "kind": "word"
+ },
+ {
+  "id": "1fe954b187",
+  "text": "11th",
+  "kind": "word"
+ },
+ {
+  "id": "72be7ec059",
+  "text": "12th",
+  "kind": "word"
+ },
+ {
+  "id": "17d998d995",
+  "text": "13th",
+  "kind": "word"
+ },
+ {
+  "id": "4d2821fff4",
+  "text": "15th",
+  "kind": "word"
+ },
+ {
+  "id": "c3dd245d0c",
+  "text": "16th April",
+  "kind": "word"
+ },
+ {
+  "id": "78ac36db98",
+  "text": "17th",
+  "kind": "word"
+ },
+ {
+  "id": "99ee1d7775",
+  "text": "20th",
+  "kind": "word"
+ },
+ {
+  "id": "7241f86bb9",
+  "text": "22nd",
+  "kind": "word"
+ },
+ {
+  "id": "134ddb4bba",
+  "text": "27th",
+  "kind": "word"
+ },
+ {
+  "id": "4310ce3325",
+  "text": "2nd",
+  "kind": "word"
+ },
+ {
+  "id": "0ccfb2859e",
+  "text": "30th",
+  "kind": "word"
+ },
+ {
+  "id": "7ee2d7836b",
+  "text": "31st",
+  "kind": "word"
+ },
+ {
+  "id": "2cd336da90",
+  "text": "3rd",
+  "kind": "word"
+ },
+ {
+  "id": "10bb052466",
+  "text": "4th",
+  "kind": "word"
+ },
+ {
+  "id": "c5a1a3a436",
+  "text": "5th",
+  "kind": "word"
+ },
+ {
+  "id": "a87ab741c3",
+  "text": "6th",
+  "kind": "word"
+ },
+ {
+  "id": "26ea7cd500",
+  "text": "6th April",
+  "kind": "word"
+ },
+ {
+  "id": "9a472e8a7c",
+  "text": "6th May",
+  "kind": "word"
+ },
+ {
+  "id": "0c9a81d616",
+  "text": "9th",
+  "kind": "word"
+ },
+ {
+  "id": "4184be291a",
+  "text": "A ball",
+  "kind": "word"
+ },
+ {
+  "id": "610097e0c0",
+  "text": "A cake",
+  "kind": "word"
+ },
+ {
+  "id": "8d3bf48394",
+  "text": "A hat",
+  "kind": "word"
+ },
+ {
+  "id": "bd47cf3e92",
+  "text": "Angry",
+  "kind": "word"
+ },
+ {
+  "id": "d968a18929",
+  "text": "April",
+  "kind": "word"
+ },
+ {
+  "id": "35b88ebb2e",
+  "text": "August",
+  "kind": "word"
+ },
+ {
+  "id": "daab9f61de",
+  "text": "Balloons",
+  "kind": "word"
+ },
+ {
+  "id": "95def69560",
+  "text": "Books",
+  "kind": "word"
+ },
+ {
+  "id": "fefc4abb66",
+  "text": "December",
+  "kind": "word"
+ },
+ {
+  "id": "42d15d3490",
+  "text": "eighth",
+  "kind": "word"
+ },
+ {
+  "id": "add2248972",
+  "text": "eleventh",
+  "kind": "word"
+ },
+ {
+  "id": "0af8cba7b0",
+  "text": "False",
+  "kind": "word"
+ },
+ {
+  "id": "8d6c14f077",
+  "text": "February",
+  "kind": "word"
+ },
+ {
+  "id": "5009e566a1",
+  "text": "fifteenth",
+  "kind": "word"
+ },
+ {
+  "id": "0d8ea3610f",
+  "text": "fifth",
+  "kind": "word"
+ },
+ {
+  "id": "fb838adf8e",
+  "text": "first",
+  "kind": "word"
+ },
+ {
+  "id": "a4b25f159d",
+  "text": "fourteenth",
+  "kind": "word"
+ },
+ {
+  "id": "ebf1b24fde",
+  "text": "fourth",
+  "kind": "word"
+ },
+ {
+  "id": "c3a1898342",
+  "text": "Friday",
+  "kind": "word"
+ },
+ {
+  "id": "ba672d1b48",
+  "text": "Happy",
+  "kind": "word"
+ },
+ {
+  "id": "03408a5983",
+  "text": "Happy Birthday",
+  "kind": "word"
+ },
+ {
+  "id": "8c56b34ff3",
+  "text": "January",
+  "kind": "word"
+ },
+ {
+  "id": "ed64806d4b",
+  "text": "July",
+  "kind": "word"
+ },
+ {
+  "id": "5434ad4625",
+  "text": "June",
+  "kind": "word"
+ },
+ {
+  "id": "f2738d2afd",
+  "text": "March",
+  "kind": "word"
+ },
+ {
+  "id": "a6cdd3e1ee",
+  "text": "May",
+  "kind": "word"
+ },
+ {
+  "id": "c7ebf0bea9",
+  "text": "Monday",
+  "kind": "word"
+ },
+ {
+  "id": "a67435bd6f",
+  "text": "nineteenth",
+  "kind": "word"
+ },
+ {
+  "id": "66d4b19719",
+  "text": "ninth",
+  "kind": "word"
+ },
+ {
+  "id": "75f9e7aadd",
+  "text": "November",
+  "kind": "word"
+ },
+ {
+  "id": "aaa5086328",
+  "text": "October",
+  "kind": "word"
+ },
+ {
+  "id": "b18f27bf34",
+  "text": "Sad",
+  "kind": "word"
+ },
+ {
+  "id": "b672ec0d08",
+  "text": "Saturday",
+  "kind": "word"
+ },
+ {
+  "id": "d3a9245ebd",
+  "text": "second",
+  "kind": "word"
+ },
+ {
+  "id": "9a6f9d4d98",
+  "text": "September",
+  "kind": "word"
+ },
+ {
+  "id": "1f1bdf702c",
+  "text": "seventeenth",
+  "kind": "word"
+ },
+ {
+  "id": "f83828efdf",
+  "text": "seventh",
+  "kind": "word"
+ },
+ {
+  "id": "c89fb1f9c5",
+  "text": "Shoes",
+  "kind": "word"
+ },
+ {
+  "id": "8e3405fc1a",
+  "text": "sixth",
+  "kind": "word"
+ },
+ {
+  "id": "57f6a0d988",
+  "text": "Sunday",
+  "kind": "word"
+ },
+ {
+  "id": "0006ee0144",
+  "text": "tenth",
+  "kind": "word"
+ },
+ {
+  "id": "4e4c453e69",
+  "text": "Thanksgiving",
+  "kind": "word"
+ },
+ {
+  "id": "f52e51ad5d",
+  "text": "third",
+  "kind": "word"
+ },
+ {
+  "id": "d39f7c45c9",
+  "text": "thirteenth",
+  "kind": "word"
+ },
+ {
+  "id": "7e8e0d54a8",
+  "text": "thirtieth",
+  "kind": "word"
+ },
+ {
+  "id": "90d1ec1f9e",
+  "text": "thirty-first",
+  "kind": "word"
+ },
+ {
+  "id": "5fd11415ba",
+  "text": "Thursday",
+  "kind": "word"
+ },
+ {
+  "id": "2fe1eb5679",
+  "text": "True",
+  "kind": "word"
+ },
+ {
+  "id": "63d8b2625e",
+  "text": "Tuesday",
+  "kind": "word"
+ },
+ {
+  "id": "b516eefeac",
+  "text": "twelfth",
+  "kind": "word"
+ },
+ {
+  "id": "0c0204a6b8",
+  "text": "twentieth",
+  "kind": "word"
+ },
+ {
+  "id": "26467841cc",
+  "text": "twenty-fifth",
+  "kind": "word"
+ },
+ {
+  "id": "f74ac3bda0",
+  "text": "twenty-first",
+  "kind": "word"
+ },
+ {
+  "id": "95d9221bd4",
+  "text": "twenty-fourth",
+  "kind": "word"
+ },
+ {
+  "id": "acaf7b56c6",
+  "text": "twenty-second",
+  "kind": "word"
+ },
+ {
+  "id": "20884ebe57",
+  "text": "twenty-seventh",
+  "kind": "word"
+ },
+ {
+  "id": "f15d9a4cfc",
+  "text": "twenty-sixth",
+  "kind": "word"
+ },
+ {
+  "id": "35d8072436",
+  "text": "twenty-third",
+  "kind": "word"
+ },
+ {
+  "id": "c717e48a5c",
+  "text": "Wednesday",
+  "kind": "word"
+ },
+ {
+  "id": "8eb79bd51c",
+  "text": "Build the sentence: My birthday is in June.",
+  "kind": "instruction"
+ },
+ {
+  "id": "1f4ecf6427",
+  "text": "How does Mala feel?",
+  "kind": "instruction"
+ },
+ {
+  "id": "2ece119d44",
+  "text": "Listen. Which one is Friday?",
+  "kind": "instruction"
+ },
+ {
+  "id": "2d5f89ba9d",
+  "text": "Match the pairs.",
+  "kind": "instruction"
+ },
+ {
+  "id": "3fbebb47dc",
+  "text": "My birthday is blank 3rd June. In or on?",
+  "kind": "instruction"
+ },
+ {
+  "id": "aa372825ee",
+  "text": "My birthday is blank June. In or on?",
+  "kind": "instruction"
+ },
+ {
+  "id": "b0c7e49b05",
+  "text": "My birthday. When is your birthday?",
+  "kind": "instruction"
+ },
+ {
+  "id": "9a2c5ee9e5",
+  "text": "Say it: December.",
+  "kind": "instruction"
+ },
+ {
+  "id": "b8d78b387c",
+  "text": "Say it: eleventh.",
+  "kind": "instruction"
+ },
+ {
+  "id": "b6ded8dc9b",
+  "text": "Say it: first.",
+  "kind": "instruction"
+ },
+ {
+  "id": "22905acb26",
+  "text": "Say it: Happy Birthday.",
+  "kind": "instruction"
+ },
+ {
+  "id": "18a64b0833",
+  "text": "Say it: March.",
+  "kind": "instruction"
+ },
+ {
+  "id": "3b6d763663",
+  "text": "Say it: My birthday is in June.",
+  "kind": "instruction"
+ },
+ {
+  "id": "6e92d74749",
+  "text": "Say it: Thanksgiving.",
+  "kind": "instruction"
+ },
+ {
+  "id": "08c27b0114",
+  "text": "Say it: Tuesday.",
+  "kind": "instruction"
+ },
+ {
+  "id": "927122ff9e",
+  "text": "Say it: twenty-first.",
+  "kind": "instruction"
+ },
+ {
+  "id": "4674740562",
+  "text": "School starts blank July. In or on?",
+  "kind": "instruction"
+ },
+ {
+  "id": "50820f3657",
+  "text": "Spell the word: July.",
+  "kind": "instruction"
+ },
+ {
+  "id": "bb611f362a",
+  "text": "Spell the word: March.",
+  "kind": "instruction"
+ },
+ {
+  "id": "e9040994cf",
+  "text": "Spell the word: third.",
+  "kind": "instruction"
+ },
+ {
+  "id": "54313749ee",
+  "text": "Spell the word: Tuesday.",
+  "kind": "instruction"
+ },
+ {
+  "id": "c273edbe94",
+  "text": "Spell the word: twelfth.",
+  "kind": "instruction"
+ },
+ {
+  "id": "cf0ba36ee0",
+  "text": "Tap the second.",
+  "kind": "instruction"
+ },
+ {
+  "id": "6c92b48136",
+  "text": "Tap the seventeenth.",
+  "kind": "instruction"
+ },
+ {
+  "id": "059aaf63ca",
+  "text": "Tap the seventh.",
+  "kind": "instruction"
+ },
+ {
+  "id": "f9e047cfe9",
+  "text": "Tap the thirty-first.",
+  "kind": "instruction"
+ },
+ {
+  "id": "5af9d1dd8e",
+  "text": "Tap the twelfth.",
+  "kind": "instruction"
+ },
+ {
+  "id": "90c1b0fade",
+  "text": "Tap the twenty-third.",
+  "kind": "instruction"
+ },
+ {
+  "id": "895e3c2b4c",
+  "text": "Thanksgiving is in June. True or false?",
+  "kind": "instruction"
+ },
+ {
+  "id": "4af7e3e679",
+  "text": "Thanksgiving is in November. True or false?",
+  "kind": "instruction"
+ },
+ {
+  "id": "f730011f43",
+  "text": "The party is blank Monday. In or on?",
+  "kind": "instruction"
+ },
+ {
+  "id": "d7788227b5",
+  "text": "Today is Friday. What day comes next?",
+  "kind": "instruction"
+ },
+ {
+  "id": "7cbd94dd84",
+  "text": "Today is Sunday. What day comes next?",
+  "kind": "instruction"
+ },
+ {
+  "id": "513fc5ac52",
+  "text": "Today is Wednesday. What day comes next?",
+  "kind": "instruction"
+ },
+ {
+  "id": "f5a2eb35ee",
+  "text": "We eat pizza. True or false?",
+  "kind": "instruction"
+ },
+ {
+  "id": "6f105330a9",
+  "text": "We play blank Sunday. In or on?",
+  "kind": "instruction"
+ },
+ {
+  "id": "91420791cc",
+  "text": "We say thank you. True or false?",
+  "kind": "instruction"
+ },
+ {
+  "id": "da8d97bf7e",
+  "text": "What do we put up?",
+  "kind": "instruction"
+ },
+ {
+  "id": "44cd004475",
+  "text": "What does the teacher give her?",
+  "kind": "instruction"
+ },
+ {
+  "id": "0ecd37b453",
+  "text": "When is Mala's birthday?",
+  "kind": "instruction"
+ },
+ {
+  "id": "51178614a9",
+  "text": "Which is the eighth month?",
+  "kind": "instruction"
+ },
+ {
+  "id": "83936cb555",
+  "text": "Which is the fifth month?",
+  "kind": "instruction"
+ },
+ {
+  "id": "8516d082b0",
+  "text": "Which is the first month?",
+  "kind": "instruction"
+ },
+ {
+  "id": "27e0bbf677",
+  "text": "Which is the fourth month?",
+  "kind": "instruction"
+ },
+ {
+  "id": "ac84806738",
+  "text": "Which is the second month?",
+  "kind": "instruction"
+ },
+ {
+  "id": "5f75a10eee",
+  "text": "Which is the seventh month?",
+  "kind": "instruction"
+ },
+ {
+  "id": "69238ea460",
+  "text": "Which is the tenth month?",
+  "kind": "instruction"
+ },
+ {
+  "id": "bc28396911",
+  "text": "Which is the twelfth month?",
+  "kind": "instruction"
+ },
+ {
+  "id": "031c58bb09",
+  "text": "Which one is the eighth?",
+  "kind": "instruction"
+ },
+ {
+  "id": "7ef8943127",
+  "text": "Which one is the eleventh?",
+  "kind": "instruction"
+ },
+ {
+  "id": "850cf68ab0",
+  "text": "Which one is the first?",
+  "kind": "instruction"
+ },
+ {
+  "id": "0f72e9b664",
+  "text": "Which one is the fourteenth?",
+  "kind": "instruction"
+ },
+ {
+  "id": "5bf463b3d6",
+  "text": "Which one is the fourth?",
+  "kind": "instruction"
+ },
+ {
+  "id": "ed59b16578",
+  "text": "Which one is the nineteenth?",
+  "kind": "instruction"
+ },
+ {
+  "id": "78f6ccbffd",
+  "text": "Which one is the seventh?",
+  "kind": "instruction"
+ },
+ {
+  "id": "010061c485",
+  "text": "Which one is the thirtieth?",
+  "kind": "instruction"
+ },
+ {
+  "id": "c62339a4f8",
+  "text": "Which one is the twelfth?",
+  "kind": "instruction"
+ },
+ {
+  "id": "72ca61181d",
+  "text": "Which one is the twenty-fifth?",
+  "kind": "instruction"
+ },
+ {
+  "id": "9a0297710a",
+  "text": "Which one is the twenty-first?",
+  "kind": "instruction"
+ },
+ {
+  "id": "5d3cb371f7",
+  "text": "Which one is the twenty-fourth?",
+  "kind": "instruction"
+ },
+ {
+  "id": "b7bec8c8e8",
+  "text": "Which one is the twenty-sixth?",
+  "kind": "instruction"
+ },
+ {
+  "id": "20d16f46c5",
+  "text": "13th, thirteenth. 15th, fifteenth. 17th, seventeenth. 20th, twentieth",
+  "kind": "sentence"
+ },
+ {
+  "id": "3eba481371",
+  "text": "22nd, twenty-second. 27th, twenty-seventh. 30th, thirtieth. 31st, thirty-first",
+  "kind": "sentence"
+ },
+ {
+  "id": "0096d51fd3",
+  "text": "2nd, second. 3rd, third. 5th, fifth. 10th, tenth",
+  "kind": "sentence"
+ },
+ {
+  "id": "c118197cc2",
+  "text": "3rd, March. 4th, April. 5th, May. 6th, June",
+  "kind": "sentence"
+ },
+ {
+  "id": "2a9c940a9e",
+  "text": "9th, September. 10th, October. 11th, November. 12th, December",
+  "kind": "sentence"
+ },
+ {
+  "id": "34a76ec4de",
+  "text": "April. The fourth month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a358545d9b",
+  "text": "August. The eighth month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a6c44790b8",
+  "text": "December. The twelfth month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d650488dce",
+  "text": "eighteenth. Today is the eighteenth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5403c1a7fc",
+  "text": "eighth. Today is the eighth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "65dc45f069",
+  "text": "eleventh. Today is the eleventh.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8c3aec3055",
+  "text": "February. The second month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3cc22b17aa",
+  "text": "fifteenth. Today is the fifteenth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "30a072511f",
+  "text": "fifth. Today is the fifth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a122f9d960",
+  "text": "first. Today is the first.",
+  "kind": "sentence"
+ },
+ {
+  "id": "30e568cde6",
+  "text": "fourteenth. Today is the fourteenth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3875b2253e",
+  "text": "fourth. Today is the fourth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8fa056b12e",
+  "text": "Friday. Today is Friday.",
+  "kind": "sentence"
+ },
+ {
+  "id": "30038c4683",
+  "text": "Golden sticker for 11th – 20th! You practiced a lot!",
+  "kind": "sentence"
+ },
+ {
+  "id": "b848d7e292",
+  "text": "Golden sticker for 1st – 10th! You practiced a lot!",
+  "kind": "sentence"
+ },
+ {
+  "id": "a058132887",
+  "text": "Golden sticker for 21st – 31st! You practiced a lot!",
+  "kind": "sentence"
+ },
+ {
+  "id": "c51a2cebc4",
+  "text": "Golden sticker for Date Tap! You practiced a lot!",
+  "kind": "sentence"
+ },
+ {
+  "id": "f2b0979821",
+  "text": "Golden sticker for In and On! You practiced a lot!",
+  "kind": "sentence"
+ },
+ {
+  "id": "b71006add0",
+  "text": "Golden sticker for Mala's Party! You practiced a lot!",
+  "kind": "sentence"
+ },
+ {
+  "id": "4a2a19ef72",
+  "text": "Golden sticker for Months 1–6! You practiced a lot!",
+  "kind": "sentence"
+ },
+ {
+  "id": "a68f89f6e3",
+  "text": "Golden sticker for Months 7–12! You practiced a lot!",
+  "kind": "sentence"
+ },
+ {
+  "id": "4da231d3c0",
+  "text": "Golden sticker for My Birthday! You practiced a lot!",
+  "kind": "sentence"
+ },
+ {
+  "id": "b58c1b8a67",
+  "text": "Golden sticker for Seven Days! You practiced a lot!",
+  "kind": "sentence"
+ },
+ {
+  "id": "1bdf674d9c",
+  "text": "Golden sticker for Thanksgiving! You practiced a lot!",
+  "kind": "sentence"
+ },
+ {
+  "id": "34bdc6b603",
+  "text": "in plus month. My birthday is in June. on plus day. The party is on Monday. on plus date. My birthday is on the third of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "aa8c7299a6",
+  "text": "in. My birthday is in June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "532beabc6b",
+  "text": "January. The first month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "07d3501069",
+  "text": "July. The seventh month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4ea2781cda",
+  "text": "June. The sixth month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c0da25fa8d",
+  "text": "March. The third month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8937eb42d7",
+  "text": "May. The fifth month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c9aa860ef6",
+  "text": "Monday. Today is Monday.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4400b9fda1",
+  "text": "My birthday is in April. It is on the eighteenth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f137fb8684",
+  "text": "My birthday is in April. It is on the eighth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e140e67b2d",
+  "text": "My birthday is in April. It is on the eleventh of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c43d871bde",
+  "text": "My birthday is in April. It is on the fifteenth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "139cb6a74d",
+  "text": "My birthday is in April. It is on the fifth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "255f594e0f",
+  "text": "My birthday is in April. It is on the first of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b29022d21d",
+  "text": "My birthday is in April. It is on the fourteenth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ebc80281bf",
+  "text": "My birthday is in April. It is on the fourth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "65bd936fa8",
+  "text": "My birthday is in April. It is on the nineteenth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ca2f0fe35d",
+  "text": "My birthday is in April. It is on the ninth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "fdd86ae01f",
+  "text": "My birthday is in April. It is on the second of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0401d2e525",
+  "text": "My birthday is in April. It is on the seventeenth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "820ca285c4",
+  "text": "My birthday is in April. It is on the seventh of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "72ec02903d",
+  "text": "My birthday is in April. It is on the sixteenth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e28c50eec9",
+  "text": "My birthday is in April. It is on the sixth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "fd5b5f1403",
+  "text": "My birthday is in April. It is on the tenth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "341c054c08",
+  "text": "My birthday is in April. It is on the third of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4e0cf5a533",
+  "text": "My birthday is in April. It is on the thirteenth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3725d754e8",
+  "text": "My birthday is in April. It is on the thirtieth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "167b13ad24",
+  "text": "My birthday is in April. It is on the twelfth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "52325fdbd5",
+  "text": "My birthday is in April. It is on the twentieth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e44f28149f",
+  "text": "My birthday is in April. It is on the twenty-eighth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ee3b36408e",
+  "text": "My birthday is in April. It is on the twenty-fifth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8dcd5ac53b",
+  "text": "My birthday is in April. It is on the twenty-first of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0d1eea21c7",
+  "text": "My birthday is in April. It is on the twenty-fourth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "dc63f98d33",
+  "text": "My birthday is in April. It is on the twenty-ninth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "02c1d979ea",
+  "text": "My birthday is in April. It is on the twenty-second of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "38fd0dfe48",
+  "text": "My birthday is in April. It is on the twenty-seventh of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1be7988dad",
+  "text": "My birthday is in April. It is on the twenty-sixth of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "87b5070b48",
+  "text": "My birthday is in April. It is on the twenty-third of April.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f91a5b01be",
+  "text": "My birthday is in August. It is on the eighteenth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "763a24dafd",
+  "text": "My birthday is in August. It is on the eighth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b79b1f0c63",
+  "text": "My birthday is in August. It is on the eleventh of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c68a94f9a9",
+  "text": "My birthday is in August. It is on the fifteenth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4f9d20ce0e",
+  "text": "My birthday is in August. It is on the fifth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "36ee7649f6",
+  "text": "My birthday is in August. It is on the first of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7d02c51202",
+  "text": "My birthday is in August. It is on the fourteenth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0b56bbc562",
+  "text": "My birthday is in August. It is on the fourth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ca7e2e0a25",
+  "text": "My birthday is in August. It is on the nineteenth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ff993a3713",
+  "text": "My birthday is in August. It is on the ninth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "cf64b41e6c",
+  "text": "My birthday is in August. It is on the second of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8a3e3dd4a8",
+  "text": "My birthday is in August. It is on the seventeenth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0e79d9d886",
+  "text": "My birthday is in August. It is on the seventh of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5429978c67",
+  "text": "My birthday is in August. It is on the sixteenth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c070b7eba8",
+  "text": "My birthday is in August. It is on the sixth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b1095c13a0",
+  "text": "My birthday is in August. It is on the tenth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d8c96a2814",
+  "text": "My birthday is in August. It is on the third of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a1faa00f17",
+  "text": "My birthday is in August. It is on the thirteenth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8e16b4a913",
+  "text": "My birthday is in August. It is on the thirtieth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4d0207be4f",
+  "text": "My birthday is in August. It is on the thirty-first of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "27da42ff6c",
+  "text": "My birthday is in August. It is on the twelfth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e78a366866",
+  "text": "My birthday is in August. It is on the twentieth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6f52d70e37",
+  "text": "My birthday is in August. It is on the twenty-eighth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6d3491ee2a",
+  "text": "My birthday is in August. It is on the twenty-fifth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "94a34375b6",
+  "text": "My birthday is in August. It is on the twenty-first of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a902e2dff5",
+  "text": "My birthday is in August. It is on the twenty-fourth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9085b53fb8",
+  "text": "My birthday is in August. It is on the twenty-ninth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "dff6186014",
+  "text": "My birthday is in August. It is on the twenty-second of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "effca094ad",
+  "text": "My birthday is in August. It is on the twenty-seventh of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "816ca8e46d",
+  "text": "My birthday is in August. It is on the twenty-sixth of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c882cccb8f",
+  "text": "My birthday is in August. It is on the twenty-third of August.",
+  "kind": "sentence"
+ },
+ {
+  "id": "47b9965886",
+  "text": "My birthday is in December. It is on the eighteenth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c403602481",
+  "text": "My birthday is in December. It is on the eighth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ad9561ff4d",
+  "text": "My birthday is in December. It is on the eleventh of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "75899baccc",
+  "text": "My birthday is in December. It is on the fifteenth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c31a79af88",
+  "text": "My birthday is in December. It is on the fifth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5dc606e6c3",
+  "text": "My birthday is in December. It is on the first of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "db36d7e4ad",
+  "text": "My birthday is in December. It is on the fourteenth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4928a3ef48",
+  "text": "My birthday is in December. It is on the fourth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1973a1fdee",
+  "text": "My birthday is in December. It is on the nineteenth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ef15dc0d27",
+  "text": "My birthday is in December. It is on the ninth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7db59ecd89",
+  "text": "My birthday is in December. It is on the second of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4f0ede17de",
+  "text": "My birthday is in December. It is on the seventeenth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6ac125bd7c",
+  "text": "My birthday is in December. It is on the seventh of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ebb69f2723",
+  "text": "My birthday is in December. It is on the sixteenth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "712da33041",
+  "text": "My birthday is in December. It is on the sixth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "72d68c1427",
+  "text": "My birthday is in December. It is on the tenth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "cfb0d3aa74",
+  "text": "My birthday is in December. It is on the third of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d1b59c3628",
+  "text": "My birthday is in December. It is on the thirteenth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9aadb31878",
+  "text": "My birthday is in December. It is on the thirtieth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "dcfd1d54cc",
+  "text": "My birthday is in December. It is on the thirty-first of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "2525fc1006",
+  "text": "My birthday is in December. It is on the twelfth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "54031e3dd4",
+  "text": "My birthday is in December. It is on the twentieth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4510185cec",
+  "text": "My birthday is in December. It is on the twenty-eighth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1bae0c9e2b",
+  "text": "My birthday is in December. It is on the twenty-fifth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e3bf7da9f7",
+  "text": "My birthday is in December. It is on the twenty-first of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7a4811a8d0",
+  "text": "My birthday is in December. It is on the twenty-fourth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ba41bb1949",
+  "text": "My birthday is in December. It is on the twenty-ninth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "cd4acd64e9",
+  "text": "My birthday is in December. It is on the twenty-second of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3d2ebcb673",
+  "text": "My birthday is in December. It is on the twenty-seventh of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a9a03e7b91",
+  "text": "My birthday is in December. It is on the twenty-sixth of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "75910bf571",
+  "text": "My birthday is in December. It is on the twenty-third of December.",
+  "kind": "sentence"
+ },
+ {
+  "id": "aa3ab810f2",
+  "text": "My birthday is in February. It is on the eighteenth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b8a07ebe66",
+  "text": "My birthday is in February. It is on the eighth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8c79f45b8e",
+  "text": "My birthday is in February. It is on the eleventh of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "225cf2abe8",
+  "text": "My birthday is in February. It is on the fifteenth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b47db21d7e",
+  "text": "My birthday is in February. It is on the fifth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5e4df6b767",
+  "text": "My birthday is in February. It is on the first of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5ff9fd2c86",
+  "text": "My birthday is in February. It is on the fourteenth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "2e2af57b4f",
+  "text": "My birthday is in February. It is on the fourth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4fb6352b93",
+  "text": "My birthday is in February. It is on the nineteenth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7e4f5748d4",
+  "text": "My birthday is in February. It is on the ninth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "cd72df2902",
+  "text": "My birthday is in February. It is on the second of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3bfdf6d7a0",
+  "text": "My birthday is in February. It is on the seventeenth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c0b8f1bf4e",
+  "text": "My birthday is in February. It is on the seventh of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d6f3cea578",
+  "text": "My birthday is in February. It is on the sixteenth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e2c5e29b54",
+  "text": "My birthday is in February. It is on the sixth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3c7b4f3206",
+  "text": "My birthday is in February. It is on the tenth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9327f98884",
+  "text": "My birthday is in February. It is on the third of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "bcb7986a43",
+  "text": "My birthday is in February. It is on the thirteenth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "93b2402f55",
+  "text": "My birthday is in February. It is on the twelfth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "32ed70f14c",
+  "text": "My birthday is in February. It is on the twentieth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "069f792c6b",
+  "text": "My birthday is in February. It is on the twenty-eighth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3f44fdbf33",
+  "text": "My birthday is in February. It is on the twenty-fifth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "15b4802acf",
+  "text": "My birthday is in February. It is on the twenty-first of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9fa6a4f32d",
+  "text": "My birthday is in February. It is on the twenty-fourth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "42c45ca4ca",
+  "text": "My birthday is in February. It is on the twenty-ninth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "75d17b1327",
+  "text": "My birthday is in February. It is on the twenty-second of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "179ef6542e",
+  "text": "My birthday is in February. It is on the twenty-seventh of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "800bdedc70",
+  "text": "My birthday is in February. It is on the twenty-sixth of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "916aa09445",
+  "text": "My birthday is in February. It is on the twenty-third of February.",
+  "kind": "sentence"
+ },
+ {
+  "id": "fb7ca94bc4",
+  "text": "My birthday is in January. It is on the eighteenth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "bf8a716782",
+  "text": "My birthday is in January. It is on the eighth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "91e724ba89",
+  "text": "My birthday is in January. It is on the eleventh of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a0401b2328",
+  "text": "My birthday is in January. It is on the fifteenth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "78f14302a3",
+  "text": "My birthday is in January. It is on the fifth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f25ebeb637",
+  "text": "My birthday is in January. It is on the first of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3a9e07eb66",
+  "text": "My birthday is in January. It is on the fourteenth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0dc516e544",
+  "text": "My birthday is in January. It is on the fourth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "35208eee73",
+  "text": "My birthday is in January. It is on the nineteenth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "20b42f9dd1",
+  "text": "My birthday is in January. It is on the ninth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7571433a77",
+  "text": "My birthday is in January. It is on the second of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8a7a0a3247",
+  "text": "My birthday is in January. It is on the seventeenth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a7c27c2457",
+  "text": "My birthday is in January. It is on the seventh of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e9ed12279f",
+  "text": "My birthday is in January. It is on the sixteenth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9ff625a63c",
+  "text": "My birthday is in January. It is on the sixth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0b6c4be4d9",
+  "text": "My birthday is in January. It is on the tenth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "74dcaa2a93",
+  "text": "My birthday is in January. It is on the third of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8f180f0b91",
+  "text": "My birthday is in January. It is on the thirteenth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "776981ae0a",
+  "text": "My birthday is in January. It is on the thirtieth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6ea9e6981d",
+  "text": "My birthday is in January. It is on the thirty-first of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6acf1ab62d",
+  "text": "My birthday is in January. It is on the twelfth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ebe878ca7b",
+  "text": "My birthday is in January. It is on the twentieth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "eb60a0e641",
+  "text": "My birthday is in January. It is on the twenty-eighth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "fb8c46763f",
+  "text": "My birthday is in January. It is on the twenty-fifth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "87c9760232",
+  "text": "My birthday is in January. It is on the twenty-first of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5a161f3fbb",
+  "text": "My birthday is in January. It is on the twenty-fourth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "66dffc1402",
+  "text": "My birthday is in January. It is on the twenty-ninth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a2080c355b",
+  "text": "My birthday is in January. It is on the twenty-second of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "da85cdd486",
+  "text": "My birthday is in January. It is on the twenty-seventh of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "774847a73c",
+  "text": "My birthday is in January. It is on the twenty-sixth of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f569b09428",
+  "text": "My birthday is in January. It is on the twenty-third of January.",
+  "kind": "sentence"
+ },
+ {
+  "id": "75f230744f",
+  "text": "My birthday is in July. It is on the eighteenth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "82a97c6013",
+  "text": "My birthday is in July. It is on the eighth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1f3a5c6cb0",
+  "text": "My birthday is in July. It is on the eleventh of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7f9e642491",
+  "text": "My birthday is in July. It is on the fifteenth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a3180c503c",
+  "text": "My birthday is in July. It is on the fifth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "2671be2ab1",
+  "text": "My birthday is in July. It is on the first of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "64da6de112",
+  "text": "My birthday is in July. It is on the fourteenth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "cd847aaea6",
+  "text": "My birthday is in July. It is on the fourth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6e75287594",
+  "text": "My birthday is in July. It is on the nineteenth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b8d70cd419",
+  "text": "My birthday is in July. It is on the ninth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "730cdc86a0",
+  "text": "My birthday is in July. It is on the second of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "68c439488f",
+  "text": "My birthday is in July. It is on the seventeenth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "13254fe686",
+  "text": "My birthday is in July. It is on the seventh of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "60f3628d3b",
+  "text": "My birthday is in July. It is on the sixteenth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "bf64311f57",
+  "text": "My birthday is in July. It is on the sixth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a095bb60d1",
+  "text": "My birthday is in July. It is on the tenth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "aa0211b3e0",
+  "text": "My birthday is in July. It is on the third of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f4229d0931",
+  "text": "My birthday is in July. It is on the thirteenth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e7315d7476",
+  "text": "My birthday is in July. It is on the thirtieth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0bc5adfa31",
+  "text": "My birthday is in July. It is on the thirty-first of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9859d55f70",
+  "text": "My birthday is in July. It is on the twelfth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c01a94eec9",
+  "text": "My birthday is in July. It is on the twentieth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "79c84fba04",
+  "text": "My birthday is in July. It is on the twenty-eighth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c6bcf35574",
+  "text": "My birthday is in July. It is on the twenty-fifth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "46711a02b8",
+  "text": "My birthday is in July. It is on the twenty-first of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f679c6eea8",
+  "text": "My birthday is in July. It is on the twenty-fourth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d62b35aedb",
+  "text": "My birthday is in July. It is on the twenty-ninth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "2fcfbe49d4",
+  "text": "My birthday is in July. It is on the twenty-second of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b3eb6091c2",
+  "text": "My birthday is in July. It is on the twenty-seventh of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0117a023d9",
+  "text": "My birthday is in July. It is on the twenty-sixth of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "56c5023f13",
+  "text": "My birthday is in July. It is on the twenty-third of July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b436b7a60c",
+  "text": "My birthday is in June",
+  "kind": "sentence"
+ },
+ {
+  "id": "bbb545d2e7",
+  "text": "My birthday is in June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8d2522ab8e",
+  "text": "My birthday is in June. It is on the eighteenth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "576479bfc1",
+  "text": "My birthday is in June. It is on the eighth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e0619b534f",
+  "text": "My birthday is in June. It is on the eleventh of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d30c215b35",
+  "text": "My birthday is in June. It is on the fifteenth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7935ba6e1d",
+  "text": "My birthday is in June. It is on the fifth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "870d14e5b7",
+  "text": "My birthday is in June. It is on the first of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4370442915",
+  "text": "My birthday is in June. It is on the fourteenth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6d6f9c4e5c",
+  "text": "My birthday is in June. It is on the fourth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b3f8500b35",
+  "text": "My birthday is in June. It is on the nineteenth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5caeb88885",
+  "text": "My birthday is in June. It is on the ninth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "76a9ba0acf",
+  "text": "My birthday is in June. It is on the second of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1d4f4ebabe",
+  "text": "My birthday is in June. It is on the seventeenth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "25c7679975",
+  "text": "My birthday is in June. It is on the seventh of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1651920f59",
+  "text": "My birthday is in June. It is on the sixteenth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "951228e2f7",
+  "text": "My birthday is in June. It is on the sixth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "83b78cdb5c",
+  "text": "My birthday is in June. It is on the tenth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "af669b347e",
+  "text": "My birthday is in June. It is on the third of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f4b84190d3",
+  "text": "My birthday is in June. It is on the thirteenth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3555943c92",
+  "text": "My birthday is in June. It is on the thirtieth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e61a69df3d",
+  "text": "My birthday is in June. It is on the twelfth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b3bb857eec",
+  "text": "My birthday is in June. It is on the twentieth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1038c2a778",
+  "text": "My birthday is in June. It is on the twenty-eighth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "fcf336f125",
+  "text": "My birthday is in June. It is on the twenty-fifth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5d5baaffba",
+  "text": "My birthday is in June. It is on the twenty-first of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "33e2f1bb5f",
+  "text": "My birthday is in June. It is on the twenty-fourth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b90cb21b14",
+  "text": "My birthday is in June. It is on the twenty-ninth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "01fffe49e3",
+  "text": "My birthday is in June. It is on the twenty-second of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5c9d2d6101",
+  "text": "My birthday is in June. It is on the twenty-seventh of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "882306790c",
+  "text": "My birthday is in June. It is on the twenty-sixth of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c27c99551f",
+  "text": "My birthday is in June. It is on the twenty-third of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4622ef6f16",
+  "text": "My birthday is in March. It is on the eighteenth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f7ea786671",
+  "text": "My birthday is in March. It is on the eighth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d5e0b24309",
+  "text": "My birthday is in March. It is on the eleventh of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "82e758aa66",
+  "text": "My birthday is in March. It is on the fifteenth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0e46cff67e",
+  "text": "My birthday is in March. It is on the fifth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6021278082",
+  "text": "My birthday is in March. It is on the first of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1e86821ce7",
+  "text": "My birthday is in March. It is on the fourteenth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6dfa72c121",
+  "text": "My birthday is in March. It is on the fourth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f746a1482c",
+  "text": "My birthday is in March. It is on the nineteenth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e217659537",
+  "text": "My birthday is in March. It is on the ninth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ee4b4e3811",
+  "text": "My birthday is in March. It is on the second of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "01ff787bf2",
+  "text": "My birthday is in March. It is on the seventeenth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7f8c8716bb",
+  "text": "My birthday is in March. It is on the seventh of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "bf2438d5a1",
+  "text": "My birthday is in March. It is on the sixteenth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0cf39d1450",
+  "text": "My birthday is in March. It is on the sixth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b69a440a4f",
+  "text": "My birthday is in March. It is on the tenth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0511f38f31",
+  "text": "My birthday is in March. It is on the third of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "2c6da6a77f",
+  "text": "My birthday is in March. It is on the thirteenth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1ee610819f",
+  "text": "My birthday is in March. It is on the thirtieth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3bd9bbb144",
+  "text": "My birthday is in March. It is on the thirty-first of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5bd0a1aea8",
+  "text": "My birthday is in March. It is on the twelfth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b803dd723a",
+  "text": "My birthday is in March. It is on the twentieth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f74fe566f0",
+  "text": "My birthday is in March. It is on the twenty-eighth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a3b063f61b",
+  "text": "My birthday is in March. It is on the twenty-fifth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a6c5c9ce47",
+  "text": "My birthday is in March. It is on the twenty-first of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5e03b3f3ab",
+  "text": "My birthday is in March. It is on the twenty-fourth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e628d20218",
+  "text": "My birthday is in March. It is on the twenty-ninth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "47d45d38bd",
+  "text": "My birthday is in March. It is on the twenty-second of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d39b0474be",
+  "text": "My birthday is in March. It is on the twenty-seventh of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f057a05295",
+  "text": "My birthday is in March. It is on the twenty-sixth of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "431b4fc28f",
+  "text": "My birthday is in March. It is on the twenty-third of March.",
+  "kind": "sentence"
+ },
+ {
+  "id": "cde26bfc76",
+  "text": "My birthday is in May. It is on the eighteenth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9a45f4d308",
+  "text": "My birthday is in May. It is on the eighth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "95315f5c39",
+  "text": "My birthday is in May. It is on the eleventh of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c5e0abcd7e",
+  "text": "My birthday is in May. It is on the fifteenth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "908e9a555c",
+  "text": "My birthday is in May. It is on the fifth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "58be9a5c2b",
+  "text": "My birthday is in May. It is on the first of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ca98bc58ff",
+  "text": "My birthday is in May. It is on the fourteenth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "bdc2e01054",
+  "text": "My birthday is in May. It is on the fourth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "38608f96fb",
+  "text": "My birthday is in May. It is on the nineteenth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c93974a4a8",
+  "text": "My birthday is in May. It is on the ninth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e666a1c75e",
+  "text": "My birthday is in May. It is on the second of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "23a022f88f",
+  "text": "My birthday is in May. It is on the seventeenth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "93fbd5c621",
+  "text": "My birthday is in May. It is on the seventh of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9bfde619fe",
+  "text": "My birthday is in May. It is on the sixteenth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7dee8b00c8",
+  "text": "My birthday is in May. It is on the sixth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "23e2447592",
+  "text": "My birthday is in May. It is on the tenth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "eb41dc6a63",
+  "text": "My birthday is in May. It is on the third of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3893282bb9",
+  "text": "My birthday is in May. It is on the thirteenth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3edb4571d8",
+  "text": "My birthday is in May. It is on the thirtieth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a8c3e4c28e",
+  "text": "My birthday is in May. It is on the thirty-first of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9f4972c390",
+  "text": "My birthday is in May. It is on the twelfth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7223bc0101",
+  "text": "My birthday is in May. It is on the twentieth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "63f7064e7a",
+  "text": "My birthday is in May. It is on the twenty-eighth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6e3fe9fad9",
+  "text": "My birthday is in May. It is on the twenty-fifth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "fd38b27bdc",
+  "text": "My birthday is in May. It is on the twenty-first of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9b370e2245",
+  "text": "My birthday is in May. It is on the twenty-fourth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0d0723e628",
+  "text": "My birthday is in May. It is on the twenty-ninth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4de8f46916",
+  "text": "My birthday is in May. It is on the twenty-second of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "93da1b4c0a",
+  "text": "My birthday is in May. It is on the twenty-seventh of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0b71a1b003",
+  "text": "My birthday is in May. It is on the twenty-sixth of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8a3aa6330b",
+  "text": "My birthday is in May. It is on the twenty-third of May.",
+  "kind": "sentence"
+ },
+ {
+  "id": "329bc890d0",
+  "text": "My birthday is in November. It is on the eighteenth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0c0faf361f",
+  "text": "My birthday is in November. It is on the eighth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1853b2af7c",
+  "text": "My birthday is in November. It is on the eleventh of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "935abb6371",
+  "text": "My birthday is in November. It is on the fifteenth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "91e127ab50",
+  "text": "My birthday is in November. It is on the fifth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b85e8fb0fb",
+  "text": "My birthday is in November. It is on the first of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f1c4ed9357",
+  "text": "My birthday is in November. It is on the fourteenth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b1614564b5",
+  "text": "My birthday is in November. It is on the fourth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ddf1947fa9",
+  "text": "My birthday is in November. It is on the nineteenth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d6e2e4d5ba",
+  "text": "My birthday is in November. It is on the ninth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "18cedf5b99",
+  "text": "My birthday is in November. It is on the second of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "abd50c620a",
+  "text": "My birthday is in November. It is on the seventeenth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e81ae11294",
+  "text": "My birthday is in November. It is on the seventh of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a9ee05c32b",
+  "text": "My birthday is in November. It is on the sixteenth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3996b03aa3",
+  "text": "My birthday is in November. It is on the sixth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8c7b503fd2",
+  "text": "My birthday is in November. It is on the tenth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e8566ba413",
+  "text": "My birthday is in November. It is on the third of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "fac9850d3c",
+  "text": "My birthday is in November. It is on the thirteenth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e288225d6d",
+  "text": "My birthday is in November. It is on the thirtieth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "98982f6b71",
+  "text": "My birthday is in November. It is on the twelfth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c472a2cae6",
+  "text": "My birthday is in November. It is on the twentieth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "bc64613fb1",
+  "text": "My birthday is in November. It is on the twenty-eighth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e8d38ccbd0",
+  "text": "My birthday is in November. It is on the twenty-fifth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6b7493b115",
+  "text": "My birthday is in November. It is on the twenty-first of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b30fc5151a",
+  "text": "My birthday is in November. It is on the twenty-fourth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d7101db309",
+  "text": "My birthday is in November. It is on the twenty-ninth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8b187902dc",
+  "text": "My birthday is in November. It is on the twenty-second of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d4eaa9c754",
+  "text": "My birthday is in November. It is on the twenty-seventh of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0da4a202dd",
+  "text": "My birthday is in November. It is on the twenty-sixth of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4c8ac120e8",
+  "text": "My birthday is in November. It is on the twenty-third of November.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a7fae846a8",
+  "text": "My birthday is in October. It is on the eighteenth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "87037418c6",
+  "text": "My birthday is in October. It is on the eighth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "fd09abecbc",
+  "text": "My birthday is in October. It is on the eleventh of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d1f010c906",
+  "text": "My birthday is in October. It is on the fifteenth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "226c379268",
+  "text": "My birthday is in October. It is on the fifth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5d5be48b77",
+  "text": "My birthday is in October. It is on the first of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e992787165",
+  "text": "My birthday is in October. It is on the fourteenth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f4f2c8dc83",
+  "text": "My birthday is in October. It is on the fourth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "fc8310beef",
+  "text": "My birthday is in October. It is on the nineteenth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1b78066ef9",
+  "text": "My birthday is in October. It is on the ninth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "74febb27c9",
+  "text": "My birthday is in October. It is on the second of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "91da61f197",
+  "text": "My birthday is in October. It is on the seventeenth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "12174f8cd4",
+  "text": "My birthday is in October. It is on the seventh of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6092b0474d",
+  "text": "My birthday is in October. It is on the sixteenth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7b6cd20d03",
+  "text": "My birthday is in October. It is on the sixth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "99f5c3ec66",
+  "text": "My birthday is in October. It is on the tenth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ff0e7e02b0",
+  "text": "My birthday is in October. It is on the third of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c1db84b91a",
+  "text": "My birthday is in October. It is on the thirteenth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "26dbf4457c",
+  "text": "My birthday is in October. It is on the thirtieth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "122341deed",
+  "text": "My birthday is in October. It is on the thirty-first of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "bb31104a17",
+  "text": "My birthday is in October. It is on the twelfth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "8c67e6d7d8",
+  "text": "My birthday is in October. It is on the twentieth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ac759d67b7",
+  "text": "My birthday is in October. It is on the twenty-eighth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "2a0ad0745a",
+  "text": "My birthday is in October. It is on the twenty-fifth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "918769da3b",
+  "text": "My birthday is in October. It is on the twenty-first of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5e679a9874",
+  "text": "My birthday is in October. It is on the twenty-fourth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f9fb4a4983",
+  "text": "My birthday is in October. It is on the twenty-ninth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c118d338a7",
+  "text": "My birthday is in October. It is on the twenty-second of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "959fe87f08",
+  "text": "My birthday is in October. It is on the twenty-seventh of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ef692dbf27",
+  "text": "My birthday is in October. It is on the twenty-sixth of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b3ab67f15d",
+  "text": "My birthday is in October. It is on the twenty-third of October.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c2213cde3b",
+  "text": "My birthday is in September. It is on the eighteenth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "29ce8b4b81",
+  "text": "My birthday is in September. It is on the eighth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b53bd2f240",
+  "text": "My birthday is in September. It is on the eleventh of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "a310db3944",
+  "text": "My birthday is in September. It is on the fifteenth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "40c7f7f378",
+  "text": "My birthday is in September. It is on the fifth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "21f9d44c20",
+  "text": "My birthday is in September. It is on the first of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5da19aa501",
+  "text": "My birthday is in September. It is on the fourteenth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "79a5a92b55",
+  "text": "My birthday is in September. It is on the fourth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7bd5a8716d",
+  "text": "My birthday is in September. It is on the nineteenth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f2f45d3975",
+  "text": "My birthday is in September. It is on the ninth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7e4d609981",
+  "text": "My birthday is in September. It is on the second of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f4788f518b",
+  "text": "My birthday is in September. It is on the seventeenth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "aa8cb0cb27",
+  "text": "My birthday is in September. It is on the seventh of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "aebae08a4f",
+  "text": "My birthday is in September. It is on the sixteenth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "da4c6c9f7c",
+  "text": "My birthday is in September. It is on the sixth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "91557b9719",
+  "text": "My birthday is in September. It is on the tenth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "82f5649c99",
+  "text": "My birthday is in September. It is on the third of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "eae13e706b",
+  "text": "My birthday is in September. It is on the thirteenth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6874460507",
+  "text": "My birthday is in September. It is on the thirtieth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "08bf5b3201",
+  "text": "My birthday is in September. It is on the twelfth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "58e09f2828",
+  "text": "My birthday is in September. It is on the twentieth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f13a8b808e",
+  "text": "My birthday is in September. It is on the twenty-eighth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0330f33483",
+  "text": "My birthday is in September. It is on the twenty-fifth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "55debc3a1d",
+  "text": "My birthday is in September. It is on the twenty-first of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c2a55cb49b",
+  "text": "My birthday is in September. It is on the twenty-fourth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "289666f273",
+  "text": "My birthday is in September. It is on the twenty-ninth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "4b03e23563",
+  "text": "My birthday is in September. It is on the twenty-second of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "574810e121",
+  "text": "My birthday is in September. It is on the twenty-seventh of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "936043c757",
+  "text": "My birthday is in September. It is on the twenty-sixth of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "0dfdba8457",
+  "text": "My birthday is in September. It is on the twenty-third of September.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b30e68c6f3",
+  "text": "My birthday is on 3rd June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d663beb0f7",
+  "text": "nineteenth. Today is the nineteenth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7d74097989",
+  "text": "ninth. Today is the ninth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "dade6ffabf",
+  "text": "November. The eleventh month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "e0488a09be",
+  "text": "October. The tenth month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6a1b5c424a",
+  "text": "on. My birthday is on the third of June.",
+  "kind": "sentence"
+ },
+ {
+  "id": "2756d44955",
+  "text": "on. The party is on Monday.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7d1b6ab8bd",
+  "text": "Saturday. Today is Saturday.",
+  "kind": "sentence"
+ },
+ {
+  "id": "58b6337f1f",
+  "text": "School starts in July.",
+  "kind": "sentence"
+ },
+ {
+  "id": "413a3f3084",
+  "text": "second. Today is the second.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d8addf3386",
+  "text": "September. The ninth month.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b114908e86",
+  "text": "seventeenth. Today is the seventeenth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "1cbb33db97",
+  "text": "seventh. Today is the seventh.",
+  "kind": "sentence"
+ },
+ {
+  "id": "ed299c516a",
+  "text": "sixteenth. Today is the sixteenth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9540e060cc",
+  "text": "sixth. Today is the sixth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "f9ee764ed0",
+  "text": "Sunday, Minggu. Monday, Senin. Tuesday, Selasa. Thursday, Kamis",
+  "kind": "sentence"
+ },
+ {
+  "id": "c8bdaa17d8",
+  "text": "Sunday. Today is Sunday.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3020733482",
+  "text": "tenth. Today is the tenth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "75f5f96d83",
+  "text": "Thanksgiving is in November. It is a family day. We eat turkey. We say thank you. Children help in the kitchen.",
+  "kind": "sentence"
+ },
+ {
+  "id": "3614525817",
+  "text": "The party is on Monday.",
+  "kind": "sentence"
+ },
+ {
+  "id": "5aaee79d17",
+  "text": "third. Today is the third.",
+  "kind": "sentence"
+ },
+ {
+  "id": "9e3fddfe8d",
+  "text": "thirteenth. Today is the thirteenth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6679b4ec80",
+  "text": "thirtieth. Today is the thirtieth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "2608d3558f",
+  "text": "thirty-first. Today is the thirty-first.",
+  "kind": "sentence"
+ },
+ {
+  "id": "d7a2b14bc6",
+  "text": "Thursday. Today is Thursday.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c9014fae7c",
+  "text": "Today is 6th April. It is Mala's 9th birthday. We put up balloons. We sing Happy Birthday. Our teacher gives her a cake. Mala is happy!",
+  "kind": "sentence"
+ },
+ {
+  "id": "24abc031bf",
+  "text": "Today is the first of June! Great job!",
+  "kind": "sentence"
+ },
+ {
+  "id": "aa5ae0ab31",
+  "text": "Tuesday. Today is Tuesday.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c04497c821",
+  "text": "twelfth. Today is the twelfth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "db641442a3",
+  "text": "twentieth. Today is the twentieth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "19111ce174",
+  "text": "twenty-eighth. Today is the twenty-eighth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "63592950d1",
+  "text": "twenty-fifth. Today is the twenty-fifth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "99e96fc5c4",
+  "text": "twenty-first. Today is the twenty-first.",
+  "kind": "sentence"
+ },
+ {
+  "id": "871e726b51",
+  "text": "twenty-fourth. Today is the twenty-fourth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "c5200fd865",
+  "text": "twenty-ninth. Today is the twenty-ninth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "7e499f0f8a",
+  "text": "twenty-second. Today is the twenty-second.",
+  "kind": "sentence"
+ },
+ {
+  "id": "af2cfb93a1",
+  "text": "twenty-seventh. Today is the twenty-seventh.",
+  "kind": "sentence"
+ },
+ {
+  "id": "10c6557410",
+  "text": "twenty-sixth. Today is the twenty-sixth.",
+  "kind": "sentence"
+ },
+ {
+  "id": "6b3b698a7e",
+  "text": "twenty-third. Today is the twenty-third.",
+  "kind": "sentence"
+ },
+ {
+  "id": "578d009482",
+  "text": "We play on Sunday.",
+  "kind": "sentence"
+ },
+ {
+  "id": "cdf7f407fb",
+  "text": "Wednesday. Today is Wednesday.",
+  "kind": "sentence"
+ },
+ {
+  "id": "b0aa7e5ea2",
+  "text": "You earned the 11th – 20th sticker!",
+  "kind": "sentence"
+ },
+ {
+  "id": "d3481ec400",
+  "text": "You earned the 1st – 10th sticker!",
+  "kind": "sentence"
+ },
+ {
+  "id": "4bac70c333",
+  "text": "You earned the 21st – 31st sticker!",
+  "kind": "sentence"
+ },
+ {
+  "id": "4be34d7f1b",
+  "text": "You earned the Date Tap sticker!",
+  "kind": "sentence"
+ },
+ {
+  "id": "6edfd223cc",
+  "text": "You earned the In and On sticker!",
+  "kind": "sentence"
+ },
+ {
+  "id": "4823152b53",
+  "text": "You earned the Mala's Party sticker!",
+  "kind": "sentence"
+ },
+ {
+  "id": "5193977546",
+  "text": "You earned the Months 1–6 sticker!",
+  "kind": "sentence"
+ },
+ {
+  "id": "ece2b195a5",
+  "text": "You earned the Months 7–12 sticker!",
+  "kind": "sentence"
+ },
+ {
+  "id": "be7032037c",
+  "text": "You earned the My Birthday sticker!",
+  "kind": "sentence"
+ },
+ {
+  "id": "fc4c9928f4",
+  "text": "You earned the Seven Days sticker!",
+  "kind": "sentence"
+ },
+ {
+  "id": "149ac96858",
+  "text": "You earned the Thanksgiving sticker!",
+  "kind": "sentence"
+ }
+]

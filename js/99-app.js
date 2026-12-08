@@ -12,14 +12,13 @@ shell.updateBar();
 shell.wire();
 shell.go('learn');
 
-/* Browsers may block speech before the first tap — prime it on first interaction. */
-window.addEventListener('pointerdown', unlockAudio);
-window.addEventListener('keydown', unlockAudio);
+/* Phones block sound until a tap has actually made noise. Keep probing on
+   the first few gestures (iOS remembers one success for the whole session),
+   then stop. Chrome is happy either way; this is what makes Safari, Firefox
+   and in-app browsers on phones produce sound at all. */
+var gestures = ['pointerdown', 'touchend', 'keydown'];
 function unlockAudio(){
-  try {
-    if ('speechSynthesis' in window && window.speechSynthesis.getVoices) window.speechSynthesis.getVoices();
-  } catch(e){}
-  window.removeEventListener('pointerdown', unlockAudio);
-  window.removeEventListener('keydown', unlockAudio);
+  if (h.unlockAudio()) gestures.forEach(function(ev){ window.removeEventListener(ev, unlockAudio); });
 }
+gestures.forEach(function(ev){ window.addEventListener(ev, unlockAudio, {passive:true}); });
 })(window.CAL);

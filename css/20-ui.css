@@ -185,3 +185,7 @@
 .h-green {--hue:var(--green); --hue-d:var(--green-d); --hue-t:var(--green-t)}
 .h-gold  {--hue:var(--gold);  --hue-d:var(--gold-d);  --hue-t:var(--gold-t)}
 .h-orange{--hue:var(--orange);--hue-d:var(--orange-d);--hue-t:var(--orange-t)}
+
+/* settings: fallback browser-voice disclosure (recorded voice is the default) */
+.setmore{margin-top:10px}
+.setmore summary{cursor:pointer;color:var(--ink-2);font-weight:700;padding:6px 0}

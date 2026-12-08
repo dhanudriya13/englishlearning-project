@@ -43,7 +43,13 @@ D.oForm = function(n){ return String(n) + D.oSuffix(n); };
    Cards cycle through these with a per-topic offset so no two neighbours match. */
 D.PASTELS = ['#dff3e6','#e0efff','#ffe8d3','#eae3f9','#fdf0c8','#fce4ee','#d9f2f0','#eef5d9'];
 
-D.PRAISE = ['Great job!','Well done!','You got it!','Nice one!','Super!','Amazing!'];
+/* Praise the child hears after a right answer (kind "praise" in the voice
+   manifest). Randomly picked, never the same line twice in a row.
+   Rule: warm, joyful, never any negative wording. */
+D.PRAISE = ['Great job!','Well done!','You got it!','Wow, super!','Nice one!','Amazing!','Fantastic!','You are a star!'];
+/* Gentle "not yet" lines (kind "tryagain"). Same rule: encourage, never
+   discourage — these replace any wording that sounds like a correction. */
+D.RETRY = ['Good try! Let\u2019s look again.','Nice try! Listen one more time.','Almost there! Try another one.','Take your time. Tap the speaker to hear it.','That\u2019s okay. Have another go!','So close! Think about it one more time.'];
 
 D.STORY_TEXT  = "Today is 6th April. It is Mala's 9th birthday. We put up balloons. We sing Happy Birthday. Our teacher gives her a cake. Mala is happy!";
 D.THANKS_TEXT = 'Thanksgiving is in November. It is a family day. We eat turkey. We say thank you. Children help in the kitchen.';
@@ -495,7 +501,11 @@ D.T = {
   setUnlock:  ['Teacher: unlock all lessons','Guru: buka semua pelajaran'],
   setUnlockD: ['Children can start any lesson','Anak bisa memulai pelajaran mana pun'],
   setVoice:   ['Reading voice','Suara baca'],
-  setVoiceD:  ['Pick the voice actor for questions and stories. Names with ★ sound the most lively. ★ = lively voices.','Pilih pengisi suara untuk soal dan cerita. Nama dengan ★ terdengar paling hidup.'],
+  setVoiceD:  ['Cali reads with a recorded voice. Pick Normal or Slow here.','Cali membaca dengan suara rekaman. Pilih Normal atau Pelan di sini.'],
+  setSpeed:   ['Voice speed','Kecepatan suara'],
+  speedNormal:['Normal','Normal'],
+  speedSlow:  ['Slow','Pelan'],
+  fallbackVoice:['Browser fallback voice — used only if a recording is missing','Suara cadangan browser — hanya dipakai jika rekaman tidak ada'],
   voiceAuto:  ['Auto — best available','Otomatis — yang terbaik'],
   voicePreview:['Hear an example','Dengar contoh'],
   voiceNone:  ['No voices found in this browser. Try Edge or Chrome for lively voices.','Tidak ada suara di browser ini. Coba Edge atau Chrome untuk suara yang lebih hidup.'],

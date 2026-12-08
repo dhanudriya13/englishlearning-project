@@ -268,7 +268,7 @@ function mkMatch(ex, stage, ctx){
       if (okPair){
         [cur.l,cur.r].forEach(function(x){ x.classList.remove('sel'); x.classList.add('done'); x.setAttribute('aria-pressed','true'); x.disabled = true; });
         doneCount++;
-        h.speak(cur.r.querySelector('span:last-child').textContent + '! ' + h.rand(D.PRAISE), 'story');
+        h.speakQueue([cur.r.querySelector('span:last-child').textContent, h.praise()], 'story');
         if (doneCount === ex.pairs.length){
           finished = true;
           setTimeout(function(){ ctx.finish(misses === 0); }, 500);

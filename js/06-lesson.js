@@ -14,10 +14,29 @@ var run = null;
 function denom(){ return run.solved + run.queue.length; }
 function pct(){ var d = denom(); return d ? Math.round(run.solved / d * 100) : 0; }
 
+/* warm the voice clips this lesson is about to speak */
+function preloadLesson(id){
+  var L = D.LESSONS[id]; if (!L || !L.steps) return;
+  var out = [];
+  L.steps.forEach(function(st){
+    if (st.say) out.push(st.say);
+    (st.options || []).forEach(function(o){ var sp = o.say || o.text; if (sp && !/^\d+$/.test(sp)) out.push(sp); });
+    if (st.target) out.push(st.target);
+    if (st.pairs) st.pairs.forEach(function(p){ out.push(p.l); out.push(p.r); });
+    if (st.type === 'gap' && st.sentence) out.push(st.sentence.replace('___', st.answer));
+    if (st.type === 'activity'){
+      var bd = CAL.vars.birthday || {m:0, d:1};
+      out.push('My birthday is in '+D.MONTHS[bd.m]+'. It is on the '+D.ORD[bd.d]+' of '+D.MONTHS[bd.m]+'.');
+    }
+  });
+  h.preload(out);
+}
+
 /* ================= frame ================= */
 lesson.open = function(id){
   var t = h.$('toast'); if (t && t.parentNode) t.parentNode.removeChild(t);
   var L = D.LESSONS[id];
+  preloadLesson(id);
   run = {
     id:id, L:L,
     queue: L.steps.map(function(s,i){ return {ex:s, si:i}; }),
@@ -162,7 +181,7 @@ function fbContinue(){
 function showFeedback(correct){
   var fb = h.$('plFb');
   var ctl = run.ctl;
-  var praise = h.rand(D.PRAISE);
+  var praise = h.praise();
   var ans = ctl.answerHtml ? ctl.answerHtml() : '';
   var hint = ctl.hintText ? ctl.hintText() : '';
   var sayAns = ctl.answerSay || ans.replace(/<[^>]+>/g,'');
@@ -189,7 +208,7 @@ function showFeedback(correct){
   h.$('fbCont').addEventListener('click', advance);
   setTimeout(function(){ var b=h.$('fbCont'); if(b) b.focus(); }, 30);
   if (correct) h.cheer(praise);
-  else h.speak('Good try! ' + h.t('answerIs') + ': ' + sayAns, 'gentle');
+  else h.speakQueue([h.retryLine(), sayAns], 'gentle');
 }
 
 /* ================= celebration ================= */
@@ -214,9 +233,11 @@ function celebrate(){
   var isNew = rec.plays === 1;
   var goldNew = rec.plays === D.GOLD_AT;
   var msg = st===3 ? h.t('threeStarMsg') : st===2 ? h.t('twoStarMsg') : h.t('oneStarMsg');
+  /* sticker message: first win, fresh gold, replay after gold, or keep going */
   var stickerMsg = isNew ? h.tf('gotSticker',{n:nm})
-                : goldNew ? h.tf('goldenNew',{n:nm})
-                : h.tf('playForGold',{a:Math.max(D.GOLD_AT-rec.plays,0)});
+                 : goldNew ? h.tf('goldenNew',{n:nm})
+                 : rec.plays > D.GOLD_AT ? h.t('hadSticker')
+                 : h.tf('playForGold',{a:D.GOLD_AT-rec.plays});
 
   var starsHtml = '';
   for (var i=0;i<3;i++){
@@ -241,7 +262,7 @@ function celebrate(){
   /* gentle rewards, never in calm mode */
   if (h.motionOK()){ shell.confetti(); if (goldNew) shell.confetti(); }
   CAL.sfx.complete();
-  h.speak('You did it! '+h.t('lessonDone')+' ' + msg + ' ' + stickerMsg, 'story');
+  h.speakQueue([h.t('youDidIt') + ' ' + h.t('lessonDone'), msg, stickerMsg], 'story');
 }
 
 /* ================= keyboard: Enter + 1-3 ================= */

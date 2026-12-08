@@ -58,12 +58,21 @@ settings.render = function(){
     + '<div class="panel"><h2>'+h.esc(h.t('setVoice'))+'</h2>'
     + '<p class="note">'+h.esc(h.t('setVoiceD'))+'</p>'
     + '<div class="voicepick">'
-    +   '<span class="field"><label for="selVoice">'+h.esc(h.t('setVoice'))+'</label>'
-    +     '<select id="selVoice" style="min-width:220px">'+voiceOptionsHtml()+'</select></span>'
+    +   '<span class="field"><label for="selSpeed">'+h.esc(h.t('setSpeed'))+'</label>'
+    +     '<select id="selSpeed" style="min-width:160px">'
+    +       '<option value="0"'+(ui.speed===0?' selected':'')+'>'+h.esc(h.t('speedNormal'))+'</option>'
+    +       '<option value="1"'+(ui.speed===1?' selected':'')+'>'+h.esc(h.t('speedSlow'))+'</option>'
+    +     '</select></span>'
     +   '<button class="btn secondary" id="voicePrev" type="button">'
     +     CAL.ico('speaker',22,true)+' '+h.esc(h.t('voicePreview'))+'</button>'
     + '</div>'
-    + (voices.length ? '' : '<p class="note">'+h.esc(h.t('voiceNone'))+'</p>')
+    + '<details class="setmore"><summary>'+h.esc(h.t('fallbackVoice'))+'</summary>'
+    +   '<div class="voicepick" style="margin-top:8px">'
+    +     '<span class="field"><label for="selVoice">'+h.esc(h.t('setVoice'))+'</label>'
+    +       '<select id="selVoice" style="min-width:220px">'+voiceOptionsHtml()+'</select></span>'
+    +   '</div>'
+    +   (voices.length ? '' : '<p class="note">'+h.esc(h.t('voiceNone'))+'</p>')
+    + '</details>'
     + '</div>'
 
     + '<div class="panel"><h2>'+h.esc(h.t('setReset'))+'</h2>'
@@ -104,6 +113,10 @@ settings.render = function(){
 
   var SAMPLE = 'Today is the first of June! Great job!';
   function voicePreview(){ h.speak(SAMPLE, 'story'); }
+  var ss = h.$('selSpeed');
+  if (ss) ss.addEventListener('change', function(){
+    CAL.ui.speed = this.value === '1' ? 1 : 0; h.savePrefs(); voicePreview();
+  });
   var sv = h.$('selVoice');
   if (sv) sv.addEventListener('change', function(){
     CAL.ui.voice = this.value; h.savePrefs(); voicePreview();

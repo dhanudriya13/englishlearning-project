@@ -6,7 +6,7 @@
 var D = CAL.D;
 
 /* Mutable shared objects (never reassigned, only mutated) */
-CAL.ui    = { sound:true, calm:false, lang:0, profile:0, unlockAll:false, voice:'', showTr:true };
+CAL.ui    = { sound:true, calm:false, lang:0, profile:0, unlockAll:false, voice:'', showTr:true, speed:0 };
 CAL.state = { stars:0, daysPlayed:0, lastDay:'', lessons:{}, earned:0, shop:{owned:{}, theme:'classic', hat:'none'} };
 CAL.vars  = { app:null, tab:'learn', resetArmed:false };
 
@@ -63,6 +63,7 @@ h.loadPrefs = function(){
         CAL.ui.unlockAll= p.unlockAll=== true;
         CAL.ui.voice    = (typeof p.voice === 'string') ? p.voice : '';
         CAL.ui.showTr   = p.showTr   !== false;
+        CAL.ui.speed    = p.speed    === 1 ? 1 : 0;
       }
     }
   } catch(e){ /* ignore */ }
@@ -72,7 +73,7 @@ h.savePrefs = function(){
   try {
     localStorage.setItem('cal_prefs', JSON.stringify({
       sound:CAL.ui.sound, calm:CAL.ui.calm, lang:CAL.ui.lang,
-      profile:CAL.ui.profile, unlockAll:CAL.ui.unlockAll, voice:CAL.ui.voice, showTr:CAL.ui.showTr
+      profile:CAL.ui.profile, unlockAll:CAL.ui.unlockAll, voice:CAL.ui.voice, showTr:CAL.ui.showTr, speed:CAL.ui.speed
     }));
   } catch(e){ /* ignore */ }
 };
@@ -184,16 +185,19 @@ function pickVoices(list){
 }
 function applyVoice(u){
   if (!voiceList.length) refreshVoices();
-  if (!voiceList.length){ u.lang = 'en-GB'; return; }
+  if (!voiceList.length){ u.lang = 'en-US'; return; }
   /* teacher/child picked a specific voice actor in Settings — honour it */
   if (CAL.ui.voice){
     var chosen = voiceList.filter(function(v){ return v.voiceURI === CAL.ui.voice; })[0];
     if (chosen){ u.voice = chosen; u.lang = chosen.lang; return; }
   }
+  /* clips are American — let the fallback match: en-US first, then en-GB,
+     then any English */
+  var us = voiceList.filter(function(v){ return /^en[-_]US/i.test(v.lang); });
   var gb = voiceList.filter(function(v){ return /^en[-_]GB/i.test(v.lang); });
   var en = voiceList.filter(function(v){ return /^en/i.test(v.lang); });
-  var v  = pickVoices(gb) || pickVoices(en) || null;
-  u.lang = v ? v.lang : 'en-GB';
+  var v  = pickVoices(us) || pickVoices(gb) || pickVoices(en) || null;
+  u.lang = v ? v.lang : 'en-US';
   if (v && u.voice !== v) u.voice = v;
 }
 
@@ -224,21 +228,89 @@ var STYLE = {
 };
 CAL.STYLE = STYLE;
 
-var speakTimer = null;
-h.speak = function(text, style){
-  if (!CAL.ui.sound || !speechOK() || !text) return;
-  var s = (typeof style === 'string' && STYLE[style]) ? STYLE[style] : STYLE.content;
+/* ---------- mobile unlock (iOS Safari & friends) ----------
+   Phones freeze speech and Web Audio until a touch has actually tried to
+   make a sound — getVoices() alone is not enough on iOS. unlockAudio() runs
+   inside the first gestures: (1) it creates/resumes the AudioContext with a
+   silent one-frame buffer, (2) it speaks a volume-0 utterance. One success
+   marks the whole page session audible, so later auto-speech (timers, round
+   starts) works too. Chrome tolerates everything anyway; this is for Safari,
+   Samsung Internet and locked-down Android WebViews. Returns true when the
+   page can stop probing. */
+var speechReady = false;
+var unlockTries = 0;
+h.speechReady = function(){ return speechReady; };
+h.unlockAudio = function(){
+  unlockTries++;
+  try {  /* Web Audio: create/resume inside the gesture, kick it with silence */
+    var ac = audioCtx();
+    if (ac){
+      var buf = ac.createBuffer(1, 1, ac.sampleRate || 22050);
+      var src = ac.createBufferSource();
+      src.buffer = buf; src.connect(ac.destination); src.start(0);
+      if (ac.state === 'running') speechReady = true;
+    }
+  } catch(e){}
+  try {  /* Speech: silent probe — but never interrupt real speech */
+    if (speechOK()){
+      var syn = window.speechSynthesis;
+      if (syn.speaking || syn.pending) return false;
+      refreshVoices();
+      var u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      applyVoice(u);
+      /* old Safari fires onend but no onstart — listen to both */
+      u.onstart = u.onend = function(){ speechReady = true; };
+      syn.speak(u);
+    }
+  } catch(e){}
+  /* replay the one line a screen wanted before the first tap */
+  if (pendingAuto && CAL.ui.sound){
+    var p = pendingAuto; pendingAuto = null;
+    h.speak(p.text, p.style);
+  }
+  return speechReady || unlockTries >= 8;
+};
+
+/* ---------- voice clips (pre-generated MP3s, see tools/) ----------
+   h.speak() prefers the recorded clip for the exact text (CAL.VOICE is the
+   generated map text -> {id, kind}). If the clip is missing, blocked or the
+   text was never recorded, it falls back to speechSynthesis so the app never
+   goes silent. Files live in audio/<id>.mp3 (Bahasa lines in audio/id/). */
+function clipFor(text){
+  var v = (window.CAL && CAL.VOICE) ? CAL.VOICE[text] : null;
+  if (!v) return null;
+  return 'audio/' + (v.kind === 'id' ? 'id/' : '') + v.id + '.mp3';
+}
+var clipCache = {};                 /* src -> { state, el?, probe? }   */
+var clipEl = null;                  /* the one voice clip playing now   */
+var clipToken = 0;                  /* invalidates stolen/finished plays */
+var pendingAuto = null;             /* auto line blocked until the first tap */
+function stopClip(){
+  clipToken++;
+  if (clipEl){ try { clipEl.pause(); } catch(e){} clipEl = null; }
+}
+
+function fallbackSpeak(text, style, fin){
+  if (!speechOK()){ setTimeout(fin, 300); return; }
   try {
+    stopClip();
     var syn = window.speechSynthesis;
     if (speakTimer){ clearTimeout(speakTimer); speakTimer = null; }
+    var s = (typeof style === 'string' && STYLE[style]) ? STYLE[style] : STYLE.content;
     var u = new SpeechSynthesisUtterance(text);
     applyVoice(u);
-    u.rate  = s.rate;
+    u.lang = u.voice ? u.voice.lang : 'en-US';   /* clips are American: match them */
+    u.rate  = s.rate * (CAL.ui.speed ? 0.8 : 1); /* already slow; Settings -> slower */
     u.pitch = Math.min(2, Math.max(0, s.pitch + WOB()));
     u.volume = 1;
+    u.onstart = function(){ speechReady = true; };
+    u.onend = fin; u.onerror = fin;
     var go = function(){
       speakTimer = null;
-      try { syn.speak(u); } catch(e){}
+      try { syn.speak(u); } catch(e){ fin(); return; }
+      /* safety net: some browsers skip onend when the tab sleeps */
+      setTimeout(fin, 1500 + String(text).length * 110);
     };
     /* Chrome drops speak() called in the same task as cancel() */
     if (syn.speaking || syn.pending){
@@ -247,12 +319,121 @@ h.speak = function(text, style){
     } else {
       go();
     }
-  } catch(e){ /* speech unavailable: site still works */ }
+  } catch(e){ fin(); }
+}
+
+function playClip(src, rate, text, style, fin){
+  stopClip(); stopTTS();
+  var token = ++clipToken;
+  var entry = clipCache[src];
+  var el = entry && (entry.el || entry.probe);    /* reuse the preloaded element */
+  if (!el){
+    el = new Audio();
+    el.preload = 'auto';
+    el.src = src;
+    if (!entry) entry = clipCache[src] = { state: 'loading' };
+    entry.el = el;
+    el.addEventListener('canplaythrough', function(){ entry.state = 'ok'; });
+    el.addEventListener('error', function(){ entry.state = 'bad'; });
+  } else if (!entry.el){ entry.el = el; }
+  var done = function(){ if (token === clipToken){ clipToken++; clipEl = null; fin(); } };
+  el.onended = done;
+  el.onerror = function(){
+    if (token !== clipToken) return;
+    entry.state = 'bad';
+    clipToken++; clipEl = null;
+    /* file missing or unreadable: never go silent — use the browser voice */
+    fallbackSpeak(text, style, fin);
+  };
+  clipEl = el;
+  var fire = function(){
+    if (token !== clipToken) return;
+    try { el.playbackRate = rate; } catch(e){}
+    try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch(e){}
+    var p = el.play();
+    if (p && p.catch) p.catch(function(err){
+      if (token !== clipToken) return;
+      if (err && err.name === 'NotAllowedError'){
+        entry.state = 'ok';
+        pendingAuto = { text: text, style: style };  /* replay after the first tap */
+        clipToken++; clipEl = null;
+        fin();
+        return;
+      }
+      entry.state = 'bad';
+      done();
+    });
+  };
+  if (el.readyState >= 3) fire();
+  else { el.addEventListener('loadeddata', function once(){ el.removeEventListener('loadeddata', once); if (token === clipToken) fire(); }); el.load(); }
+}
+
+var speakTimer = null;
+function stopTTS(){
+  try { if (speechOK()) window.speechSynthesis.cancel(); } catch(e){}
+}
+h.speak = function(text, style, opts){
+  opts = opts || {};
+  var done = false;
+  var fin = function(){ if (done) return; done = true; if (opts.onDone) try { opts.onDone(); } catch(e){} };
+  if (!CAL.ui.sound || !text){ fin(); return; }
+  var rate = CAL.ui.speed ? 0.85 : 1;              /* Settings: Normal / Slow */
+  var src = clipFor(text);
+  if (src && (!clipCache[src] || clipCache[src].state !== 'bad')){
+    pendingAuto = null;                            /* user-driven plays win */
+    playClip(src, rate, text, style, fin);
+    return;
+  }
+  fallbackSpeak(text, style, fin);
 };
+/* warm the HTTP cache for clips a screen is about to speak */
+h.preload = function(texts){
+  (texts || []).forEach(function(t){
+    var src = clipFor(t);
+    if (!src) return;
+    if (!clipCache[src]){
+      clipCache[src] = { state: 'loading' };
+      var probe = new Audio();
+      probe.preload = 'auto';
+      probe.addEventListener('canplaythrough', function(){ clipCache[src].state = 'ok'; clipCache[src].el = clipCache[src].el || probe; });
+      probe.addEventListener('error', function(){ clipCache[src].state = 'bad'; });
+      probe.src = src;
+      clipCache[src].probe = probe;
+    }
+  });
+};
+/* speak several lines one after the other (praise + answer, word + cheer…).
+   A ticket number lets stopSpeech() cut the chain short on navigation. */
+h.speakQueue = function(lines, style){
+  var q = (lines || []).filter(Boolean);
+  CAL.vars.__q = (CAL.vars.__q || 0) + 1;
+  var ticket = CAL.vars.__q;
+  (function step(){
+    if (!q.length) return;
+    h.speak(q.shift(), style, { onDone: function(){
+      if (ticket === CAL.vars.__q) setTimeout(step, 130);
+    } });
+  })();
+};
+/* praise / try-again variety: random, never the same line twice in a row */
+var lastVaried = {};
+function vary(key, arr){
+  if (!arr || !arr.length) return '';
+  if (arr.length === 1) return arr[0];
+  var x = h.rand(arr);
+  while (x === lastVaried[key]) x = h.rand(arr);
+  lastVaried[key] = x;
+  return x;
+}
+h.praise    = function(){ return vary('praise', D.PRAISE); };
+h.retryLine = function(){ return vary('retry', D.RETRY); };
 /* the celebration voice: quick and bouncy — praise only, never content */
 h.cheer = function(text){ h.speak(text, 'cheer'); };
 h.stopSpeech = function(){
+  CAL.vars.__q = (CAL.vars.__q || 0) + 1;   /* drop any pending queue chain */
   if (speakTimer){ clearTimeout(speakTimer); speakTimer = null; }
+  stopClip();
+  pendingAuto = null;
   try { if (speechOK()) window.speechSynthesis.cancel(); } catch(e){}
 };
 
