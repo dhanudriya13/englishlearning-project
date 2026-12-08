@@ -251,8 +251,9 @@ h.unlockAudio = function(){
       if (ac.state === 'running') speechReady = true;
     }
   } catch(e){}
-  try {  /* Speech: silent probe — but never interrupt real speech */
-    if (speechOK()){
+  try {  /* Speech: silent probe — but never interrupt real speech, and never
+            touch the engine while a SpeechRecognition session is open */
+    if (speechOK() && !CAL.vars.recActive){
       var syn = window.speechSynthesis;
       if (syn.speaking || syn.pending) return false;
       refreshVoices();
@@ -351,6 +352,7 @@ function playClip(src, rate, text, style, fin){
     try { el.playbackRate = rate; } catch(e){}
     try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch(e){}
     var p = el.play();
+    if (p && p.then) p.then(function(){ speechReady = true; }, function(){});
     if (p && p.catch) p.catch(function(err){
       if (token !== clipToken) return;
       if (err && err.name === 'NotAllowedError'){

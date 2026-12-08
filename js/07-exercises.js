@@ -123,10 +123,14 @@ function mkSay(ex, stage, ctx){
   micBtn.addEventListener('click', function(){
     if (listening) return;
     if (!supported){ status.textContent = h.t('sayNoMic'); afterTry(); CAL.sfx.tap(); return; }
+    /* Chrome drops recognition if speech synthesis or a clip is still busy on
+       the same tap: go quiet first, then open the mic. */
+    h.stopSpeech();
+    CAL.vars.recActive = true;
     var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     var rec;
     try { rec = new Rec(); }
-    catch(e){ status.textContent = h.t('sayNoMic'); afterTry(); return; }
+    catch(e){ CAL.vars.recActive = false; status.textContent = h.t('sayNoMic'); afterTry(); return; }
     rec.lang = 'en-GB'; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 5;
     listening = true; micBtn.classList.add('listening');
     status.textContent = h.t('sayListening');
@@ -154,9 +158,9 @@ function mkSay(ex, stage, ctx){
       afterTry();
       status.textContent = (ev && ev.error === 'not-allowed') ? h.t('sayMicDenied') : h.t('sayNotHeard');
     };
-    rec.onend = function(){ listening = false; micBtn.classList.remove('listening'); };
+    rec.onend = function(){ listening = false; CAL.vars.recActive = false; micBtn.classList.remove('listening'); };
     try { rec.start(); }
-    catch(e){ listening = false; micBtn.classList.remove('listening'); status.textContent = h.t('sayNoMic'); afterTry(); }
+    catch(e){ listening = false; CAL.vars.recActive = false; micBtn.classList.remove('listening'); status.textContent = h.t('sayNoMic'); afterTry(); }
   });
 
   return {
