@@ -8,6 +8,10 @@
 @keyframes node-hop{0%,100%{transform:translateX(-50%) translateY(0)}18%{transform:translateX(-50%) translateY(-10px)}36%{transform:translateX(-50%) translateY(0)}}
 @keyframes bubble-hop{0%,100%{transform:translateX(-50%) translateY(0)}18%{transform:translateX(-50%) translateY(-6px)}36%{transform:translateX(-50%) translateY(0)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes mic-pulse{
+  0%{box-shadow:0 var(--edge) 0 var(--ink), 0 0 0 0 rgba(76,141,246,.55)}
+  100%{box-shadow:0 var(--edge) 0 var(--ink), 0 0 0 22px rgba(76,141,246,0)}
+}
 @keyframes step-in{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
 
 .pop{animation:pop-in var(--t-slow) var(--spring)}

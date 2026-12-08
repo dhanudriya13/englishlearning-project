@@ -14,6 +14,14 @@ Store: children spend stars on 5 color themes and 4 hats for Cali. Spending is a
 confirmed, deliberate choice; stars are re-earnable by replaying; owned items re-equip for
 free forever; "not enough stars" is a gentle nudge — nothing is ever taken away or lost.
 
+Speaking exercises ("Say it out loud!") use the browser's Web Speech API to transcribe the
+child's voice and fuzzy-match it against the target word. Ground rules: the mic guides, it
+never grades — retries are unlimited, near-misses are accepted, a speaking step always ends
+in success, and browsers without speech recognition (e.g. Firefox) or denied mic permission
+fall back to an honest self-report button. Privacy: Chrome/Edge/Safari send recognition audio
+to their own cloud service; the site itself has no backend. If that is not acceptable for a
+class, deny mic permission in the browser — the self-report path is used automatically.
+
 ```
 index.html          dev entry: shell markup + links to css/ and js/ (works via file:// or any static server)
 css/10-base.css     design tokens: palette as CSS variables, typography, focus, motion policy

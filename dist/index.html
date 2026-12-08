@@ -525,6 +525,18 @@ body.theme-galaxy   {--bg:#f5f3fc; --paper-2:#e8e2f8; --accent:#b8a1fb; --accent
 }
 .gap .g.filled{background:var(--blue-t);border-radius:10px;border-bottom-style:solid}
 
+/* ---------- say it aloud ---------- */
+.say-word{
+  font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(1.7rem,7vw,2.3rem);
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r);
+  box-shadow:0 var(--edge) 0 var(--ink);padding:10px 26px;margin:4px 0 10px;
+  text-align:center;overflow-wrap:anywhere;
+}
+.say-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.say-status{min-height:30px;margin:0;font-weight:600;text-align:center;max-width:360px;color:var(--ink-2)}
+.micbtn{background:var(--blue)}
+.micbtn.listening{animation:mic-pulse 1.1s ease-out infinite}
+
 /* ---------- story / tip step ---------- */
 .story-card{
   background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);
@@ -744,6 +756,10 @@ select{
 @keyframes node-hop{0%,100%{transform:translateX(-50%) translateY(0)}18%{transform:translateX(-50%) translateY(-10px)}36%{transform:translateX(-50%) translateY(0)}}
 @keyframes bubble-hop{0%,100%{transform:translateX(-50%) translateY(0)}18%{transform:translateX(-50%) translateY(-6px)}36%{transform:translateX(-50%) translateY(0)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes mic-pulse{
+  0%{box-shadow:0 var(--edge) 0 var(--ink), 0 0 0 0 rgba(76,141,246,.55)}
+  100%{box-shadow:0 var(--edge) 0 var(--ink), 0 0 0 22px rgba(76,141,246,0)}
+}
 @keyframes step-in{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
 
 .pop{animation:pop-in var(--t-slow) var(--spring)}
@@ -966,6 +982,16 @@ function gap(sentence, answer){
 function story(ttl, ico, text, lines, say){
   return {type:'story', ttl:ttl, ico:ico, text:text, lines:lines, say:say||text};
 }
+/* speaking exercise: the child says the shown word out loud; the browser
+   transcribes and fuzzy-matches (Chrome/Edge/Safari). Browsers without
+   speech recognition fall back to self-report — never a failure. */
+function sayStep(display, target){
+  return {
+    type:'say', display:display, target:target,
+    say:'Say it: '+target+'.',
+    hint:{k:'hintSay'}
+  };
+}
 
 /* ================= STORE: spend stars (voluntary; stars are always
    re-earnable and nothing is ever taken away) =================
@@ -1005,6 +1031,7 @@ D.LESSONS = {
     steps:[
       ordChoice(1,[2,3]),
       ordChoice(4,[5,1]),
+      sayStep({kind:'num', n:1}, 'first'),
       match([[D.oForm(2),D.ORD[2]],[D.oForm(3),D.ORD[3]],[D.oForm(5),D.ORD[5]],[D.oForm(10),D.ORD[10]]]),
       ordListen(7,[6,8]),
       buildLetters('third', {kind:'num', n:3}),
@@ -1014,6 +1041,7 @@ D.LESSONS = {
     steps:[
       ordChoice(11,[1,12]),
       ordChoice(12,[11,20]),
+      sayStep({kind:'num', n:11}, 'eleventh'),
       match([[D.oForm(13),D.ORD[13]],[D.oForm(15),D.ORD[15]],[D.oForm(17),D.ORD[17]],[D.oForm(20),D.ORD[20]]]),
       ordListen(14,[4,19]),
       ordChoice(19,[12,10]),
@@ -1023,6 +1051,7 @@ D.LESSONS = {
     steps:[
       ordChoice(21,[31,23]),
       ordChoice(24,[14,25]),
+      sayStep({kind:'num', n:21}, 'twenty-first'),
       match([[D.oForm(22),D.ORD[22]],[D.oForm(27),D.ORD[27]],[D.oForm(30),D.ORD[30]],[D.oForm(31),D.ORD[31]]]),
       ordListen(25,[15,26]),
       ordChoice(30,[13,20]),
@@ -1037,6 +1066,7 @@ D.LESSONS = {
       nextDay(0), /* Sunday -> Monday */
       nextDay(3), /* Wednesday -> Thursday */
       match([['Sunday','Minggu'],['Monday','Senin'],['Tuesday','Selasa'],['Thursday','Kamis']], 'hintMatch'),
+      sayStep({kind:'icon', icon:'fire'}, 'Tuesday'),
       buildLetters('Tuesday', {kind:'icon', icon:'fire'}, 'Selasa means Tuesday'),
       { type:'listen',
         prompt:{k:'whichOne', v:{a:'Friday'}},
@@ -1052,6 +1082,7 @@ D.LESSONS = {
       monthChoice(1,[3,5]),
       monthChoice(2,[4,6]),
       match([['3rd','March'],['4th','April'],['5th','May'],['6th','June']]),
+      sayStep({kind:'icon', icon:'tulip'}, 'March'),
       monthListen(4,[5,3]),
       monthChoice(5,[1,2]),
       buildLetters('March', {kind:'icon', icon:'tulip'}, 'The 3rd month')
@@ -1061,6 +1092,7 @@ D.LESSONS = {
       monthChoice(7,[6,8]),
       monthChoice(8,[10,7]),
       match([['9th','September'],['10th','October'],['11th','November'],['12th','December']]),
+      sayStep({kind:'icon', icon:'gift'}, 'December'),
       monthListen(10,[12,9]),
       monthChoice(12,[7,11]),
       buildLetters('July', {kind:'icon', icon:'melon'}, 'The 7th month')
@@ -1077,6 +1109,7 @@ D.LESSONS = {
       gap('My birthday is ___ June.', 'in'),
       gap('The party is ___ Monday.', 'on'),
       gap('My birthday is ___ 3rd June.', 'on'),
+      sayStep({kind:'icon', icon:'calendar'}, 'My birthday is in June'),
       buildWords(['My','birthday','is','in','June'], {kind:'icon', icon:'calendar'}),
       gap('We play ___ Sunday.', 'on'),
       gap('School starts ___ July.', 'in')
@@ -1086,6 +1119,7 @@ D.LESSONS = {
   story:{ unit:'party', hue:'h-blue', ico:'cake', nm:["Mala's Party",'Pesta Mala'],
     steps:[
       story("Mala's Party",'cake', D.STORY_TEXT),
+      sayStep({kind:'icon', icon:'cake'}, 'Happy Birthday'),
       {type:'choice', prompt:{t:"When is Mala's birthday?"}, say:"When is Mala's birthday?",
        options:[{text:'6th April', ok:true, icon:'calendar'},{text:'16th April', icon:'calendar'},{text:'6th May', icon:'calendar'}],
        hint:{k:'hintStory'}},
@@ -1102,6 +1136,7 @@ D.LESSONS = {
   thank:{ unit:'party', hue:'h-green', ico:'turkey', nm:['Thanksgiving','Thanksgiving'],
     steps:[
       story('Thanksgiving','turkey', D.THANKS_TEXT),
+      sayStep({kind:'icon', icon:'turkey'}, 'Thanksgiving'),
       {type:'choice', prompt:{t:'Thanksgiving is in November. True or false?'}, say:'Thanksgiving is in November. True or false?', tf:true,
        options:[{text:'True', ok:true, icon:'check-badge'},{text:'False', icon:'x-badge'}], hint:{k:'hintStory'}},
       {type:'choice', prompt:{t:'We eat pizza. True or false?'}, say:'We eat pizza. True or false?', tf:true,
@@ -1211,6 +1246,16 @@ D.T = {
   buildSentence:['Build the sentence','Susun kalimat ini'],
   fillBlank:  ['Choose the right word','Pilih kata yang benar'],
   listenTap:  ['Listen and tap the right one','Dengar dan ketuk yang benar'],
+  sayIt:      ['Say it out loud!','Katakan dengan suara keras!'],
+  sayTap:     ['Tap the mic and say the word','Ketuk mikrofon lalu eja kata ini'],
+  sayListening:['Listening…','Mendengar…'],
+  sayHeard:   ['I heard “{w}”! Great speaking!','Aku dengar “{w}”! Bagus sekali!'],
+  sayWrongWord:['I heard “{x}” — that is not “{w}”. Try again!','Aku dengar “{x}” — bukan “{w}”. Coba lagi!'],
+  sayNotHeard:['I could not hear it clearly. Try again — take your time.','Aku kurang mendengar. Coba lagi — santai ya.'],
+  sayNoMic:   ['This browser cannot listen. Say it out loud, then tap “I said it!”.','Browser ini tidak bisa mendengar. Katakan keras-keras, lalu ketuk “Sudah!”.'],
+  sayMicDenied:['Please ask a grown-up to allow the microphone. Or tap “I said it!”.','Minta izin mikrofon ke orang dewasa. Atau ketuk “Sudah!”.'],
+  selfPass:   ['I said it!','Sudah!'],
+  hintSay:    ['Tap the speaker to hear the example first.','Ketuk tombol suara untuk mendengar contoh.'],
   storyRead:  ['Read the story. Take your time.','Baca ceritanya. Santai ya.'],
   storyGo:    ['I am ready!','Aku siap!'],
   activityNote:['Make your card, read it out, then press the green button.','Buat kartumu, bacakan, lalu tekan tombol hijau.'],
@@ -1436,6 +1481,9 @@ var ICONS = {
   back:'<path d="M40 12L18 32l22 20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
   shop:'<path d="M14 22h36l-4 30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z" fill="#f2b300" '+INK+'/>'+
        '<path d="M24 22v-6a8 8 0 0 1 16 0v6" fill="none" stroke="currentColor" stroke-width="4"/>',
+  mic:'<rect x="24" y="6" width="16" height="30" rx="8" fill="#4c8df6" '+INK+'/>'+
+      '<path d="M16 30a16 16 0 0 0 32 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'+
+      '<path d="M32 46v8M24 54h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
   eye:'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#fff" '+INK+'/>'+
       '<circle cx="32" cy="32" r="7" fill="#4c8df6" '+INK+'/>',
   'eye-off':'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#edf2f6" '+INK+'/>'+
@@ -1477,7 +1525,7 @@ var LABELS = {
   'check-badge':'tick badge for true', 'x-badge':'cross badge for false',
   close:'close', speaker:'speaker', 'speaker-off':'speaker off', leaf:'calm leaf',
   path:'winding learning path', gear:'settings', retry:'try again', bulb:'hint', back:'back arrow',
-  eye:'eye', 'eye-off':'eye with a slash', shop:'shopping bag',
+  eye:'eye', 'eye-off':'eye with a slash', shop:'shopping bag', mic:'microphone',
   lion:'lion', elephant:'elephant', rabbit:'rabbit'
 };
 
@@ -2524,6 +2572,136 @@ function head(stage, line, opts){
 
 function hintOf(ex){ return ex.hint ? h.tf(ex.hint.k, ex.hint.v) : ''; }
 
+/* ---------- speaking support (Web Speech API + forgiving matcher) ---------- */
+function normSpoken(s){
+  s = String(s).toLowerCase().replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim();
+  /* transcripts often come back as digits: "11th" -> "eleventh" */
+  s = s.replace(/\b(\d+)(st|nd|rd|th)?\b/g, function(m, n){
+    var v = parseInt(n,10);
+    return (v>=1 && v<=31 && D.ORD[v]) ? D.ORD[v] : n;
+  });
+  return s;
+}
+function lev(a,b){
+  var m=a.length, n=b.length, prev, cur, i, j;
+  if (!m) return n; if (!n) return m;
+  prev = []; cur = [];
+  for (j=0;j<=n;j++) prev[j]=j;
+  for (i=1;i<=m;i++){
+    cur[0]=i;
+    for (j=1;j<=n;j++)
+      cur[j] = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1] + (a[i-1]===b[j-1]?0:1));
+    prev = cur.slice();
+  }
+  return prev[n];
+}
+function wordOk(spoken, target){
+  if (spoken === target) return true;
+  var lim = target.length <= 5 ? 1 : target.length <= 9 ? 2 : 3;
+  return lev(spoken, target) <= lim;
+}
+function matchSpoken(alt, targetRaw){
+  var spoken = normSpoken(alt), target = normSpoken(targetRaw);
+  if (!spoken || !target) return false;
+  var tt = target.split(/[\s-]+/), st = spoken.split(/[\s-]+/);
+  if (tt.length === 1){
+    if (st.some(function(w){ return wordOk(w, tt[0]); })) return true;
+    /* ASR sometimes splits one word: "thanks giving" -> "thanksgiving" */
+    if (st.length > 1) return wordOk(st.join(''), tt[0]);
+    return false;
+  }
+  var hits = tt.filter(function(w){
+    return st.indexOf(w) !== -1 || st.some(function(s){ return wordOk(s, w); });
+  }).length;
+  return hits / tt.length >= 0.75;
+}
+
+/* ---------- 6. say it aloud (speech recognition, with self-report fallback) ----------
+   The mic guides practice; it never punishes: near-misses are accepted,
+   retries are unlimited, CHECK is only enabled after a match or an honest
+   "I said it!" — and browsers without speech recognition (or no mic access)
+   simply use self-report. */
+function mkSay(ex, stage, ctx){
+  head(stage, h.t('sayIt'), {say:ex.say});
+  stage.insertAdjacentHTML('beforeend', displayHtml(ex.display));
+
+  var wordEl = document.createElement('p');
+  wordEl.className = 'say-word';
+  wordEl.textContent = ex.target;
+  stage.appendChild(wordEl);
+
+  var supported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  var passed = false, attempts = 0, cb = null, listening = false;
+
+  var wrap = document.createElement('div');
+  wrap.className = 'say-wrap';
+  wrap.innerHTML =
+      '<button class="speaker round micbtn" id="micBtn" type="button" aria-label="'+h.esc(h.t('sayTap'))+'">'+CAL.ico('mic',40,true)+'</button>'
+    + '<p id="sayStatus" class="say-status" role="status" aria-live="polite">'+h.esc(supported ? h.t('sayTap') : h.t('sayNoMic'))+'</p>'
+    + '<button class="btn secondary" id="saySelf" type="button" style="display:'+(supported?'none':'')+'">'
+    +   CAL.ico('check',22,true)+' '+h.esc(h.t('selfPass'))+'</button>';
+  stage.appendChild(wrap);
+
+  var micBtn = h.$('micBtn'), status = h.$('sayStatus'), selfBtn = h.$('saySelf');
+  function afterTry(){ attempts++; selfBtn.style.display = ''; }
+  function setPass(){ passed = true; if (cb) cb(true); }
+
+  selfBtn.addEventListener('click', function(){
+    CAL.sfx.select();
+    status.textContent = h.tf('sayHeard',{w:ex.target});
+    setPass();
+  });
+
+  micBtn.addEventListener('click', function(){
+    if (listening) return;
+    if (!supported){ status.textContent = h.t('sayNoMic'); afterTry(); CAL.sfx.tap(); return; }
+    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var rec;
+    try { rec = new Rec(); }
+    catch(e){ status.textContent = h.t('sayNoMic'); afterTry(); return; }
+    rec.lang = 'en-GB'; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 5;
+    listening = true; micBtn.classList.add('listening');
+    status.textContent = h.t('sayListening');
+    rec.onresult = function(ev){
+      var alts = [];
+      try {
+        for (var i=0;i<ev.results[0].length;i++) alts.push(ev.results[0][i].transcript);
+      } catch(e){}
+      afterTry();
+      var best = null;
+      for (var k=0;k<alts.length;k++) if (matchSpoken(alts[k], ex.target)){ best = alts[k]; break; }
+      if (best !== null){
+        status.textContent = h.tf('sayHeard',{w:ex.target});
+        CAL.sfx.correct();
+        setPass();
+      } else if (alts.length && alts[0].trim()){
+        status.textContent = h.tf('sayWrongWord',{x:alts[0], w:ex.target});
+        CAL.sfx.tryagain();
+      } else {
+        status.textContent = h.t('sayNotHeard');
+        CAL.sfx.tryagain();
+      }
+    };
+    rec.onerror = function(ev){
+      afterTry();
+      status.textContent = (ev && ev.error === 'not-allowed') ? h.t('sayMicDenied') : h.t('sayNotHeard');
+    };
+    rec.onend = function(){ listening = false; micBtn.classList.remove('listening'); };
+    try { rec.start(); }
+    catch(e){ listening = false; micBtn.classList.remove('listening'); status.textContent = h.t('sayNoMic'); afterTry(); }
+  });
+
+  return {
+    say: ex.say,
+    ready: function(){ return passed; },
+    check: function(){ return true; },   /* speaking always ends in success — the mic guides, never grades */
+    onSelect: function(fn){ cb = fn; },
+    answerHtml: function(){ return h.esc(ex.target); },
+    answerSay: ex.target,
+    hintText: function(){ return hintOf(ex); }
+  };
+}
+
 /* ---------- 1. multiple choice (picture cards) ---------- */
 function mkChoice(ex, stage, ctx, listenMode){
   var order = h.shuffle(ex.options.map(function(o,i){ return i; }));
@@ -2812,6 +2990,7 @@ ex.mount = function(exdata, stage, ctx){
     case 'match':    return mkMatch(exdata, root, ctx);
     case 'build':    return mkBuild(exdata, root, ctx);
     case 'gap':      return mkGap(exdata, root, ctx);
+    case 'say':      return mkSay(exdata, root, ctx);
     case 'story':    return mkStory(exdata, root, ctx);
     case 'activity': return CAL.birthday.mount(root, ctx);
     default:         return mkChoice(exdata, root, ctx, false);

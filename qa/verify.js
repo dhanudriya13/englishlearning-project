@@ -63,8 +63,9 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
   ok(await p.evaluate(() => document.querySelector('.pl-fb').classList.contains('wrong')), 'wrong panel uses the soft orange style');
   ok(await p.evaluate(() => document.querySelector('.pl-fb').textContent.includes('Good try')), 'wrong panel says Good try');
   const qlenBefore = await p.evaluate(() => CAL.lesson._debug().queue.length);
+  const nSteps = await p.evaluate(() => CAL.D.LESSONS.ord1.steps.length);
   await p.click('#fbCont');
-  ok(qlenBefore === 7, 'wrong exercise was re-queued at the end (queue=7)');
+  ok(qlenBefore === nSteps + 1, 'wrong exercise was re-queued at the end (queue=' + qlenBefore + ')');
   ok(errs.length === 0, 'no console errors in wrong flow: ' + JSON.stringify(errs));
   await p.close();
 

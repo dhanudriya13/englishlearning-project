@@ -159,6 +159,16 @@ function gap(sentence, answer){
 function story(ttl, ico, text, lines, say){
   return {type:'story', ttl:ttl, ico:ico, text:text, lines:lines, say:say||text};
 }
+/* speaking exercise: the child says the shown word out loud; the browser
+   transcribes and fuzzy-matches (Chrome/Edge/Safari). Browsers without
+   speech recognition fall back to self-report — never a failure. */
+function sayStep(display, target){
+  return {
+    type:'say', display:display, target:target,
+    say:'Say it: '+target+'.',
+    hint:{k:'hintSay'}
+  };
+}
 
 /* ================= STORE: spend stars (voluntary; stars are always
    re-earnable and nothing is ever taken away) =================
@@ -198,6 +208,7 @@ D.LESSONS = {
     steps:[
       ordChoice(1,[2,3]),
       ordChoice(4,[5,1]),
+      sayStep({kind:'num', n:1}, 'first'),
       match([[D.oForm(2),D.ORD[2]],[D.oForm(3),D.ORD[3]],[D.oForm(5),D.ORD[5]],[D.oForm(10),D.ORD[10]]]),
       ordListen(7,[6,8]),
       buildLetters('third', {kind:'num', n:3}),
@@ -207,6 +218,7 @@ D.LESSONS = {
     steps:[
       ordChoice(11,[1,12]),
       ordChoice(12,[11,20]),
+      sayStep({kind:'num', n:11}, 'eleventh'),
       match([[D.oForm(13),D.ORD[13]],[D.oForm(15),D.ORD[15]],[D.oForm(17),D.ORD[17]],[D.oForm(20),D.ORD[20]]]),
       ordListen(14,[4,19]),
       ordChoice(19,[12,10]),
@@ -216,6 +228,7 @@ D.LESSONS = {
     steps:[
       ordChoice(21,[31,23]),
       ordChoice(24,[14,25]),
+      sayStep({kind:'num', n:21}, 'twenty-first'),
       match([[D.oForm(22),D.ORD[22]],[D.oForm(27),D.ORD[27]],[D.oForm(30),D.ORD[30]],[D.oForm(31),D.ORD[31]]]),
       ordListen(25,[15,26]),
       ordChoice(30,[13,20]),
@@ -230,6 +243,7 @@ D.LESSONS = {
       nextDay(0), /* Sunday -> Monday */
       nextDay(3), /* Wednesday -> Thursday */
       match([['Sunday','Minggu'],['Monday','Senin'],['Tuesday','Selasa'],['Thursday','Kamis']], 'hintMatch'),
+      sayStep({kind:'icon', icon:'fire'}, 'Tuesday'),
       buildLetters('Tuesday', {kind:'icon', icon:'fire'}, 'Selasa means Tuesday'),
       { type:'listen',
         prompt:{k:'whichOne', v:{a:'Friday'}},
@@ -245,6 +259,7 @@ D.LESSONS = {
       monthChoice(1,[3,5]),
       monthChoice(2,[4,6]),
       match([['3rd','March'],['4th','April'],['5th','May'],['6th','June']]),
+      sayStep({kind:'icon', icon:'tulip'}, 'March'),
       monthListen(4,[5,3]),
       monthChoice(5,[1,2]),
       buildLetters('March', {kind:'icon', icon:'tulip'}, 'The 3rd month')
@@ -254,6 +269,7 @@ D.LESSONS = {
       monthChoice(7,[6,8]),
       monthChoice(8,[10,7]),
       match([['9th','September'],['10th','October'],['11th','November'],['12th','December']]),
+      sayStep({kind:'icon', icon:'gift'}, 'December'),
       monthListen(10,[12,9]),
       monthChoice(12,[7,11]),
       buildLetters('July', {kind:'icon', icon:'melon'}, 'The 7th month')
@@ -270,6 +286,7 @@ D.LESSONS = {
       gap('My birthday is ___ June.', 'in'),
       gap('The party is ___ Monday.', 'on'),
       gap('My birthday is ___ 3rd June.', 'on'),
+      sayStep({kind:'icon', icon:'calendar'}, 'My birthday is in June'),
       buildWords(['My','birthday','is','in','June'], {kind:'icon', icon:'calendar'}),
       gap('We play ___ Sunday.', 'on'),
       gap('School starts ___ July.', 'in')
@@ -279,6 +296,7 @@ D.LESSONS = {
   story:{ unit:'party', hue:'h-blue', ico:'cake', nm:["Mala's Party",'Pesta Mala'],
     steps:[
       story("Mala's Party",'cake', D.STORY_TEXT),
+      sayStep({kind:'icon', icon:'cake'}, 'Happy Birthday'),
       {type:'choice', prompt:{t:"When is Mala's birthday?"}, say:"When is Mala's birthday?",
        options:[{text:'6th April', ok:true, icon:'calendar'},{text:'16th April', icon:'calendar'},{text:'6th May', icon:'calendar'}],
        hint:{k:'hintStory'}},
@@ -295,6 +313,7 @@ D.LESSONS = {
   thank:{ unit:'party', hue:'h-green', ico:'turkey', nm:['Thanksgiving','Thanksgiving'],
     steps:[
       story('Thanksgiving','turkey', D.THANKS_TEXT),
+      sayStep({kind:'icon', icon:'turkey'}, 'Thanksgiving'),
       {type:'choice', prompt:{t:'Thanksgiving is in November. True or false?'}, say:'Thanksgiving is in November. True or false?', tf:true,
        options:[{text:'True', ok:true, icon:'check-badge'},{text:'False', icon:'x-badge'}], hint:{k:'hintStory'}},
       {type:'choice', prompt:{t:'We eat pizza. True or false?'}, say:'We eat pizza. True or false?', tf:true,
@@ -404,6 +423,16 @@ D.T = {
   buildSentence:['Build the sentence','Susun kalimat ini'],
   fillBlank:  ['Choose the right word','Pilih kata yang benar'],
   listenTap:  ['Listen and tap the right one','Dengar dan ketuk yang benar'],
+  sayIt:      ['Say it out loud!','Katakan dengan suara keras!'],
+  sayTap:     ['Tap the mic and say the word','Ketuk mikrofon lalu eja kata ini'],
+  sayListening:['Listening…','Mendengar…'],
+  sayHeard:   ['I heard “{w}”! Great speaking!','Aku dengar “{w}”! Bagus sekali!'],
+  sayWrongWord:['I heard “{x}” — that is not “{w}”. Try again!','Aku dengar “{x}” — bukan “{w}”. Coba lagi!'],
+  sayNotHeard:['I could not hear it clearly. Try again — take your time.','Aku kurang mendengar. Coba lagi — santai ya.'],
+  sayNoMic:   ['This browser cannot listen. Say it out loud, then tap “I said it!”.','Browser ini tidak bisa mendengar. Katakan keras-keras, lalu ketuk “Sudah!”.'],
+  sayMicDenied:['Please ask a grown-up to allow the microphone. Or tap “I said it!”.','Minta izin mikrofon ke orang dewasa. Atau ketuk “Sudah!”.'],
+  selfPass:   ['I said it!','Sudah!'],
+  hintSay:    ['Tap the speaker to hear the example first.','Ketuk tombol suara untuk mendengar contoh.'],
   storyRead:  ['Read the story. Take your time.','Baca ceritanya. Santai ya.'],
   storyGo:    ['I am ready!','Aku siap!'],
   activityNote:['Make your card, read it out, then press the green button.','Buat kartumu, bacakan, lalu tekan tombol hijau.'],

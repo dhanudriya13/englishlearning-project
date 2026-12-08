@@ -40,6 +40,136 @@ function head(stage, line, opts){
 
 function hintOf(ex){ return ex.hint ? h.tf(ex.hint.k, ex.hint.v) : ''; }
 
+/* ---------- speaking support (Web Speech API + forgiving matcher) ---------- */
+function normSpoken(s){
+  s = String(s).toLowerCase().replace(/[^a-z0-9\s-]/g,' ').replace(/\s+/g,' ').trim();
+  /* transcripts often come back as digits: "11th" -> "eleventh" */
+  s = s.replace(/\b(\d+)(st|nd|rd|th)?\b/g, function(m, n){
+    var v = parseInt(n,10);
+    return (v>=1 && v<=31 && D.ORD[v]) ? D.ORD[v] : n;
+  });
+  return s;
+}
+function lev(a,b){
+  var m=a.length, n=b.length, prev, cur, i, j;
+  if (!m) return n; if (!n) return m;
+  prev = []; cur = [];
+  for (j=0;j<=n;j++) prev[j]=j;
+  for (i=1;i<=m;i++){
+    cur[0]=i;
+    for (j=1;j<=n;j++)
+      cur[j] = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1] + (a[i-1]===b[j-1]?0:1));
+    prev = cur.slice();
+  }
+  return prev[n];
+}
+function wordOk(spoken, target){
+  if (spoken === target) return true;
+  var lim = target.length <= 5 ? 1 : target.length <= 9 ? 2 : 3;
+  return lev(spoken, target) <= lim;
+}
+function matchSpoken(alt, targetRaw){
+  var spoken = normSpoken(alt), target = normSpoken(targetRaw);
+  if (!spoken || !target) return false;
+  var tt = target.split(/[\s-]+/), st = spoken.split(/[\s-]+/);
+  if (tt.length === 1){
+    if (st.some(function(w){ return wordOk(w, tt[0]); })) return true;
+    /* ASR sometimes splits one word: "thanks giving" -> "thanksgiving" */
+    if (st.length > 1) return wordOk(st.join(''), tt[0]);
+    return false;
+  }
+  var hits = tt.filter(function(w){
+    return st.indexOf(w) !== -1 || st.some(function(s){ return wordOk(s, w); });
+  }).length;
+  return hits / tt.length >= 0.75;
+}
+
+/* ---------- 6. say it aloud (speech recognition, with self-report fallback) ----------
+   The mic guides practice; it never punishes: near-misses are accepted,
+   retries are unlimited, CHECK is only enabled after a match or an honest
+   "I said it!" — and browsers without speech recognition (or no mic access)
+   simply use self-report. */
+function mkSay(ex, stage, ctx){
+  head(stage, h.t('sayIt'), {say:ex.say});
+  stage.insertAdjacentHTML('beforeend', displayHtml(ex.display));
+
+  var wordEl = document.createElement('p');
+  wordEl.className = 'say-word';
+  wordEl.textContent = ex.target;
+  stage.appendChild(wordEl);
+
+  var supported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  var passed = false, attempts = 0, cb = null, listening = false;
+
+  var wrap = document.createElement('div');
+  wrap.className = 'say-wrap';
+  wrap.innerHTML =
+      '<button class="speaker round micbtn" id="micBtn" type="button" aria-label="'+h.esc(h.t('sayTap'))+'">'+CAL.ico('mic',40,true)+'</button>'
+    + '<p id="sayStatus" class="say-status" role="status" aria-live="polite">'+h.esc(supported ? h.t('sayTap') : h.t('sayNoMic'))+'</p>'
+    + '<button class="btn secondary" id="saySelf" type="button" style="display:'+(supported?'none':'')+'">'
+    +   CAL.ico('check',22,true)+' '+h.esc(h.t('selfPass'))+'</button>';
+  stage.appendChild(wrap);
+
+  var micBtn = h.$('micBtn'), status = h.$('sayStatus'), selfBtn = h.$('saySelf');
+  function afterTry(){ attempts++; selfBtn.style.display = ''; }
+  function setPass(){ passed = true; if (cb) cb(true); }
+
+  selfBtn.addEventListener('click', function(){
+    CAL.sfx.select();
+    status.textContent = h.tf('sayHeard',{w:ex.target});
+    setPass();
+  });
+
+  micBtn.addEventListener('click', function(){
+    if (listening) return;
+    if (!supported){ status.textContent = h.t('sayNoMic'); afterTry(); CAL.sfx.tap(); return; }
+    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var rec;
+    try { rec = new Rec(); }
+    catch(e){ status.textContent = h.t('sayNoMic'); afterTry(); return; }
+    rec.lang = 'en-GB'; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 5;
+    listening = true; micBtn.classList.add('listening');
+    status.textContent = h.t('sayListening');
+    rec.onresult = function(ev){
+      var alts = [];
+      try {
+        for (var i=0;i<ev.results[0].length;i++) alts.push(ev.results[0][i].transcript);
+      } catch(e){}
+      afterTry();
+      var best = null;
+      for (var k=0;k<alts.length;k++) if (matchSpoken(alts[k], ex.target)){ best = alts[k]; break; }
+      if (best !== null){
+        status.textContent = h.tf('sayHeard',{w:ex.target});
+        CAL.sfx.correct();
+        setPass();
+      } else if (alts.length && alts[0].trim()){
+        status.textContent = h.tf('sayWrongWord',{x:alts[0], w:ex.target});
+        CAL.sfx.tryagain();
+      } else {
+        status.textContent = h.t('sayNotHeard');
+        CAL.sfx.tryagain();
+      }
+    };
+    rec.onerror = function(ev){
+      afterTry();
+      status.textContent = (ev && ev.error === 'not-allowed') ? h.t('sayMicDenied') : h.t('sayNotHeard');
+    };
+    rec.onend = function(){ listening = false; micBtn.classList.remove('listening'); };
+    try { rec.start(); }
+    catch(e){ listening = false; micBtn.classList.remove('listening'); status.textContent = h.t('sayNoMic'); afterTry(); }
+  });
+
+  return {
+    say: ex.say,
+    ready: function(){ return passed; },
+    check: function(){ return true; },   /* speaking always ends in success — the mic guides, never grades */
+    onSelect: function(fn){ cb = fn; },
+    answerHtml: function(){ return h.esc(ex.target); },
+    answerSay: ex.target,
+    hintText: function(){ return hintOf(ex); }
+  };
+}
+
 /* ---------- 1. multiple choice (picture cards) ---------- */
 function mkChoice(ex, stage, ctx, listenMode){
   var order = h.shuffle(ex.options.map(function(o,i){ return i; }));
@@ -328,6 +458,7 @@ ex.mount = function(exdata, stage, ctx){
     case 'match':    return mkMatch(exdata, root, ctx);
     case 'build':    return mkBuild(exdata, root, ctx);
     case 'gap':      return mkGap(exdata, root, ctx);
+    case 'say':      return mkSay(exdata, root, ctx);
     case 'story':    return mkStory(exdata, root, ctx);
     case 'activity': return CAL.birthday.mount(root, ctx);
     default:         return mkChoice(exdata, root, ctx, false);

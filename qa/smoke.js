@@ -24,6 +24,13 @@ async function answerCurrent(page, { wrong = false } = {}){
     const texts = Array.from(q.querySelectorAll('.opts .opt'));
     if (ex.type === 'story'){ click(document.getElementById('plGo')); return 'story'; }
     if (ex.type === 'activity'){ click(document.getElementById('didBtn')); return 'activity'; }
+    if (ex.type === 'say'){
+      /* headless browsers have no SpeechRecognition: mic click reveals the
+         self-report button, which is exactly the fallback path we want to test */
+      click(q.querySelector('#micBtn'));
+      click(q.querySelector('#saySelf'));
+      return 'say';
+    }
     if (ex.type === 'match'){
       const pickAll = () => {
         const l = q.querySelector('.mt:not(.done)[data-side="l"]');
@@ -171,6 +178,7 @@ async function run(){
      'not-enough-stars is a gentle toast, no purchase');
   ok(await page.evaluate(() => CAL.state.stars) === starsBefore, 'stars untouched by failed buy');
   /* grant stars, buy sunset theme */
+  const earnedBeforeBuy = await page.evaluate(() => CAL.state.earned);
   await page.evaluate(() => { CAL.state.stars = 100; CAL.store.render(); });
   await page.click('[data-buy-theme="sunset"]');
   await page.waitForSelector('.modal-dim');
@@ -178,7 +186,7 @@ async function run(){
   await page.click('#mcOk');
   await page.waitForTimeout(250);
   ok(await page.evaluate(() => document.body.classList.contains('theme-sunset')), 'sunset theme applied after purchase');
-  ok(await page.evaluate(() => CAL.state.stars === 85 && CAL.state.earned === 11),
+  ok(await page.evaluate(eb => CAL.state.stars === 85 && CAL.state.earned === eb, earnedBeforeBuy),
      'balance debited by price; earned only counts real play');
   /* buy a crown hat */
   await page.click('[data-buy-hat="crown"]');
