@@ -730,26 +730,26 @@ body.theme-galaxy   {--bg:#f5f3fc; --paper-2:#e8e2f8; --accent:#b8a1fb; --accent
 .card{
   background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);
   box-shadow:0 var(--edge) 0 var(--ink);
-  padding:0 16px 20px;text-align:center;margin:10px auto;max-width:520px;width:100%;
+  padding:0 24px 30px;text-align:center;margin:12px auto;max-width:640px;width:100%;
   position:relative;overflow:hidden;
 }
 .card .band{
-  margin:0 -16px 8px;padding:12px;
+  margin:0 -24px 8px;padding:22px 12px;
   background:var(--hue-t,var(--blue-t));
   border-bottom:var(--bw) solid var(--ink);
 }
 .cardpic{font-size:3rem;line-height:1.15;min-height:3.4rem;display:block}
 .cardpic.num{font-family:'Fredoka',sans-serif;font-weight:700}
 .cardpic.picdot{
-  width:118px;height:118px;border-radius:50%;
+  width:172px;height:172px;border-radius:50%;
   background:var(--paper);
   border:var(--bw) solid var(--ink);
   display:inline-flex;align-items:center;justify-content:center;
   box-shadow:0 3px 0 rgba(36,59,83,.25);
 }
-.card .word{font-size:clamp(2.1rem,9vw,3.4rem);font-weight:700;margin:8px 0 2px;overflow-wrap:anywhere}
-.card .sub{margin:0;font-size:1rem;font-style:italic}
-.card .sent{font-size:1.3rem;margin:10px 0 0;overflow-wrap:anywhere}
+.card .word{font-size:clamp(2.9rem,11vw,4.8rem);font-weight:700;margin:12px 0 6px;overflow-wrap:anywhere}
+.card .sub{margin:0;font-size:1.25rem;font-style:italic}
+.card .sent{font-size:1.65rem;line-height:1.5;margin:14px 0 0;overflow-wrap:anywhere}
 
 /* ================= STORE ================= */
 .shop-balance{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
@@ -3688,8 +3688,8 @@ learn.renderCard = function(autoSpeak){
   var color = D.PASTELS[colorIdx];
   var deep  = D.PASTEL_DEEP[colorIdx];
   var picHtml = isNum
-    ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 112, color)+'</span>'
-    : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 84)+'</span>';
+    ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 164, color)+'</span>'
+    : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 120)+'</span>';
 
   var endBtns = last
     ? '<button class="btn" id="againBtn" type="button">'+CAL.ico('retry',22,true)+' '+h.esc(h.t('learnAgain'))+'</button>'

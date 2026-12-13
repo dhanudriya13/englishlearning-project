@@ -72,8 +72,8 @@ learn.renderCard = function(autoSpeak){
   var color = D.PASTELS[colorIdx];
   var deep  = D.PASTEL_DEEP[colorIdx];
   var picHtml = isNum
-    ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 112, color)+'</span>'
-    : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 84)+'</span>';
+    ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 164, color)+'</span>'
+    : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 120)+'</span>';
 
   var endBtns = last
     ? '<button class="btn" id="againBtn" type="button">'+CAL.ico('retry',22,true)+' '+h.esc(h.t('learnAgain'))+'</button>'
