@@ -72,7 +72,9 @@ everything else works.
 ## Cali's recorded voice (ElevenLabs → pre-generated MP3s)
 
 Every spoken line plays a pre-generated MP3 of one friendly voice (currently
-**George**, ElevenLabs `eleven_multilingual_v2`, `mp3_44100_64`). How it works:
+**Horatius**, an energetic ElevenLabs character/library voice,
+`eleven_multilingual_v2`, `mp3_44100_64` — library voices need a paid plan for API use).
+How it works:
 
 - `h.speak(text)` looks the **exact text** up in `js/02b-voicemap.js` (generated) and
   plays `audio/<id>.mp3`; Bahasa lines live in `audio/id/<id>.mp3`.
@@ -108,20 +110,20 @@ file unless you pass `--force`. It stops cleanly on 401/quota/voice-access and r
 | set | lines | chars | status |
 |---|---|---|---|
 | core (words, instructions, sentences, praise, retry, celebration, Bahasa) | 287 | 7,338 | ✅ generated in `audio/` |
-| birthday combinations ("… It is on the eleventh of June.") | 366 | 21,727 | ⏳ deferred — free plan ≈ 10k chars/month |
+| birthday combinations ("… It is on the eleventh of June.") | 366 | 21,727 | ✅ generated in `audio/` |
 
-Missing birthday lines read with the browser voice until generated; after each monthly
-quota reset re-run `node tools/gen-audio.js --jobs 1` — it continues where it left off
-(one birthday line already exists from the sample pass).
+All 653 lines (29,065 characters) are recorded with Horatius — including every
+birthday combination, so nothing falls back to the browser voice. (Previously,
+with George, the birthday set was deferred under the free plan's ≈10k chars/month.)
 
 ### Swap the voice or hand-record a line
 
 - **New voice:** put its id in `tools/tts.config.json` (`voiceId`/`voiceName`), re-run
   `build-manifest.js`, then `gen-audio.js --jobs 1`, then `node build.js`.
   Note: free plans cannot synthesize *library* voices via the API (`paid_plan_required`)
-  — use your own Voice Design voice; George works on free.
+  — a library voice like Horatius needs a paid plan; on free, use your own Voice Design voice.
 - **Human recording:** record any line, encode as mp3, and overwrite the file directly,
-  e.g. `cp my-recording.mp3 audio/e2ffadd42c.mp3` ("Great job!"). The app plays whatever
+  e.g. `cp my-recording.mp3 audio/da4f23fc24.mp3` ("Great job!"). The app plays whatever
   the file contains; the generator never touches existing files (skip-when-not-forced).
   Re-run `node build.js` to refresh `dist/`.
 
@@ -132,40 +134,40 @@ pronunciation (files in `audio/id/`):
 
 | file | text |
 |---|---|
-| `0825c51e35.mp3` | Kamu berhasil! Pelajaran selesai! |
-| `17a41c485a.mp3` | Kerja bagus! Hampir sempurna! |
-| `2ba55f3186.mp3` | Latihan bagus — main lagi kapan pun! |
-| `638ca64c7a.mp3` | Sempurna! Benar dari percobaan pertama! |
-| `99044157c7.mp3` | Stiker ini sudah kamu punya — latihan yang bagus! |
-| `df4b9a3f80.mp3` | Belum berpasangan. Coba pasangan lain! |
-| `8ebf6adeb7.mp3` | Main 1 kali lagi untuk stiker emas |
-| `b314ea0407.mp3` | Main 2 kali lagi untuk stiker emas |
-| `5a577628c6.mp3` | Minggu |
-| `85ce159926.mp3` | Senin |
-| `4c8a152017.mp3` | Selasa |
-| `80bdcaa0cf.mp3` | Kamis |
-| `84cbc2377d.mp3` | Kamu dapat stiker Bulan 1–6! |
-| `38f2e16f5c.mp3` | Kamu dapat stiker Bulan 7–12! |
-| `4045e76c6f.mp3` | Kamu dapat stiker In dan On! |
-| `2fc803c62f.mp3` | Kamu dapat stiker ke-1 s/d ke-10! |
-| `fdb211e7bc.mp3` | Kamu dapat stiker ke-11 s/d ke-20! |
-| `c5291e91b6.mp3` | Kamu dapat stiker ke-21 s/d ke-31! |
-| `1eeac48a16.mp3` | Kamu dapat stiker Ketuk Tanggal! |
-| `fc5971f177.mp3` | Kamu dapat stiker Pesta Mala! |
-| `52c30fed49.mp3` | Kamu dapat stiker Thanksgiving! |
-| `69e7f68280.mp3` | Kamu dapat stiker Tujuh Hari! |
-| `f1a068c53b.mp3` | Kamu dapat stiker Ulang Tahunku! |
-| `91ac082588.mp3` | Stiker emas untuk Bulan 1–6! Rajin sekali! |
-| `e8affe9bea.mp3` | Stiker emas untuk Bulan 7–12! Rajin sekali! |
-| `217c89a08e.mp3` | Stiker emas untuk In dan On! Rajin sekali! |
-| `6904d9e881.mp3` | Stiker emas untuk ke-1 s/d ke-10! Rajin sekali! |
-| `937cbdc34a.mp3` | Stiker emas untuk ke-11 s/d ke-20! Rajin sekali! |
-| `43cab9fc78.mp3` | Stiker emas untuk ke-21 s/d ke-31! Rajin sekali! |
-| `55d67f486a.mp3` | Stiker emas untuk Ketuk Tanggal! Rajin sekali! |
-| `36bbf11f19.mp3` | Stiker emas untuk Pesta Mala! Rajin sekali! |
-| `8ddef10bf8.mp3` | Stiker emas untuk Thanksgiving! Rajin sekali! |
-| `9b1277661f.mp3` | Stiker emas untuk Tujuh Hari! Rajin sekali! |
-| `7384e8c6dc.mp3` | Stiker emas untuk Ulang Tahunku! Rajin sekali! |
+| `ce908eb5a3.mp3` | Kamu berhasil! Pelajaran selesai! |
+| `3a2ecbf554.mp3` | Kerja bagus! Hampir sempurna! |
+| `7015edb70c.mp3` | Latihan bagus — main lagi kapan pun! |
+| `08f6306524.mp3` | Sempurna! Benar dari percobaan pertama! |
+| `90e184309a.mp3` | Stiker ini sudah kamu punya — latihan yang bagus! |
+| `6f3e0c1ad8.mp3` | Belum berpasangan. Coba pasangan lain! |
+| `ffbb5ea4a3.mp3` | Main 1 kali lagi untuk stiker emas |
+| `45796afce3.mp3` | Main 2 kali lagi untuk stiker emas |
+| `fab904545e.mp3` | Minggu |
+| `0bc2846f3f.mp3` | Senin |
+| `cc85e221ed.mp3` | Selasa |
+| `8d165e2639.mp3` | Kamis |
+| `c4563049fa.mp3` | Kamu dapat stiker Bulan 1–6! |
+| `7fd1430a85.mp3` | Kamu dapat stiker Bulan 7–12! |
+| `f7313dc96f.mp3` | Kamu dapat stiker In dan On! |
+| `a8628a8924.mp3` | Kamu dapat stiker ke-1 s/d ke-10! |
+| `811dbb86f4.mp3` | Kamu dapat stiker ke-11 s/d ke-20! |
+| `88640b869f.mp3` | Kamu dapat stiker ke-21 s/d ke-31! |
+| `6b91b2714c.mp3` | Kamu dapat stiker Ketuk Tanggal! |
+| `ce1b32e02e.mp3` | Kamu dapat stiker Pesta Mala! |
+| `c5445a6977.mp3` | Kamu dapat stiker Thanksgiving! |
+| `b596756ae0.mp3` | Kamu dapat stiker Tujuh Hari! |
+| `69ec37c87e.mp3` | Kamu dapat stiker Ulang Tahunku! |
+| `6c1fd22166.mp3` | Stiker emas untuk Bulan 1–6! Rajin sekali! |
+| `5bd29a58e6.mp3` | Stiker emas untuk Bulan 7–12! Rajin sekali! |
+| `1a6d014d0a.mp3` | Stiker emas untuk In dan On! Rajin sekali! |
+| `968d6b5fa8.mp3` | Stiker emas untuk ke-1 s/d ke-10! Rajin sekali! |
+| `bb4c49a493.mp3` | Stiker emas untuk ke-11 s/d ke-20! Rajin sekali! |
+| `f7b1c467e9.mp3` | Stiker emas untuk ke-21 s/d ke-31! Rajin sekali! |
+| `fc291e5c10.mp3` | Stiker emas untuk Ketuk Tanggal! Rajin sekali! |
+| `4a88f7c21d.mp3` | Stiker emas untuk Pesta Mala! Rajin sekali! |
+| `4e901e6653.mp3` | Stiker emas untuk Thanksgiving! Rajin sekali! |
+| `d5a1e46f02.mp3` | Stiker emas untuk Tujuh Hari! Rajin sekali! |
+| `2221dd64ad.mp3` | Stiker emas untuk Ulang Tahunku! Rajin sekali! |
 
 If a line pronounces badly, the quickest fix is a human recording: overwrite
 `audio/id/<id>.mp3` (see above).

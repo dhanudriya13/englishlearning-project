@@ -1,5 +1,5 @@
 /* qa/voice.js — recorded-voice checks (see README "Cali's recorded voice"):
-   1. every manifest line (except the deferred birthday combos) has its MP3
+   1. every core manifest line has its MP3 (birthday combos are generated too)
    2. h.speak() plays the clip file for known text (no TTS call)
    3. a missing/broken file falls back to speechSynthesis and the queue moves on
    4. Sound off = silent (active clip stops, new speech does nothing)
@@ -24,7 +24,7 @@ const missing = core.filter(e => {
 });
 ok(missing.length === 0, 'every core manifest line has a real MP3 (' + core.length +
    ' checked' + (missing.length ? ', missing: ' + missing.slice(0, 3).map(e => e.id).join(', ') : '') + ')');
-console.log('NOTE  ' + deferred + ' birthday combos deferred (free-tier budget) — fallback voice reads them');
+console.log('NOTE  ' + deferred + ' birthday combos are generated as well (all ' + manifest.length + ' lines recorded)');
 
 (async () => {
   const b = await firefox.launch({
@@ -88,19 +88,19 @@ console.log('NOTE  ' + deferred + ' birthday combos deferred (free-tier budget) 
   ok(fb.ms > 0 && fb.ms < 9000, 'missing file falls back and onDone fires (' + fb.ms + 'ms)');
   ok(audioReqs.some(r => r.url.indexOf('ffffffff00') > -1), 'the missing file was actually requested');
 
-  /* ---- 3b. a real deferred birthday line behaves the same ---- */
+  /* ---- 3b. a real birthday combination line (recorded) plays the same way ---- */
   const bday = await p.evaluate(() => {
     const text = 'My birthday is in February. It is on the twenty-ninth of February.';
     const v = CAL.VOICE[text];
     return v ? { has: true, id: v.id } : { has: false };
   });
-  ok(bday.has, 'deferred birthday line is in the voice map');
+  ok(bday.has, 'birthday combo line is in the voice map');
   const bfb = await p.evaluate(() => new Promise(res => {
     CAL.h.speak('My birthday is in February. It is on the twenty-ninth of February.', 'content',
       { onDone: () => res(true) });
     setTimeout(() => res(false), 12000);
   }));
-  ok(bfb, 'deferred birthday line falls back without wedging the queue');
+  ok(bfb, 'birthday combo line plays without wedging the queue');
 
   /* ---- 4. Sound off = silent ---- */
   const soundOff = await p.evaluate(async () => {
