@@ -180,6 +180,9 @@ function showBunnyPop(correct){
   pop.hidden = false;
   void pop.offsetWidth;               /* restart the pop-in animation */
   pop.classList.add('show');
+  /* clear the stage content while she is up, so she never overlaps any
+     question/answer text — she pops into blank space above the panel */
+  var st = h.$('plStage'); if (st) st.classList.add('bunny-on');
 }
 /* confetti burst around the popping bunny on a correct answer
    (shell.confettiBurst already no-ops in Calm / reduced-motion) */
@@ -199,6 +202,7 @@ function bunnyConfetti(){
 function hideBunnyPop(){
   var pop = h.$('plBunnyPop'); if (!pop) return;
   pop.hidden = true; pop.classList.remove('show'); pop.innerHTML = '';
+  var st = h.$('plStage'); if (st) st.classList.remove('bunny-on');
 }
 function advance(){
   run.queue.shift();

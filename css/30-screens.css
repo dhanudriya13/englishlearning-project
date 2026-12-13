@@ -287,15 +287,19 @@
 .pl-fb .fb-head{justify-content:center}
 .pl-fb .fb-ans{justify-content:center}
 .pl-fb .fb-hint{justify-content:center;text-align:left}
-/* Cali pops up BIG in the middle of the question area (over the stage,
-   above the bottom feedback panel) whenever an answer is checked.
-   Decorative only — pointer-events pass through to the lesson below. */
+/* Cali pops up BIG in the middle of the question area whenever an answer
+   is checked. While she is up the stage content is hidden (visibility keeps
+   its layout, so nothing jumps), so she never overlaps any text; the
+   feedback panel below stays fully readable. Decorative, click-through. */
 .pl-bunny-pop{
   position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);
   z-index:6;pointer-events:none;line-height:0;
   display:flex;flex-direction:column;align-items:center;gap:2px;
 }
 .pl-bunny-pop[hidden]{display:none}
+#plStage.bunny-on>*{visibility:hidden}
+@media (max-height:700px){.pl-bunny-pop{transform:translate(-50%,-50%) scale(.82)}}
+@media (max-height:560px){.pl-bunny-pop{transform:translate(-50%,-50%) scale(.68)}}
 .pl-bunny-pop .bunny{display:block}
 /* animated encouraging bubble above the thinking bunny on a miss */
 .bunny-encourage{

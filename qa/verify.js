@@ -163,6 +163,14 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
     const headAnim = getComputedStyle(document.querySelector('.pl-fb.wrong .fb-head')).animationName;
     return !!bub && bub.textContent.indexOf('Good try') !== -1 && headAnim !== 'none';
   }), 'wrong answer: encouraging bubble shows and headline animates');
+  ok(await p.evaluate(() => {
+    const stageChild = document.querySelector('#plStage > *');
+    const bunnyR = document.querySelector('#plBunnyPop .bunny').getBoundingClientRect();
+    const popR = document.getElementById('plBunnyPop').getBoundingClientRect();
+    const fbR = document.getElementById('plFb').getBoundingClientRect();
+    return getComputedStyle(stageChild).visibility === 'hidden'   /* bunny over blank space, no text under her */
+        && popR.bottom <= fbR.top + 2;                            /* and clear of the panel text below */
+  }), 'bunny pop-up overlaps no text (stage hidden, clear of feedback panel)');
   await p.click('#fbCont');
   /* next question answered correctly -> confetti burst around the bunny */
   await p.waitForSelector('.opts .opt');
