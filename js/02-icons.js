@@ -1,7 +1,7 @@
-/* 02-icons.js — inline SVG pictograms + the mascot "Cali".
-   Style rules: 64x64 viewBox, 4px round ink strokes, max two fills,
-   one clear concept per symbol (AAC/PECS practice). No Duolingo assets.
-   CAL.ico(key,size,hide) / CAL.mascot(mood,size,label) */
+/* 02-icons.js — inline SVG pictograms + Cali the bunny, our mascot.
+   Icons: 64x64 viewBox, 4px round ink strokes, max two fills, one clear
+   concept per symbol (AAC/PECS practice). Mascot: PNG poses (see below).
+   CAL.ico(key,size,hide) / CAL.mascot(mood,size,label,hatOverride) */
 (function(CAL){
 'use strict';
 var I = CAL.I = {};
@@ -234,52 +234,43 @@ var SHAPES = [
      '<circle cx="32" cy="29" r="14" fill="#ffffff" '+INK+'/>', ty:35, fs:16}
 ];
 
-/* ---------- Cali: our original calendar mascot (no owl, no Duolingo) ---------- */
-var INK2 = 'stroke="#243b53" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
-var DOTS = '<circle cx="44" cy="63" r="4.5" fill="#243b53"/><circle cx="76" cy="63" r="4.5" fill="#243b53"/>';
-/* each mood = complete face: eyes + mouth */
-var FACES = {
-  idle: DOTS+'<path d="M48 76q12 10 24 0" fill="none" '+INK2+'/>',
-  cheer:'<path d="M39 64q5-7 10 0" fill="none" '+INK2+'/><path d="M71 64q5-7 10 0" fill="none" '+INK2+'/>'+
-        '<path d="M50 76q10 12 20 0z" fill="#243b53" '+INK2+'/>',
-  think:DOTS+'<path d="M46 56q6-4 12-1" fill="none" '+INK2+'/><path d="M52 80q8 4 16 0" fill="none" '+INK2+'/>'
+/* ---------- Cali the bunny: the site's main character ----------
+   Mood keys map to the transparent 320x320 PNG poses in assets/bunny/.
+   build.js inlines those files as data URIs in dist/index.html, so the
+   built site stays a single file; in dev they load from assets/bunny/. */
+var BUNNY_SRC = {
+  idle:     'assets/bunny/hello.png',     /* waving hello, book in paw */
+  hello:    'assets/bunny/hello.png',
+  cheer:    'assets/bunny/cheer.png',     /* jumping with confetti */
+  encourage:'assets/bunny/encourage.png', /* thumbs up, medal */
+  listen:   'assets/bunny/listen.png',    /* headphones on, listening */
+  think:    'assets/bunny/think.png',     /* book + pencil, light-bulb idea */
+  streak:   'assets/bunny/streak.png'     /* flame trophy: streaks, champion */
 };
-/* Cali's store hats — tiny overlays drawn last so they sit on the head */
-var HATS = {
-  party:'<path d="M60 1l15 23H45z" fill="#f286b6" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/>'+
-        '<circle cx="60" cy="4" r="4" fill="#f2b300" stroke="#243b53" stroke-width="3"/>',
-  cap:'<path d="M34 24a26 18 0 0 1 52 0z" fill="#4c8df6" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/>'+
-      '<path d="M84 24h20a4 4 0 0 1 0 7H84z" fill="#2b5fc0" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/>',
-  crown:'<path d="M40 24l2-16 9 8 9-12 9 12 9-8 2 16z" fill="#f2b300" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/>',
-  flower:'<g stroke="#243b53" stroke-width="3">'+
-          '<circle cx="94" cy="16" r="7" fill="#f286b6"/><circle cx="84" cy="10" r="7" fill="#f2b300"/><circle cx="98" cy="6" r="6" fill="#95d5b2"/></g>'
+/* Cali's store hats — small overlays that sit between the bunny's ears.
+   Only shown on the front-facing hello pose at preview size and up, where
+   they stay readable; the other poses already say enough on their own. */
+var BUNNY_HATS = {
+  party:'<svg viewBox="40 -4 40 32" focusable="false"><path d="M60 1l15 23H45z" fill="#f286b6" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="4" r="4" fill="#f2b300" stroke="#243b53" stroke-width="3"/></svg>',
+  cap:'<svg viewBox="28 6 82 28" focusable="false"><path d="M34 24a26 18 0 0 1 52 0z" fill="#4c8df6" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/><path d="M84 24h20a4 4 0 0 1 0 7H84z" fill="#2b5fc0" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/></svg>',
+  crown:'<svg viewBox="36 2 48 26" focusable="false"><path d="M40 24l2-16 9 8 9-12 9 12 9-8 2 16z" fill="#f2b300" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/></svg>',
+  flower:'<svg viewBox="74 -2 32 28" focusable="false"><g stroke="#243b53" stroke-width="3"><circle cx="94" cy="16" r="7" fill="#f286b6"/><circle cx="84" cy="10" r="7" fill="#f2b300"/><circle cx="98" cy="6" r="6" fill="#95d5b2"/></g></svg>'
 };
 I.mascot = function(mood, size, label, hatOverride){
-  mood = FACES[mood] ? mood : 'idle';
+  mood = BUNNY_SRC[mood] ? mood : 'idle';
   size = size || 96;
-  label = label || 'Cali the calendar friend';
+  if (label === undefined || label === null) label = 'Cali the bunny friend';
   var hat = (hatOverride !== undefined && hatOverride !== null) ? hatOverride
           : ((CAL.state && CAL.state.shop && CAL.state.shop.hat) || 'none');
-  var arms = mood === 'cheer'
-    ? '<path d="M12 62 L2 44" fill="none" '+INK2+'/><path d="M108 62 L118 44" fill="none" '+INK2+'/>'
-    : '<path d="M10 64 l-8 8" fill="none" '+INK2+'/><path d="M110 64 l8 8" fill="none" '+INK2+'/>';
-  var inner =
-      '<rect x="28" y="8" width="10" height="20" rx="5" fill="#c3d0dc" '+INK2+'/>'+
-      '<rect x="82" y="8" width="10" height="20" rx="5" fill="#c3d0dc" '+INK2+'/>'+
-      '<rect x="10" y="22" width="100" height="86" rx="16" fill="#ffffff" '+INK2+'/>'+
-      '<path d="M26 22h68a16 16 0 0 1 16 16H10a16 16 0 0 1 16-16z" fill="#3cb878" '+INK2+'/>'+
-      '<ellipse cx="38" cy="75" rx="6" ry="4" fill="#ffc9c9" stroke="none" opacity=".9"/>'+
-      '<ellipse cx="82" cy="75" rx="6" ry="4" fill="#ffc9c9" stroke="none" opacity=".9"/>'+
-      FACES[mood]+
-      '<g fill="#edf2f6" stroke="#9fb0c0" stroke-width="3">'+
-      '<circle cx="30" cy="96" r="4"/><circle cx="46" cy="96" r="4"/><circle cx="74" cy="96" r="4"/><circle cx="90" cy="96" r="4"/></g>'+
-      '<circle cx="60" cy="96" r="6" fill="#f2b300" stroke="#243b53" stroke-width="3"/>'+
-      arms+
-      '<ellipse cx="40" cy="116" rx="13" ry="8" fill="#ffffff" '+INK2+'/>'+
-      '<ellipse cx="80" cy="116" rx="13" ry="8" fill="#ffffff" '+INK2+'/>';
-  return '<svg class="ic ic-cali" viewBox="0 0 120 126" width="'+size+'" height="'+
-         Math.round(size*126/120)+'" role="img" aria-label="'+label+'"><title>'+label+'</title>'+
-         inner+(HATS[hat]||'')+'</svg>';
+  var showHat = !!BUNNY_HATS[hat] && size >= 64 && (mood === 'idle' || mood === 'hello');
+  var alt = label
+    ? ' alt="'+String(label).replace(/"/g, '&quot;')+'"'
+    : ' alt="" aria-hidden="true"';
+  return '<span class="bunny" style="width:'+size+'px;height:'+size+'px">'
+       + '<img src="'+BUNNY_SRC[mood]+'" width="'+size+'" height="'+size+
+         '" decoding="async" onerror="this.style.display=\'none\'"'+alt+'>'
+       + (showHat ? '<span class="bunny-hat hat-'+hat+'" aria-hidden="true">'+BUNNY_HATS[hat]+'</span>' : '')
+       + '</span>';
 };
 CAL.mascot = I.mascot;
 

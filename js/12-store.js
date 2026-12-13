@@ -55,7 +55,7 @@ function hatCard(t){
       ? '<button class="btn secondary" type="button" data-equip-hat="'+t.id+'">'+h.esc(h.t('use'))+'</button>'
       : '<button class="btn primary" type="button" data-buy-hat="'+t.id+'">'+h.esc(h.t('buy'))+' '+t.price+'</button>';
   return '<div class="shopcard'+(inUse?' equipped':'')+'">'
-    + '<span class="svis">'+CAL.mascot('idle', 78, nm, t.id)+'</span>'
+    + '<span class="svis">'+CAL.mascot('idle', 84, nm, t.id)+'</span>'
     + '<span class="sname">'+h.esc(nm)+'</span>'
     + '<span class="sprc">'+priceLine+'</span>'
     + btn + '</div>';
@@ -69,7 +69,7 @@ store.render = function(){
     + '<div class="home-head"><div class="txt">'
     +   '<h1 id="pageTitle" tabindex="-1">'+CAL.ico('shop',30,true)+' '+h.esc(h.t('tabStore'))+'</h1>'
     +   '<p class="tagline">'+h.esc(h.t('storeNote'))+'</p></div>'
-    +   CAL.mascot('cheer', 72, 'Cali')
+    +   CAL.mascot('hello', 152, 'Cali')
     + '</div>'
     + '<div class="shop-balance">'
     +   '<span class="pill gold">'+CAL.ico('star',20,true)+' <span class="num">'+st.stars+'</span> <span class="lbl">'+h.esc(h.t('stars'))+'</span></span>'

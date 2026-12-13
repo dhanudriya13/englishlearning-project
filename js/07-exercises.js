@@ -28,12 +28,14 @@ function displayHtml(d){
 function head(stage, line, opts){
   opts = opts || {};
   var big = opts.roundAudio;
+  var speakerBtn = big
+    ? '<button class="speaker round" id="plSay" type="button" aria-label="'+h.esc(h.t('hear'))+'">'+CAL.ico('speaker',40,true)+'</button>'
+    : '<button class="chip" id="plSay" type="button" style="margin:0 auto">'+CAL.ico('speaker',20,true)+'<span class="ct">'+h.esc(h.t('hear'))+'</span></button>';
   stage.insertAdjacentHTML('beforeend',
       '<div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:100%">'
     +   '<p class="pl-q" id="plQ">'+h.esc(line)+'</p>'
     +   (opts.sub ? '<p class="pl-sub">'+h.esc(opts.sub)+'</p>' : '')
-    +   (big ? '<button class="speaker round" id="plSay" type="button" aria-label="'+h.esc(h.t('hear'))+'">'+CAL.ico('speaker',40,true)+'</button>'
-             : '<button class="chip" id="plSay" type="button" style="margin:0 auto">'+CAL.ico('speaker',20,true)+'<span class="ct">'+h.esc(h.t('hear'))+'</span></button>')
+    +   (opts.mascot ? '<div class="listen-row'+(opts.mascotRow?' row':'')+'">'+CAL.mascot(opts.mascot, opts.mascotSize||96, '')+speakerBtn+'</div>' : speakerBtn)
     + '</div>');
   h.$('plSay').addEventListener('click', function(){ h.speak(opts.say || line, opts.style || 'content'); });
 }
@@ -90,7 +92,9 @@ function matchSpoken(alt, targetRaw){
    "I said it!" — and browsers without speech recognition (or no mic access)
    simply use self-report. */
 function mkSay(ex, stage, ctx){
-  head(stage, h.t('sayIt'), {say:ex.say});
+  /* bunny beside "Hear it" here (row, 88px): the stacked layout would push
+     the mic + self-report button off small screens */
+  head(stage, h.t('sayIt'), {say:ex.say, mascot:'listen', mascotRow:true, mascotSize:88});
   stage.insertAdjacentHTML('beforeend', displayHtml(ex.display));
 
   var wordEl = document.createElement('p');
@@ -184,7 +188,7 @@ function mkChoice(ex, stage, ctx, listenMode){
   if (!listenMode){
     head(stage, promptText(ex), {say:ex.say});
   } else {
-    head(stage, h.t('listenTap'), {roundAudio:true, say:ex.say});
+    head(stage, h.t('listenTap'), {roundAudio:true, say:ex.say, mascot:'listen'});
   }
   stage.insertAdjacentHTML('beforeend', displayHtml(ex.display));
 

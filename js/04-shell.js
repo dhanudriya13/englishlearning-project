@@ -24,7 +24,7 @@ shell.updateBar = function(){
   if (bl){ bl.innerHTML = CAL.ico('earth',22,true) + '<span class="ct">'+h.esc(h.t('langBtn'))+'</span>';
            bl.setAttribute('aria-label', h.t('langBtn')); }
   var bn = h.$('brandCali');
-  if (bn) bn.innerHTML = CAL.mascot('idle', 40, '');
+  if (bn) bn.innerHTML = CAL.mascot('hello', 44, '');
 };
 
 /* ---------- navigation ---------- */

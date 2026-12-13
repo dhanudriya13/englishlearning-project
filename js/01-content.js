@@ -42,6 +42,9 @@ D.oForm = function(n){ return String(n) + D.oSuffix(n); };
 /* Pastel card colours — light tints only, so dark ink text always keeps AA contrast.
    Cards cycle through these with a per-topic offset so no two neighbours match. */
 D.PASTELS = ['#dff3e6','#e0efff','#ffe8d3','#eae3f9','#fdf0c8','#fce4ee','#d9f2f0','#eef5d9'];
+/* Deeper shade of each pastel (same order): the Learn card's top band and
+   the topic tile background, so every card reads in its own colour. */
+D.PASTEL_DEEP = ['#b9e4c9','#bcd9ff','#ffcda8','#d5c2f5','#f9e096','#f9c3d9','#aee3dd','#d3e8ae'];
 
 /* Praise the child hears after a right answer (kind "praise" in the voice
    manifest). Randomly picked, never the same line twice in a row.

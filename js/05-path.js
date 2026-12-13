@@ -86,7 +86,7 @@ path.render = function(){
   }).join('');
 
   var champion = done === total
-    ? '<div class="progress-note" style="background:var(--gold-t)">'+CAL.mascot('cheer',40,'')+' '
+    ? '<div class="progress-note" style="background:var(--gold-t)">'+CAL.mascot('streak',44,'')+' '
       + h.esc(h.tf('champion',{b:total}))+'</div>'
     : '';
 
@@ -95,7 +95,7 @@ path.render = function(){
     + '<div class="home-head">'
     +   '<div class="txt"><h1 id="pageTitle" tabindex="-1">'+h.esc(h.t('appName'))+'</h1>'
     +   '<p class="tagline">'+h.esc(h.t('tagline'))+'</p></div>'
-    +   CAL.mascot('idle', 84, 'Cali')
+    +   CAL.mascot('hello', 168, 'Cali')
     + '</div>'
     + '<div class="progress-note">'+CAL.ico('star',22,true)+' '
     +   h.esc(h.tf('lessonsDone',{a:done,b:total}))+'</div>'

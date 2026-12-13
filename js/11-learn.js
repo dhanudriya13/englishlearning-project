@@ -14,7 +14,9 @@ learn.render = function(){
   view.topic = null;
   shell.updateBar();
   var tiles = D.CARD_TOPICS.map(function(t){
-    return '<button class="ltile '+t.hue+'" type="button" data-topic="'+t.id+'">'
+    /* each topic tile wears its own colour (the deep shade of its first card) */
+    var tileColor = D.PASTEL_DEEP[(t.coff||0) % D.PASTEL_DEEP.length];
+    return '<button class="ltile '+t.hue+'" style="background:'+tileColor+'" type="button" data-topic="'+t.id+'">'
       + '<span class="lico">'+CAL.ico(t.ico, 46, true)+'</span>'
       + '<span class="lnm">'+h.esc(t.nm[CAL.ui.lang])+'</span>'
       + '<span class="ldsc">'+h.esc(h.tf('nCards',{a:t.cards.length}))+'</span>'
@@ -26,7 +28,7 @@ learn.render = function(){
     + '<div class="home-head"><div class="txt">'
     +   '<h1 id="pageTitle" tabindex="-1">'+CAL.ico('book',30,true)+' '+h.esc(h.t('tabLearn'))+'</h1>'
     +   '<p class="tagline">'+h.esc(h.t('learnNote'))+'</p></div>'
-    +   CAL.mascot('think', 72, 'Cali')
+    +   CAL.mascot('think', 152, 'Cali')
     + '</div>'
     + '<div class="learn-grid">'+tiles+'</div>'
     + '</section>';
@@ -63,9 +65,12 @@ learn.renderCard = function(autoSpeak){
       + '<span class="ct">'+h.esc(CAL.ui.showTr ? h.t('trOn') : h.t('trOff'))+'</span></button>'
     : '';
   var isNum = typeof c.pic === 'string' && /^\d/.test(c.pic);
-  /* every card gets its own pastel + its own picture:
+  /* every card gets its own colour + its own picture: the whole card is
+     tinted its pastel (no more white cards), its band wears the deeper shade;
      numbers live in a shape, days/months/rules sit on a coloured disc */
-  var color = D.PASTELS[(view.card + (t.coff||0)) % D.PASTELS.length];
+  var colorIdx = (view.card + (t.coff||0)) % D.PASTELS.length;
+  var color = D.PASTELS[colorIdx];
+  var deep  = D.PASTEL_DEEP[colorIdx];
   var picHtml = isNum
     ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 112, color)+'</span>'
     : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 84)+'</span>';
@@ -83,8 +88,8 @@ learn.renderCard = function(autoSpeak){
     +   trBtn
     + '</div>'
     + '<p class="progress" id="pageTitle" tabindex="-1">'+h.esc(h.tf('cardOf',{a:view.card+1,b:t.cards.length}))+'</p>'
-    + '<div class="card pop">'
-    +   '<div class="band" style="background:'+color+'">'+picHtml+'</div>'
+    + '<div class="card pop" style="background:'+color+'">'
+    +   '<div class="band" style="background:'+deep+'">'+picHtml+'</div>'
     +   '<div class="word">'+h.esc(c.big)+'</div>'+sub
     +   '<p class="sent">'+h.esc(c.sent)+'</p>'
     + '</div>'

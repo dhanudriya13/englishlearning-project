@@ -108,6 +108,109 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
   await p.click('#tabbar .tab:nth-child(2)');
   ok(await p.locator('.node').count() === 11, 'dist/index.html works from file://');
   ok(errs.length === 0, 'no page errors in dist bundle: ' + JSON.stringify(errs));
+  ok(await p.evaluate(() => {
+    const img = document.querySelector('.bunny img');
+    return !!img && img.naturalWidth > 0 && img.src.indexOf('data:image/png') === 0;
+  }), 'dist bundle: bunny mascot inlined as data URI and loads');
+  await p.close();
+
+  /* ---- 5b. bunny mascot: dev images load, feedback reacts ---- */
+  p = await b.newPage({ viewport:{width:360,height:740} });
+  errs = [];
+  p.on('pageerror', e => errs.push('pageerror: '+String(e)));
+  await p.goto('http://127.0.0.1:8901/index.html');
+  await p.evaluate(() => { localStorage.clear(); });
+  await p.reload();
+  await p.click('#tabbar .tab:nth-child(2)');
+  await p.waitForTimeout(300);
+  ok(await p.evaluate(() => {
+    const imgs = Array.from(document.querySelectorAll('.bunny img'));
+    return imgs.length >= 2 && imgs.every(i => i.naturalWidth > 0 && i.src.indexOf('hello.png') !== -1);
+  }), 'dev: bunny hello images load on brand + home');
+  ok(await p.evaluate(() => {
+    const b = document.querySelector('.home-head .bunny'), h = document.querySelector('.home-head');
+    if (!b || !h) return false;
+    const br = b.getBoundingClientRect(), hr = h.getBoundingClientRect();
+    return br.width >= 140 && Math.abs((br.left + br.width/2) - (hr.left + hr.width/2)) < 24;
+  }), 'home hero bunny is large and centred');
+  await p.click('.node.current');
+  await p.waitForSelector('.opts .opt');
+  ok(await p.evaluate(() => {
+    const pop = document.getElementById('plBunnyPop');
+    return !!pop && pop.hidden;
+  }), 'bunny pop-up hidden while the question is up');
+  await p.evaluate(() => {
+    const ex = CAL.lesson._debug().queue[0].ex;
+    const wrong = ex.options.find(o=>!o.ok).text;
+    Array.from(document.querySelectorAll('.opts .opt')).find(x=>x.textContent.includes(wrong)).click();
+  });
+  await p.click('#plCheck');
+  await p.waitForSelector('#plFb:not([hidden])');
+  await p.waitForTimeout(650);   /* let the pop-in animation settle */
+  ok(await p.evaluate(() => {
+    const wrap = document.querySelector('#plBunnyPop .bunny');
+    const img = wrap && wrap.querySelector('img');
+    const stage = document.getElementById('plStage').getBoundingClientRect();
+    const r = wrap && wrap.getBoundingClientRect();
+    return !!img && img.src.indexOf('think.png') !== -1 && img.naturalWidth > 0
+        && wrap.offsetWidth >= 260   /* layout width: rect is scaled mid-animation */
+        && !document.querySelector('.pl-fb .bunny')   /* not in the bottom panel */
+        && Math.abs((r.left + r.width/2) - (stage.left + stage.width/2)) < 30
+        && r.top > stage.top && r.bottom < stage.bottom;   /* inside the question area */
+  }), 'wrong-answer feedback: big thinking bunny pops up in the question area');
+  ok(await p.evaluate(() => {
+    const bub = document.querySelector('#plBunnyPop .bunny-encourage');
+    const headAnim = getComputedStyle(document.querySelector('.pl-fb.wrong .fb-head')).animationName;
+    return !!bub && bub.textContent.indexOf('Good try') !== -1 && headAnim !== 'none';
+  }), 'wrong answer: encouraging bubble shows and headline animates');
+  await p.click('#fbCont');
+  /* next question answered correctly -> confetti burst around the bunny */
+  await p.waitForSelector('.opts .opt');
+  await p.evaluate(() => {
+    const ex = CAL.lesson._debug().queue[0].ex;
+    const corr = ex.options.find(o=>o.ok).text;
+    Array.from(document.querySelectorAll('.opts .opt')).find(x=>x.textContent.includes(corr)).click();
+  });
+  await p.click('#plCheck');
+  await p.waitForSelector('#plFb:not([hidden])');
+  await p.waitForTimeout(250);
+  ok(await p.evaluate(() => {
+    const wrap = document.querySelector('#plBunnyPop .bunny');
+    const img = wrap && wrap.querySelector('img');
+    const pieces = document.querySelectorAll('.fx-layer .confetti').length;
+    return !!img && img.src.indexOf('encourage.png') !== -1
+        && pieces > 0
+        && !document.querySelector('#plBunnyPop .bunny-encourage');
+  }), 'correct answer: confetti burst fires around the encourage bunny');
+  await p.screenshot({ path: OUT + '/43-fb-correct-confetti-360.png' });
+  await p.click('#fbCont');
+  ok(errs.length === 0, 'no page errors in bunny flow: ' + JSON.stringify(errs));
+  await p.close();
+
+  /* ---- 5c. Learn cards: every tile/card has its own colour, none white ---- */
+  p = await b.newPage({ viewport:{width:360,height:740} });
+  errs = [];
+  p.on('pageerror', e => errs.push('pageerror: '+String(e)));
+  await p.goto('http://127.0.0.1:8901/index.html');
+  await p.evaluate(() => { localStorage.clear(); });
+  await p.reload();
+  await p.waitForTimeout(300);
+  ok(await p.evaluate(() => {
+    const bgs = Array.from(document.querySelectorAll('.ltile'))
+      .map(el => getComputedStyle(el).backgroundColor);
+    return bgs.length === 6 && new Set(bgs).size === 6 && bgs.every(c => c !== 'rgb(255, 255, 255)');
+  }), 'learn tiles: six distinct non-white colours');
+  await p.screenshot({ path: OUT + '/44-learn-tiles-360.png' });
+  await p.click('.ltile');
+  await p.waitForSelector('.card .word');
+  const cardBg1 = await p.evaluate(() => getComputedStyle(document.querySelector('.card')).backgroundColor);
+  await p.click('#nextBtn');
+  await p.waitForTimeout(250);
+  const cardBg2 = await p.evaluate(() => getComputedStyle(document.querySelector('.card')).backgroundColor);
+  ok(cardBg1 !== 'rgb(255, 255, 255)' && cardBg2 !== 'rgb(255, 255, 255)' && cardBg1 !== cardBg2,
+     'learn cards: consecutive cards coloured and different (' + cardBg1 + ' vs ' + cardBg2 + ')');
+  await p.screenshot({ path: OUT + '/45-learn-card-360.png' });
+  ok(errs.length === 0, 'no page errors in learn colours flow: ' + JSON.stringify(errs));
   await p.close();
 
   /* ---- 6. Bahasa lesson player + fixed labels ---- */

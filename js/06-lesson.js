@@ -54,6 +54,7 @@ lesson.open = function(id){
     +   '<span class="pl-count" id="plCount" aria-hidden="true"></span>'
     + '</div>'
     + '<div class="pl-stage" id="plStage" tabindex="-1"></div>'
+    + '<div class="pl-bunny-pop" id="plBunnyPop" aria-hidden="true" hidden></div>'
     + '<div class="pl-foot"><div class="inner" id="plFootInner"></div></div>'
     + '<div class="pl-fb" id="plFb" hidden></div>';
   h.$('plX').addEventListener('click', askLeave);
@@ -97,6 +98,7 @@ function renderStep(){
   run.phase = 'q';
   run.spokeThis = false;
   h.$('plFb').hidden = true;
+  hideBunnyPop();
   var st = h.$('plStage');
   st.innerHTML = '';
   var item = run.queue[0];
@@ -166,9 +168,42 @@ function grade(correct){
   run.solved++;
   showFeedback(correct);
 }
+/* Cali pops up BIG in the middle of the question area on feedback —
+   she lives in the question section, not in the bottom panel. */
+function showBunnyPop(correct){
+  var pop = h.$('plBunnyPop'); if (!pop) return;
+  /* on a miss she also says an animated encouraging bubble above her head
+     (the same "Good try!" the panel below announces for screen readers) */
+  pop.innerHTML = (correct ? '' : '<span class="bunny-encourage">'+h.esc(h.t('goodTry'))+'</span>')
+    + CAL.mascot(correct ? 'encourage' : 'think', 280, '');
+  pop.className = 'pl-bunny-pop' + (correct ? '' : ' wrong');
+  pop.hidden = false;
+  void pop.offsetWidth;               /* restart the pop-in animation */
+  pop.classList.add('show');
+}
+/* confetti burst around the popping bunny on a correct answer
+   (shell.confettiBurst already no-ops in Calm / reduced-motion) */
+function bunnyConfetti(){
+  if (!h.motionOK()) return;
+  var el = h.$('plBunnyPop'); if (!el || el.hidden) return;
+  var r = el.getBoundingClientRect();
+  var cx = Math.round(r.left + r.width/2), cy = Math.round(r.top + r.height/2);
+  shell.confettiBurst(cx, cy);
+  setTimeout(function(){
+    var p = h.$('plBunnyPop');
+    if (!h.motionOK() || !p || p.hidden) return;   /* lesson moved on */
+    shell.confettiBurst(cx - 110, cy - 30);
+    shell.confettiBurst(cx + 110, cy - 30);
+  }, 180);
+}
+function hideBunnyPop(){
+  var pop = h.$('plBunnyPop'); if (!pop) return;
+  pop.hidden = true; pop.classList.remove('show'); pop.innerHTML = '';
+}
 function advance(){
   run.queue.shift();
   h.$('plFb').hidden = true;
+  hideBunnyPop();
   h.stopSpeech();
   if (!run.queue.length) { celebrate(); return; }
   renderStep();
@@ -197,10 +232,12 @@ function showFeedback(correct){
 
   fb.className = 'pl-fb' + (correct ? '' : ' wrong');
   fb.setAttribute('role','status');
-  fb.innerHTML = '<div class="inner"><div class="fb-head">'+head+'</div>'
-    + ansLine + hintLine + retryLine
+  fb.innerHTML = '<div class="inner"><div class="fb-main"><div class="fb-head">'+head+'</div>'
+    + ansLine + hintLine + retryLine + '</div>'
     + '<button class="btn big '+(correct?'primary':'warn')+'" id="fbCont" type="button">'+h.esc(h.t('cont'))+'</button></div>';
   fb.hidden = false;
+  showBunnyPop(correct);
+  if (correct) bunnyConfetti();
 
   shell.announce((correct ? praise : h.t('goodTry')) + (correct ? '' : ' ' + h.t('answerIs') + ': ' + sayAns));
 
@@ -220,6 +257,7 @@ function lessonStars(){
 }
 function celebrate(){
   run.phase = 'celeb';
+  hideBunnyPop();
   var id = run.id, st = lessonStars();
   var earned = run.points;
   if (earned){ h.addStars(earned); run.points = 0; }
@@ -249,7 +287,7 @@ function celebrate(){
       '<div class="cele'+(h.motionOK()?'':' soft-bg')+'">'
     +   '<h2 id="celeTitle" class="pop">'+CAL.ico('star',30,true)+' '+h.esc(h.t('youDidIt'))+'</h2>'
     +   '<p class="sub">'+h.esc(h.tf('lessonDone')) + ' — ' + h.esc(nm) + '</p>'
-    +   CAL.mascot('cheer', 128, 'Cali cheering')
+    +   CAL.mascot('cheer', 168, 'Cali cheering')
     +   '<div class="cele-stars" role="img" aria-label="'+h.esc(h.tf('starsEarned',{a:st}))+'">'+starsHtml+'</div>'
     +   '<span class="cele-pts">'+CAL.ico('star',24,true)+' '+h.esc(h.tf('ptsEarned',{a:earned}))+'</span>'
     +   '<p style="font-weight:700;margin:10px 0 0">'+h.esc(msg)+'</p>'

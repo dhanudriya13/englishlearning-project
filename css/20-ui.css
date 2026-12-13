@@ -3,6 +3,16 @@
 
 .ic{display:inline-block;vertical-align:middle;flex:none;color:var(--ink)}
 
+/* ---------- Cali the bunny (mascot images; hats sit between her ears) ---------- */
+.bunny{position:relative;display:inline-block;flex:none;line-height:0;vertical-align:middle}
+.bunny img{width:100%;height:100%;display:block}
+.bunny-hat{position:absolute;pointer-events:none;line-height:0}
+.bunny-hat svg{width:100%;height:auto;display:block}
+.bunny-hat.hat-party{width:34%;left:33%;top:-2%}
+.bunny-hat.hat-cap{width:56%;left:31%;top:4%}
+.bunny-hat.hat-crown{width:36%;left:32%;top:3%}
+.bunny-hat.hat-flower{width:25%;right:13%;top:2%}
+
 /* ---------- chunky 3D buttons ---------- */
 .btn{
   min-height:60px;padding:10px 22px;

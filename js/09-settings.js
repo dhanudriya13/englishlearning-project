@@ -40,7 +40,7 @@ settings.render = function(){
     + '<div class="home-head"><div class="txt">'
     + '<h1 id="pageTitle" tabindex="-1">'+CAL.ico('gear',30,true)+' '+h.esc(h.t('tabSettings'))+'</h1>'
     + '<p class="tagline">'+h.esc(h.t('tagline'))+'</p></div>'
-    + CAL.mascot('think', 72, 'Cali')
+    + CAL.mascot('listen', 152, 'Cali')
     + '</div>'
 
     + '<div class="panel"><h2>'+h.esc(h.t('whoPlays'))+'</h2>'

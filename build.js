@@ -28,6 +28,21 @@ if (missing.length) {
   process.exit(1);
 }
 
+/* ---- inline the bunny mascot PNGs as data URIs (dist stays one file) ---- */
+const bunnySrc = path.join(root, 'assets', 'bunny');
+if (fs.existsSync(bunnySrc)) {
+  let bunnyN = 0, bunnyBytes = 0;
+  for (const f of fs.readdirSync(bunnySrc).filter(n => n.endsWith('.png'))) {
+    const p = path.join(bunnySrc, f);
+    const uri = 'data:image/png;base64,' + fs.readFileSync(p).toString('base64');
+    out = out.split('assets/bunny/' + f).join(uri);
+    bunnyN++; bunnyBytes += fs.statSync(p).size;
+  }
+  console.log('Inlined ' + bunnyN + ' bunny mascot images (' + (bunnyBytes / 1024).toFixed(0) + ' KB) as data URIs');
+} else {
+  console.log('No assets/bunny/ folder found — mascot images left as file references');
+}
+
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist', 'index.html'), out);
 console.log('Built dist/index.html (' + (Buffer.byteLength(out) / 1024).toFixed(1) + ' KB, single file)');

@@ -26,7 +26,7 @@ rewards.render = function(){
 
   var allGold = gold === D.ORDER.length;
   var msg = won === D.ORDER.length
-    ? '<div class="progress-note" style="background:var(--gold-t)">'+CAL.mascot(allGold?'cheer':'idle',40,'')+' '
+    ? '<div class="progress-note" style="background:var(--gold-t)">'+CAL.mascot(allGold?'streak':'encourage',44,'')+' '
       + h.esc(h.tf('champion',{b:D.ORDER.length}))
       + (allGold ? ' ' + h.esc(h.t('allGold')) : '') + '</div>'
     : '';
@@ -36,7 +36,7 @@ rewards.render = function(){
     + '<div class="home-head"><div class="txt">'
     +   '<h1 id="pageTitle" tabindex="-1">'+CAL.ico('star',30,true)+' '+h.esc(h.t('tabStickers'))+'</h1>'
     +   '<p class="tagline">'+h.esc(h.t('stickersIntro'))+'</p></div>'
-    +   CAL.mascot('idle',72,'Cali')
+    +   CAL.mascot('encourage',152,'Cali')
     + '</div>'
     + '<div class="progress-note">'+CAL.ico('gift',22,true)+' '+h.esc(h.tf('bookOf',{a:won,b:D.ORDER.length}))
     +   (gold?' &nbsp;·&nbsp; '+CAL.ico('star',20,true)+' '+gold:'')+'</div>'

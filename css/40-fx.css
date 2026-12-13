@@ -14,7 +14,31 @@
 }
 @keyframes step-in{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
 
+@keyframes bunny-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bunny-pop-in{
+  0%{transform:scale(.3) translateY(46px);opacity:0}
+  55%{transform:scale(1.12) translateY(-12px);opacity:1}
+  78%{transform:scale(.97) translateY(3px)}
+  100%{transform:scale(1) translateY(0);opacity:1}
+}
+
 .pop{animation:pop-in var(--t-slow) var(--spring)}
+.cele .bunny{order:-1;animation:bunny-bob 1.6s ease-in-out infinite}
+/* feedback pop-up: spring in, then a gentle happy bob (correct only —
+   the thinking pose on a miss just pops in and stays still) */
+.pl-bunny-pop.show .bunny{animation:bunny-pop-in .5s var(--spring) both,bunny-bob 1.8s ease-in-out .5s infinite}
+.pl-bunny-pop.wrong.show .bunny{animation:bunny-pop-in .5s var(--spring) both}
+/* encouraging bubble on a miss: bounces in with a friendly wiggle, then settles */
+@keyframes bunny-msg-pop{
+  0%{transform:scale(.4) translateY(14px) rotate(-4deg);opacity:0}
+  55%{transform:scale(1.15) translateY(-5px) rotate(2deg);opacity:1}
+  78%{transform:scale(.95) translateY(1px) rotate(-1deg)}
+  100%{transform:scale(1) translateY(0) rotate(0);opacity:1}
+}
+.bunny-encourage{animation:bunny-msg-pop .55s var(--spring) .18s both}
+/* the "Good try!" headline in the panel pops in too, hints rise in after it */
+.pl-fb.wrong .fb-head{animation:pop-in var(--t-slow) var(--spring)}
+.pl-fb.wrong .fb-hint{animation:rise-in .35s ease .15s both}
 .step-in{animation:step-in var(--t) var(--spring)}
 
 /* ---------- confetti (celebration screen; never in calm mode) ---------- */

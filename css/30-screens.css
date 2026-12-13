@@ -2,8 +2,11 @@
    celebration, stickers, settings, birthday. */
 
 /* ================= home: winding lesson path ================= */
-.home-head{display:flex;align-items:flex-start;gap:12px;margin:14px 0 4px}
-.home-head .txt{flex:1;min-width:0}
+/* Cali the bunny stars in the middle of every tab header: big, centred,
+   above the title (visual order only — headings stay first in the DOM). */
+.home-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin:16px 0 8px}
+.home-head .bunny{order:-1}
+.home-head .txt{flex:none;min-width:0;max-width:560px}
 .home-head .tagline{color:var(--ink-2);margin:2px 0 0;font-size:1.02rem}
 .cali-home{flex:none;margin-top:2px}
 .progress-note{
@@ -278,7 +281,31 @@
 .pl-fb.wrong .fb-ans{background:var(--orange-t)}
 .pl-fb .fb-ans .ans{font-weight:700;font-family:'Fredoka',sans-serif;font-size:1.25rem}
 .pl-fb .fb-hint{color:var(--ink-2);font-size:1.02rem;margin:6px 0 0;display:flex;gap:8px;align-items:flex-start}
-.pl-fb .btn.big{margin-top:14px}
+.pl-fb .btn.big{margin-top:14px;align-self:center}
+.pl-fb .inner{display:flex;flex-direction:column}
+.pl-fb .fb-main{width:100%;min-width:0}
+.pl-fb .fb-head{justify-content:center}
+.pl-fb .fb-ans{justify-content:center}
+.pl-fb .fb-hint{justify-content:center;text-align:left}
+/* Cali pops up BIG in the middle of the question area (over the stage,
+   above the bottom feedback panel) whenever an answer is checked.
+   Decorative only — pointer-events pass through to the lesson below. */
+.pl-bunny-pop{
+  position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);
+  z-index:6;pointer-events:none;line-height:0;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.pl-bunny-pop[hidden]{display:none}
+.pl-bunny-pop .bunny{display:block}
+/* animated encouraging bubble above the thinking bunny on a miss */
+.bunny-encourage{
+  background:var(--orange-t);border:var(--bw) solid var(--ink);border-radius:999px;
+  box-shadow:0 var(--edge) 0 var(--ink);
+  padding:6px 20px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.3rem;
+  color:var(--ink);white-space:nowrap;line-height:1.2;
+}
+.listen-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.listen-row.row{flex-direction:row;gap:14px}
 .pl-fb .mini{
   flex:none;min-width:44px;min-height:44px;border-radius:50%;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;
@@ -361,9 +388,9 @@
   background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);
   box-shadow:0 var(--edge) 0 var(--ink);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  transition:transform var(--t-fast) var(--spring),box-shadow var(--t-fast) ease,background var(--t-fast) ease;
+  transition:transform var(--t-fast) var(--spring),box-shadow var(--t-fast) ease,filter var(--t-fast) ease;
 }
-.ltile:hover{background:var(--hue-t,var(--paper-2))}
+.ltile:hover{filter:brightness(.94)}
 .ltile:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
 .ltile .lico{min-height:50px}
 .ltile .lnm{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;line-height:1.2}

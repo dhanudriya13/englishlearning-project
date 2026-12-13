@@ -20,6 +20,7 @@ birthday.mount = function(stage, ctx){
     h.preload([sayText()]);
     stage.innerHTML =
         '<div style="width:100%;display:flex;flex-direction:column;align-items:center">'
+      + CAL.mascot('hello', 104, 'Cali')
       + '<h2 class="pl-q" style="margin:6px 0 2px">'+CAL.ico('cake',28,true)+' '+h.esc(h.t('bdayTitle'))+'</h2>'
       + '<p class="pl-sub">'+h.esc(h.t('bdaySub'))+'</p>'
       + '<div class="bdayform">'

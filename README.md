@@ -3,8 +3,10 @@
 A calm, gamified English learning website for elementary children — including children with
 special needs — based on Unit 6, "My Calendar". See `PRD.md` for the principles. The UI follows
 a lesson-path flow (structure, motion and feedback patterns inspired by language-learning apps)
-but is fully original: mascot **Cali** (an SVG calendar character), our own name, colours and
-sounds. No hearts, no timers, no failure screens, no competition.
+but is fully original: mascot **Cali** (a bunny — PNG poses in `assets/bunny/`, wired to
+moments like a friendly guide bird: hello on Home, listening during listen/say steps,
+encouraging on correct answers, thinking on "good try", cheering at the end), our own
+name, colours and sounds. No hearts, no timers, no failure screens, no competition.
 
 ## Structure
 
@@ -29,7 +31,7 @@ css/20-ui.css       chunky 3D buttons, pills, chips, tabs, sidebar, modal, toast
 css/30-screens.css  home path, lesson player, exercises, feedback, celebration, stickers, settings, birthday
 css/40-fx.css       keyframes + decoration-only effects (all disabled by Calm / reduced-motion)
 js/01-content.js    ALL learning content as data: units, lessons, exercises, EN/ID strings
-js/02-icons.js      inline SVG pictograms + Cali mascot (no emoji for learning content)
+js/02-icons.js      inline SVG pictograms + Cali the bunny (CAL.mascot mood → assets/bunny/*.png)
 js/02b-voicemap.js  GENERATED exact-text → clip-id map for the recorded voice (do not edit)
 js/03-core.js       state, storage, voice (MP3-first + speechSynthesis fallback), Web Audio UI sounds
 js/04-shell.js      top bar, bottom tabs / sidebar, router, confirm dialog, toast, confetti
@@ -42,8 +44,9 @@ js/10-birthday.js   My Birthday activity
 js/11-learn.js      Learn tab: unscored study cards (PRD §4.3) with a "Try the quiz" bridge
 js/12-store.js      Store: spend stars on color themes and Cali hats (voluntary, nothing lost)
 js/99-app.js        boot
-build.js            zero-dependency bundler → dist/index.html + copies audio/ → dist/audio/
+build.js            zero-dependency bundler → dist/index.html (bunny PNGs inlined as data URIs) + copies audio/ → dist/audio/
 tools/              voice pipeline: tts.config.json, build-manifest.js, gen-audio.js
+assets/bunny/       Cali the bunny poses (320×320 transparent PNG): hello, cheer, encourage, listen, think, streak
 audio/              generated MP3 clips (audio/id/ = Bahasa lines) + manifest.json
 qa/                 Playwright checks (see below)
 vercel.json         static deploy: build `node build.js`, publish `dist/`
@@ -60,7 +63,7 @@ Adding a lesson: append to `D.LESSONS` in `js/01-content.js` and add its id to a
 ## Build (optional single-file artifact)
 
 ```
-node build.js     # writes dist/index.html — everything inlined, no dependencies
+node build.js     # writes dist/index.html — everything inlined (incl. bunny PNGs), no dependencies
 ```
 
 Fonts come from Google Fonts when online; the app falls back to system fonts offline and
@@ -170,7 +173,8 @@ If a line pronounces badly, the quickest fix is a human recording: overwrite
 ### Deploy (Vercel)
 
 `vercel.json` sets `buildCommand: node build.js` and `outputDirectory: dist`, so the
-deployed site serves `dist/index.html` **and** `dist/audio/`. Keep the MP3s committed —
+deployed site serves `dist/index.html` **and** `dist/audio/` (the bunny PNGs are inlined
+into the HTML at build time). Keep the MP3s committed —
 Vercel never calls the ElevenLabs API.
 
 ## Save data (localStorage, wrapped in try/catch — the app works without it)
