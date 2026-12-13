@@ -470,6 +470,9 @@ var sfx = CAL.sfx = {
   select: function(){ var a=audioCtx(); if(a) blip(a, 880, 0, .07, 'triangle', .06); },
   correct: function(){ var a=audioCtx(); if(a){ blip(a, 660, 0, .12, 'triangle', .12); blip(a, 880, .1, .18, 'triangle', .12); } },
   tryagain: function(){ var a=audioCtx(); if(a){ blip(a, 392, 0, .16, 'sine', .09); blip(a, 330, .16, .22, 'sine', .09); } },
+  /* spoken word didn't match the target: a clear but gentle descending
+     "wrong" (three soft triangle tones) — distinct from tryagain, never harsh */
+  wrong: function(){ var a=audioCtx(); if(a){ [330,262,196].forEach(function(f,i){ blip(a, f, i*.14, .17, 'triangle', .11); }); } },
   complete: function(){ var a=audioCtx(); if(a){ [523,659,784,1046].forEach(function(f,i){ blip(a, f, i*.12, .2, 'triangle', .12); }); } },
   star: function(){ var a=audioCtx(); if(a) blip(a, 1320, 0, .1, 'triangle', .08); }
 };

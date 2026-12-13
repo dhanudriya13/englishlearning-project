@@ -213,6 +213,47 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
   ok(errs.length === 0, 'no page errors in learn colours flow: ' + JSON.stringify(errs));
   await p.close();
 
+  /* ---- 5d. Say-it-out-loud: a wrong spoken word plays the wrong sound ---- */
+  p = await b.newPage({ viewport:{width:360,height:740} });
+  errs = [];
+  p.on('pageerror', e => errs.push('pageerror: '+String(e)));
+  await p.addInitScript(() => {
+    window.SpeechRecognition = class {
+      start(){
+        const self = this;
+        setTimeout(() => {
+          if (self.onresult) self.onresult({ results: [{ 0:{ transcript:'banana' }, length:1 }] });
+          if (self.onend) self.onend();
+        }, 10);
+      }
+      stop(){}
+    };
+  });
+  await p.goto('http://127.0.0.1:8901/index.html');
+  await p.evaluate(() => { localStorage.clear(); CAL.ui.unlockAll = true; });
+  await p.reload();
+  await p.evaluate(() => { CAL.ui.unlockAll = true; CAL.path.render(); });
+  await p.click('.node.current');
+  await p.waitForSelector('.opts .opt');
+  await p.evaluate(() => {
+    const run = CAL.lesson._debug();
+    run.queue = [{ ex: run.L.steps.find(s => s.type === 'say'), si: 0 }];
+    CAL.lesson.redraw();
+    window.__wrongSfx = 0;
+    const ow = CAL.sfx.wrong, ot = CAL.sfx.tryagain;
+    window.__trySfx = 0;
+    CAL.sfx.wrong = function(){ window.__wrongSfx++; return ow.apply(this, arguments); };
+    CAL.sfx.tryagain = function(){ window.__trySfx++; return ot.apply(this, arguments); };
+  });
+  await p.waitForSelector('#micBtn');
+  await p.click('#micBtn');
+  await p.waitForTimeout(600);
+  ok(await p.evaluate(() => {
+    const st = document.getElementById('sayStatus');
+    return window.__wrongSfx >= 1 && st && st.textContent.indexOf('banana') !== -1;
+  }), 'speaking a wrong word plays the wrong sound effect');
+  await p.close();
+
   /* ---- 6. Bahasa lesson player + fixed labels ---- */
   p = await b.newPage({ viewport:{width:360,height:740} });
   await p.goto('http://127.0.0.1:8901/index.html');

@@ -152,7 +152,7 @@ function mkSay(ex, stage, ctx){
         setPass();
       } else if (alts.length && alts[0].trim()){
         status.textContent = h.tf('sayWrongWord',{x:alts[0], w:ex.target});
-        CAL.sfx.tryagain();
+        CAL.sfx.wrong();   /* heard, but not the target word: play the wrong sound */
       } else {
         status.textContent = h.t('sayNotHeard');
         CAL.sfx.tryagain();
