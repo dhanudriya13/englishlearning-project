@@ -68,9 +68,12 @@ function trailHtml(rows, height){
 path.render = function(){
   CAL.vars.resetArmed = false;
   shell.updateBar();
-  var done = h.doneCount(), total = D.ORDER.length;
+  /* count progress across only the current topic's lessons */
+  var lessons = [];
+  h.topicUnits().forEach(function(u){ lessons = lessons.concat(u.lessons); });
+  var done = lessons.filter(h.lessonDone).length, total = lessons.length;
 
-  var units = D.UNITS.map(function(u){
+  var units = h.topicUnits().map(function(u){
     var d = u.lessons.filter(h.lessonDone).length;
     var gm = geom(u.lessons);
     var notes = d === u.lessons.length
@@ -92,6 +95,7 @@ path.render = function(){
 
   h.$('app').innerHTML =
       '<section class="screen">'
+    + '<div class="topic-bar">'+CAL.topics.chip()+'</div>'
     + '<div class="home-head">'
     +   '<div class="txt"><h1 id="pageTitle" tabindex="-1">'+h.esc(h.t('appName'))+'</h1>'
     +   '<p class="tagline">'+h.esc(h.t('tagline'))+'</p></div>'

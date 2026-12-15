@@ -1,6 +1,8 @@
 /* QA edge-case checks: keyboard-only completion, retry queue, storage blocked,
    reduced motion, file:// dist bundle, Bahasa labels. Run after qa/smoke.js. */
-const { firefox } = require('playwright');
+const { firefox, chromium } = require('playwright');
+require('./pick-topic');   /* auto-click the topic picker on goto/reload */
+const browserType = process.env.QA_BROWSER === 'chromium' ? chromium : firefox;
 const fs = require('fs');
 const path = require('path');
 const OUT = __dirname + '/shots'; fs.mkdirSync(OUT, { recursive: true });
@@ -8,7 +10,7 @@ let failures = [];
 const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l); };
 
 (async () => {
-  const b = await firefox.launch();
+  const b = await browserType.launch();
 
   /* ---- 1. keyboard-only lesson completion ---- */
   let p = await b.newPage({ viewport:{width:1280,height:860} });

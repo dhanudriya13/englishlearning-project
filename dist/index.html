@@ -710,6 +710,41 @@ body.theme-galaxy   {--bg:#f5f3fc; --paper-2:#e8e2f8; --accent:#b8a1fb; --accent
 }
 .statechip[aria-pressed="false"]{background:var(--paper-2);color:var(--ink-2)}
 
+/* ================= TOPIC PICKER ================= */
+/* first screen: one big tile per topic, dimmed "coming soon" placeholders.
+   While it is up, the tab bar and sidebar are hidden via body.picking. */
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:16px 0}
+.ttile{
+  min-height:150px;padding:16px 12px;text-align:center;cursor:pointer;color:var(--ink);
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);
+  box-shadow:0 var(--edge) 0 var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transition:transform var(--t-fast) var(--spring),box-shadow var(--t-fast) ease,filter var(--t-fast) ease;
+}
+.ttile:hover{filter:brightness(.94)}
+.ttile:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.ttile .lico{min-height:52px}
+.ttile .lnm{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.2rem;line-height:1.2}
+.ttile .ldsc{font-size:.9rem;color:var(--ink-2)}
+/* "coming soon": dimmed, dashed, not pressable-looking — but still tappable
+   to hear a gentle toast (aria-disabled, never the hard `disabled` attr) */
+.ttile.soon{
+  background:var(--grey-t);border-style:dashed;border-color:var(--grey-d);
+  color:var(--grey-d);box-shadow:none;filter:none;
+}
+.ttile.soon:hover{filter:none;background:var(--grey-t)}
+.ttile.soon:active{transform:none;box-shadow:none}
+.ttile.soon .lnm{color:var(--ink-2)}
+.soon-pill{
+  margin-top:8px;background:var(--grey);border:var(--bw) solid var(--ink);border-radius:999px;
+  padding:2px 12px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:.8rem;color:var(--ink);
+}
+body.picking #tabbar{display:none}
+body.picking #sidebar{display:none}
+/* the "{Topic} · Topics" chip on Learn + Quiz */
+.topic-bar{margin:4px 0 2px}
+.topic-chip .ct{max-width:none}
+
 /* ================= LEARN: topic library + study cards ================= */
 .learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
 .ltile{
@@ -1264,6 +1299,34 @@ D.CARD_TOPICS = [
 /* flat path order = unlock order */
 D.ORDER = D.UNITS.reduce(function(acc,u){ return acc.concat(u.lessons); },[]);
 
+/* ================= topics =================
+   The child picks a topic on the very first screen, then the rest of the app
+   (Learn / Quiz) shows only that topic's material. A topic owns a set of
+   Quiz units (ids from D.UNITS) and a set of Learn card sets (ids from
+   D.CARD_TOPICS). `soon:true` marks a disabled "coming soon" placeholder.
+   Extra topics are pure data: add one here and it appears on the picker —
+   no UI code changes needed once its units/cards exist. */
+D.TOPICS = [
+  { id:'calendar', hue:'h-blue',   ico:'calendar', coff:0,
+    nm:['My Calendar','Kalender Saya'],
+    dsc:['Days, months and birthdays','Hari, bulan, dan ulang tahun'],
+    units:['ord','days','mon','pre','party','bd'],
+    cards:['ord1','ord2','ord3','days','mon','pre'] },
+  { id:'animals', hue:'h-green',  ico:'lion', coff:1,
+    nm:['Animals','Hewan'],
+    dsc:['Animal names and sounds','Nama dan suara hewan'],
+    units:[], cards:[], soon:true },
+  { id:'family', hue:'h-gold',   ico:'heart', coff:2,
+    nm:['My Family','Keluargaku'],
+    dsc:['The people in your family','Orang-orang di keluargamu'],
+    units:[], cards:[], soon:true },
+  { id:'food',   hue:'h-orange', ico:'melon', coff:3,
+    nm:['Food & Drinks','Makanan & Minuman'],
+    dsc:['Yummy food and drinks','Makanan dan minuman enak'],
+    units:[], cards:[], soon:true }
+];
+D.TOPIC_DEFAULT = 'calendar';
+
 /* ================= UI strings  [English, Bahasa Indonesia] ================= */
 D.T = {
   appName:    ["Cali's Calendar Club",'Klub Kalender Cali'],
@@ -1291,6 +1354,12 @@ D.T = {
   notEnough:  ['You have {a} stars. Keep collecting — nothing is lost!','Kamu punya {a} bintang. Terus kumpulkan — tidak ada yang hilang!'],
   learnNote:  ['Read and listen first. No stars, no rush — the quiz is here when you feel ready.','Baca dan dengar dulu. Tidak ada bintang, tidak perlu buru-buru — kuisnya ada di sini saat kamu siap.'],
   allTopics:  ['All topics','Semua materi'],
+  topics:     ['Topics','Topik'],
+  pickTitle:  ['What do you want to learn today?','Apa yang ingin kamu pelajari hari ini?'],
+  pickNote:   ['Pick a topic to start. You can change it any time.','Pilih topik untuk mulai. Kamu bisa menggantinya kapan saja.'],
+  soonLbl:    ['Coming soon','Segera hadir'],
+  soonTip:    ['This topic is coming soon. Try another one!','Topik ini segera hadir. Coba yang lain ya!'],
+  changeTopic:['Change topic','Ganti topik'],
   back:       ['Back','Kembali'],
   next:       ['Next','Lanjut'],
   cardOf:     ['Card {a} of {b}','Kartu {a} dari {b}'],
@@ -1721,7 +1790,7 @@ CAL.VOICE = {"Amazing!":{"id":"d5dfd487b6","kind":"praise"},"Fantastic!":{"id":"
 var D = CAL.D;
 
 /* Mutable shared objects (never reassigned, only mutated) */
-CAL.ui    = { sound:true, calm:false, lang:0, profile:0, unlockAll:false, voice:'', showTr:true, speed:0 };
+CAL.ui    = { sound:true, calm:false, lang:0, profile:0, unlockAll:false, voice:'', showTr:true, speed:0, topic:D.TOPIC_DEFAULT };
 CAL.state = { stars:0, daysPlayed:0, lastDay:'', lessons:{}, earned:0, shop:{owned:{}, theme:'classic', hat:'none'} };
 CAL.vars  = { app:null, tab:'learn', resetArmed:false };
 
@@ -1762,6 +1831,38 @@ h.tf = function(key, map){
 };
 h.lessonName = function(id){ return D.LESSONS[id].nm[CAL.ui.lang] || D.LESSONS[id].nm[0]; };
 
+/* ---------- topics ---------- */
+h.topicById = function(id){
+  var r = null;
+  D.TOPICS.forEach(function(t){ if (t.id === id) r = t; });
+  return r;
+};
+/* The current topic. Falls back to the default if the saved id is unknown
+   or a "coming soon" placeholder (so a stale pref can never strand a child). */
+h.topic = function(){
+  var t = h.topicById(CAL.ui.topic);
+  if (!t || t.soon) t = h.topicById(D.TOPIC_DEFAULT);
+  return t || D.TOPICS[0];
+};
+/* resolved topic units (D.UNITS entries) / Learn card sets (D.CARD_TOPICS) */
+h.topicUnits = function(){
+  var ids = h.topic().units || [];
+  var out = [];
+  ids.forEach(function(id){
+    D.UNITS.forEach(function(u){ if (u.id === id) out.push(u); });
+  });
+  return out;
+};
+h.topicCards = function(){
+  var ids = h.topic().cards || [];
+  var out = [];
+  ids.forEach(function(id){
+    D.CARD_TOPICS.forEach(function(c){ if (c.id === id) out.push(c); });
+  });
+  return out;
+};
+h.topicName = function(){ var t = h.topic(); return t.nm[CAL.ui.lang] || t.nm[0]; };
+
 /* ---------- persistence ---------- */
 h.storeKey = function(){ var p=D.PROFILES[CAL.ui.profile].id; return p==='p1' ? 'cal' : 'cal_'+p; };
 
@@ -1779,6 +1880,7 @@ h.loadPrefs = function(){
         CAL.ui.voice    = (typeof p.voice === 'string') ? p.voice : '';
         CAL.ui.showTr   = p.showTr   !== false;
         CAL.ui.speed    = p.speed    === 1 ? 1 : 0;
+        CAL.ui.topic    = (typeof p.topic === 'string') ? p.topic : CAL.ui.topic;
       }
     }
   } catch(e){ /* ignore */ }
@@ -1788,7 +1890,8 @@ h.savePrefs = function(){
   try {
     localStorage.setItem('cal_prefs', JSON.stringify({
       sound:CAL.ui.sound, calm:CAL.ui.calm, lang:CAL.ui.lang,
-      profile:CAL.ui.profile, unlockAll:CAL.ui.unlockAll, voice:CAL.ui.voice, showTr:CAL.ui.showTr, speed:CAL.ui.speed
+      profile:CAL.ui.profile, unlockAll:CAL.ui.unlockAll, voice:CAL.ui.voice, showTr:CAL.ui.showTr,
+      speed:CAL.ui.speed, topic:CAL.ui.topic
     }));
   } catch(e){ /* ignore */ }
 };
@@ -2252,6 +2355,7 @@ shell.renderNav = function(){
 };
 shell.go = function(tab){
   if (CAL.lesson && CAL.lesson.isOpen()) return;   /* focus mode owns the screen */
+  document.body.classList.remove('picking');        /* tab open → hide the picker chrome */
   CAL.vars.tab = tab;
   var fn = tab==='quiz'     ? (CAL.path && CAL.path.render)
         :  tab==='stickers' ? (CAL.rewards && CAL.rewards.render)
@@ -2370,12 +2474,13 @@ shell.clearFx = function(){
 /* ---------- top bar events ---------- */
 function refreshScreen(){
   if (CAL.lesson && CAL.lesson.isOpen()) CAL.lesson.redraw();
+  else if (document.body.classList.contains('picking')) CAL.topics.render();
   else shell.rerender();
 }
 shell.wire = function(){
   h.$('brandHome').addEventListener('click', function(){
     if (CAL.lesson && CAL.lesson.isOpen()) return;
-    shell.go('learn');
+    CAL.topics.render();
   });
   h.$('btnSound').addEventListener('click', function(){
     CAL.ui.sound = !CAL.ui.sound;
@@ -2470,9 +2575,12 @@ function trailHtml(rows, height){
 path.render = function(){
   CAL.vars.resetArmed = false;
   shell.updateBar();
-  var done = h.doneCount(), total = D.ORDER.length;
+  /* count progress across only the current topic's lessons */
+  var lessons = [];
+  h.topicUnits().forEach(function(u){ lessons = lessons.concat(u.lessons); });
+  var done = lessons.filter(h.lessonDone).length, total = lessons.length;
 
-  var units = D.UNITS.map(function(u){
+  var units = h.topicUnits().map(function(u){
     var d = u.lessons.filter(h.lessonDone).length;
     var gm = geom(u.lessons);
     var notes = d === u.lessons.length
@@ -2494,6 +2602,7 @@ path.render = function(){
 
   h.$('app').innerHTML =
       '<section class="screen">'
+    + '<div class="topic-bar">'+CAL.topics.chip()+'</div>'
     + '<div class="home-head">'
     +   '<div class="txt"><h1 id="pageTitle" tabindex="-1">'+h.esc(h.t('appName'))+'</h1>'
     +   '<p class="tagline">'+h.esc(h.t('tagline'))+'</p></div>'
@@ -3637,7 +3746,7 @@ learn.view = view;
 learn.render = function(){
   view.topic = null;
   shell.updateBar();
-  var tiles = D.CARD_TOPICS.map(function(t){
+  var tiles = h.topicCards().map(function(t){
     /* each topic tile wears its own colour (the deep shade of its first card) */
     var tileColor = D.PASTEL_DEEP[(t.coff||0) % D.PASTEL_DEEP.length];
     return '<button class="ltile '+t.hue+'" style="background:'+tileColor+'" type="button" data-topic="'+t.id+'">'
@@ -3649,6 +3758,7 @@ learn.render = function(){
 
   h.$('app').innerHTML =
       '<section class="screen">'
+    + '<div class="topic-bar">'+CAL.topics.chip()+'</div>'
     + '<div class="home-head"><div class="txt">'
     +   '<h1 id="pageTitle" tabindex="-1">'+CAL.ico('book',30,true)+' '+h.esc(h.t('tabLearn'))+'</h1>'
     +   '<p class="tagline">'+h.esc(h.t('learnNote'))+'</p></div>'
@@ -3911,6 +4021,84 @@ function find(list, id){
 
 </script>
 <script>
+/* js/13-topics.js */
+/* 13-topics.js — the topic picker: the very first screen on every load.
+   The child picks a topic, then the app continues into Learn / Quiz as
+   before. Only one topic ("My Calendar") is real today; the rest are gentle
+   "coming soon" placeholders that never feel like an error. */
+(function(CAL){
+'use strict';
+var D = CAL.D, h = CAL.h, shell = CAL.shell;
+var topics = CAL.topics = {};
+
+/* "{Topic} · Topics" chip shown at the top of Learn + Quiz — one tap back
+   to the picker. Re-rendered in the right language by each screen. */
+topics.chip = function(){
+  return '<button class="chip topic-chip" id="pickChip" type="button" aria-label="'+h.esc(h.t('changeTopic'))+'">'
+    + CAL.ico('book', 20, true)
+    + '<span class="ct">'+h.esc(h.topicName())+' · '+h.esc(h.t('topics'))+'</span>'
+    + '</button>';
+};
+
+topics.render = function(){
+  document.body.classList.add('picking');          /* hide tab bar + sidebar */
+  shell.updateBar();
+
+  var cards = D.TOPICS.map(function(t){
+    /* each tile wears its own colour (the deep shade of its first card set) */
+    var tileColor = D.PASTEL_DEEP[(t.coff || 0) % D.PASTEL_DEEP.length];
+    var label = '<span class="lico">'+CAL.ico(t.ico, 46, true)+'</span>'
+      + '<span class="lnm">'+h.esc(t.nm[CAL.ui.lang])+'</span>'
+      + '<span class="ldsc">'+h.esc(t.dsc[CAL.ui.lang])+'</span>';
+    if (t.soon){
+      return '<button class="ttile soon" type="button" data-topic="'+t.id+'" aria-disabled="true">'
+        + label + '<span class="soon-pill">'+h.esc(h.t('soonLbl'))+'</span></button>';
+    }
+    return '<button class="ttile '+t.hue+'" style="background:'+tileColor+'" type="button" data-topic="'+t.id+'">'
+      + label + '</button>';
+  }).join('');
+
+  h.$('app').innerHTML =
+      '<section class="screen">'
+    + '<div class="home-head"><div class="txt">'
+    +   '<h1 id="pageTitle" tabindex="-1">'+h.esc(h.t('pickTitle'))+'</h1>'
+    +   '<p class="tagline">'+h.esc(h.t('pickNote'))+'</p></div>'
+    +   CAL.mascot('hello', 168, 'Cali')
+    + '</div>'
+    + '<div class="pick-grid">'+cards+'</div>'
+    + '</section>';
+
+  CAL.vars.app.querySelectorAll('[data-topic]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-topic');
+      var t = h.topicById(id);
+      if (!t || t.soon){
+        shell.toast(h.t('soonTip'));
+        CAL.sfx.tap();
+        return;
+      }
+      CAL.sfx.select();
+      CAL.ui.topic = id;
+      h.savePrefs();
+      shell.go('learn');
+    });
+  });
+
+  if (h.$('pageTitle')) h.$('pageTitle').focus({preventScroll:true});
+};
+
+/* one delegated listener for the "{Topic} · Topics" chips (Learn + Quiz) */
+document.addEventListener('click', function(e){
+  var el = e.target;
+  while (el && el !== document){
+    if (el.id === 'pickChip'){ CAL.sfx.tap(); topics.render(); return; }
+    el = el.parentNode;
+  }
+});
+
+})(window.CAL);
+</script>
+<script>
 /* js/99-app.js */
 /* 99-app.js — boot: prefs, progress, shell wiring, first screen. */
 (function(CAL){
@@ -3924,7 +4112,7 @@ h.loadState();      /* stars, lesson progress, days-played counter, store */
 CAL.store.apply();  /* bought theme before body paints */
 shell.updateBar();
 shell.wire();
-shell.go('learn');
+CAL.topics.render();   /* first screen: pick a topic */
 
 /* Phones block sound until a tap has actually made noise. Keep probing on
    the first few gestures (iOS remembers one success for the whole session),

@@ -10,7 +10,7 @@ h.loadState();      /* stars, lesson progress, days-played counter, store */
 CAL.store.apply();  /* bought theme before body paints */
 shell.updateBar();
 shell.wire();
-shell.go('learn');
+CAL.topics.render();   /* first screen: pick a topic */
 
 /* Phones block sound until a tap has actually made noise. Keep probing on
    the first few gestures (iOS remembers one success for the whole session),

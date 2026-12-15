@@ -13,7 +13,7 @@ learn.view = view;
 learn.render = function(){
   view.topic = null;
   shell.updateBar();
-  var tiles = D.CARD_TOPICS.map(function(t){
+  var tiles = h.topicCards().map(function(t){
     /* each topic tile wears its own colour (the deep shade of its first card) */
     var tileColor = D.PASTEL_DEEP[(t.coff||0) % D.PASTEL_DEEP.length];
     return '<button class="ltile '+t.hue+'" style="background:'+tileColor+'" type="button" data-topic="'+t.id+'">'
@@ -25,6 +25,7 @@ learn.render = function(){
 
   h.$('app').innerHTML =
       '<section class="screen">'
+    + '<div class="topic-bar">'+CAL.topics.chip()+'</div>'
     + '<div class="home-head"><div class="txt">'
     +   '<h1 id="pageTitle" tabindex="-1">'+CAL.ico('book',30,true)+' '+h.esc(h.t('tabLearn'))+'</h1>'
     +   '<p class="tagline">'+h.esc(h.t('learnNote'))+'</p></div>'

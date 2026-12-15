@@ -1,7 +1,9 @@
 /* QA smoke test: boots the app in Playwright Firefox, plays a full lesson,
    checks console errors, overflow, keyboard flow, persistence, calm mode.
    Run:  python3 -m http.server 8901 &   then   node qa/smoke.js */
-const { firefox } = require('playwright');
+const { firefox, chromium } = require('playwright');
+require('./pick-topic');   /* auto-click the topic picker on goto/reload */
+const browserType = process.env.QA_BROWSER === 'chromium' ? chromium : firefox;
 const fs = require('fs');
 
 const URL = 'http://127.0.0.1:8901/index.html';
@@ -75,7 +77,46 @@ async function checkAndContinue(page){
 }
 
 async function run(){
-  const browser = await firefox.launch();
+  const browser = await browserType.launch();
+
+  /* ============ PHASE 0: topic picker ============ */
+  {
+    let ctx0 = await browser.newContext({ viewport:{ width:360, height:740 } });
+    let page0 = await ctx0.newPage();
+    await page0.goto(URL);
+    /* the shim clicks the calendar tile on load — that only succeeds if the
+       picker really renders first (proof it "shows on load") */
+    ok(page0.__pickShimHit >= 1, 'picker shows on load');
+
+    /* put the picker back up to exercise it directly */
+    await page0.evaluate(() => CAL.topics.render());
+    ok(await page0.evaluate(() => document.body.classList.contains('picking')), 'body.picking set while picking');
+    ok(await page0.evaluate(() => getComputedStyle(document.getElementById('tabbar')).display === 'none'), 'tab bar hidden on picker');
+    ok(await page0.locator('.ttile').count() === 4, 'four topic tiles on picker');
+    ok(await page0.locator('.ttile.soon').count() === 3, 'three coming-soon tiles');
+    ok((await page0.locator('.ttile.soon').count()) >= 0 && await page0.locator('.soon-pill').count() === 3,
+       'coming-soon tiles carry a visible pill');
+    await page0.screenshot({ path: OUT + '/00-picker-360.png' });
+
+    await page0.click('.ttile.soon', { force: true });   /* aria-disabled still fires the gentle toast */
+    ok(await page0.evaluate(() => document.body.classList.contains('picking')), 'soon tap stays on picker');
+    ok(await page0.locator('#toast').count() === 1, 'soon tap shows a gentle toast');
+
+    await page0.click('[data-topic="calendar"].ttile');
+    await page0.waitForSelector('.ltile');
+    ok(await page0.locator('.ltile').count() === 6, 'My Calendar lands on Learn with 6 tiles');
+    ok(await page0.evaluate(() => !document.body.classList.contains('picking')), 'picking removed after choosing');
+
+    await page0.click('#pickChip');
+    ok(await page0.evaluate(() => document.body.classList.contains('picking')), 'Topics chip returns to picker');
+    ok(await page0.locator('.ttile').count() === 4, 'picker visible after Topics chip');
+
+    const saved = await page0.evaluate(() => {
+      try { return JSON.parse(localStorage.getItem('cal_prefs')).topic; } catch(e){ return null; }
+    });
+    ok(saved === 'calendar', 'saved topic is "calendar" in cal_prefs (' + saved + ')');
+    await ctx0.close();
+  }
 
   /* ============ PHASE 1: 360px touch flow ============ */
   let ctx = await browser.newContext({ viewport:{ width:360, height:740 } });

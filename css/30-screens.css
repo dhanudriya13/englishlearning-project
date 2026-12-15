@@ -385,6 +385,41 @@
 }
 .statechip[aria-pressed="false"]{background:var(--paper-2);color:var(--ink-2)}
 
+/* ================= TOPIC PICKER ================= */
+/* first screen: one big tile per topic, dimmed "coming soon" placeholders.
+   While it is up, the tab bar and sidebar are hidden via body.picking. */
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:16px 0}
+.ttile{
+  min-height:150px;padding:16px 12px;text-align:center;cursor:pointer;color:var(--ink);
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);
+  box-shadow:0 var(--edge) 0 var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transition:transform var(--t-fast) var(--spring),box-shadow var(--t-fast) ease,filter var(--t-fast) ease;
+}
+.ttile:hover{filter:brightness(.94)}
+.ttile:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.ttile .lico{min-height:52px}
+.ttile .lnm{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.2rem;line-height:1.2}
+.ttile .ldsc{font-size:.9rem;color:var(--ink-2)}
+/* "coming soon": dimmed, dashed, not pressable-looking — but still tappable
+   to hear a gentle toast (aria-disabled, never the hard `disabled` attr) */
+.ttile.soon{
+  background:var(--grey-t);border-style:dashed;border-color:var(--grey-d);
+  color:var(--grey-d);box-shadow:none;filter:none;
+}
+.ttile.soon:hover{filter:none;background:var(--grey-t)}
+.ttile.soon:active{transform:none;box-shadow:none}
+.ttile.soon .lnm{color:var(--ink-2)}
+.soon-pill{
+  margin-top:8px;background:var(--grey);border:var(--bw) solid var(--ink);border-radius:999px;
+  padding:2px 12px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:.8rem;color:var(--ink);
+}
+body.picking #tabbar{display:none}
+body.picking #sidebar{display:none}
+/* the "{Topic} · Topics" chip on Learn + Quiz */
+.topic-bar{margin:4px 0 2px}
+.topic-chip .ct{max-width:none}
+
 /* ================= LEARN: topic library + study cards ================= */
 .learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
 .ltile{

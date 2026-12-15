@@ -10,7 +10,14 @@ name, colours and sounds. No hearts, no timers, no failure screens, no competiti
 
 ## Structure
 
-Navigation: **Learn** (study material, no stars) · **Quiz** (the lesson path) · **Stickers** · **Store** · **Settings**.
+Navigation: a **topic picker** (first screen) → **Learn** (study material, no stars) · **Quiz** (the lesson path) · **Stickers** · **Store** · **Settings**.
+
+On every load the app opens on a topic picker — "What do you want to learn today?"
+with Cali the bunny. The child taps a topic, then continues into Learn / Quiz exactly
+as before, and those two screens now show only the chosen topic's material (the
+`"{Topic} · Topics"` chip at the top, or the brand button, jumps back to the picker).
+"Coming soon" placeholder tiles are gentle — tapping one shows a toast, never an error.
+Stickers, Store and Settings stay global. The choice is remembered in `cal_prefs`.
 
 Store: children spend stars on 5 color themes and 4 hats for Cali. Spending is always a
 confirmed, deliberate choice; stars are re-earnable by replaying; owned items re-equip for
@@ -30,7 +37,7 @@ css/10-base.css     design tokens: palette as CSS variables, typography, focus, 
 css/20-ui.css       chunky 3D buttons, pills, chips, tabs, sidebar, modal, toast
 css/30-screens.css  home path, lesson player, exercises, feedback, celebration, stickers, settings, birthday
 css/40-fx.css       keyframes + decoration-only effects (all disabled by Calm / reduced-motion)
-js/01-content.js    ALL learning content as data: units, lessons, exercises, EN/ID strings
+js/01-content.js    ALL learning content as data: topics, units, lessons, exercises, EN/ID strings
 js/02-icons.js      inline SVG pictograms + Cali the bunny (CAL.mascot mood → assets/bunny/*.png)
 js/02b-voicemap.js  GENERATED exact-text → clip-id map for the recorded voice (do not edit)
 js/03-core.js       state, storage, voice (MP3-first + speechSynthesis fallback), Web Audio UI sounds
@@ -43,6 +50,7 @@ js/09-settings.js   profiles, sound/calm/language, voice speed + fallback voice,
 js/10-birthday.js   My Birthday activity
 js/11-learn.js      Learn tab: unscored study cards (PRD §4.3) with a "Try the quiz" bridge
 js/12-store.js      Store: spend stars on color themes and Cali hats (voluntary, nothing lost)
+js/13-topics.js     topic picker (first screen): choose a topic, then Learn / Quiz show only that topic
 js/99-app.js        boot
 build.js            zero-dependency bundler → dist/index.html (bunny PNGs inlined as data URIs) + copies audio/ → dist/audio/
 tools/              voice pipeline: tts.config.json, build-manifest.js, gen-audio.js
@@ -54,6 +62,29 @@ vercel.json         static deploy: build `node build.js`, publish `dist/`
 
 Adding a lesson: append to `D.LESSONS` in `js/01-content.js` and add its id to a unit's
 `lessons` list in `D.UNITS`. No UI code changes needed.
+
+### Topics (the picker)
+
+Topics are data too, in `D.TOPICS` (`js/01-content.js`). Each topic:
+
+```
+{ id:'calendar',          // unique id (also saved in cal_prefs.topic)
+  hue:'h-blue',           // one of h-blue / h-green / h-gold / h-orange
+  ico:'calendar',         // an icon key from js/02-icons.js
+  coff:0,                 // colour offset into D.PASTEL_DEEP (tile colour)
+  nm:['My Calendar','Kalender Saya'],   // name [EN, ID]
+  dsc:['…','…'],          // short description [EN, ID]
+  units:['ord','days','mon','pre','party','bd'], // Quiz units (ids from D.UNITS)
+  cards:['ord1','ord2','ord3','days','mon','pre'] // Learn card sets (ids from D.CARD_TOPICS)
+}
+```
+
+`D.TOPIC_DEFAULT` (`'calendar'`) is the fallback when a saved topic is unknown or
+still `soon:true`. The current topic's unit list lives in `h.topicUnits()`, its Learn
+card sets in `h.topicCards()`, its name in `h.topicName()`, and `h.topic()` resolves the
+saved id safely. To add a topic: create its lessons (in `D.UNITS`) and card sets (in
+`D.CARD_TOPICS`), then add a `D.TOPICS` entry listing those ids — the picker tile appears
+automatically. Add `soon:true` (and empty `units`/`cards`) for a "coming soon" placeholder.
 
 ## Run
 
@@ -184,7 +215,7 @@ Vercel never calls the ElevenLabs API.
 - `cal` / `cal_p2` / `cal_p3` — per-profile progress:
   `{stars, earned, daysPlayed, lastDay, lessons:{id:{stars, plays}}, shop:{owned, theme, hat}}`
   (the old `{done, play}` shape is migrated automatically; stars carry over)
-- `cal_prefs` — `{sound, calm, lang, profile, unlockAll, voice, showTr, speed}`
+- `cal_prefs` — `{sound, calm, lang, profile, unlockAll, voice, showTr, speed, topic}`
 
 "Days played" counts calendar days touched. It never resets and never scolds; reset keeps it.
 

@@ -6,7 +6,7 @@
 var D = CAL.D;
 
 /* Mutable shared objects (never reassigned, only mutated) */
-CAL.ui    = { sound:true, calm:false, lang:0, profile:0, unlockAll:false, voice:'', showTr:true, speed:0 };
+CAL.ui    = { sound:true, calm:false, lang:0, profile:0, unlockAll:false, voice:'', showTr:true, speed:0, topic:D.TOPIC_DEFAULT };
 CAL.state = { stars:0, daysPlayed:0, lastDay:'', lessons:{}, earned:0, shop:{owned:{}, theme:'classic', hat:'none'} };
 CAL.vars  = { app:null, tab:'learn', resetArmed:false };
 
@@ -47,6 +47,38 @@ h.tf = function(key, map){
 };
 h.lessonName = function(id){ return D.LESSONS[id].nm[CAL.ui.lang] || D.LESSONS[id].nm[0]; };
 
+/* ---------- topics ---------- */
+h.topicById = function(id){
+  var r = null;
+  D.TOPICS.forEach(function(t){ if (t.id === id) r = t; });
+  return r;
+};
+/* The current topic. Falls back to the default if the saved id is unknown
+   or a "coming soon" placeholder (so a stale pref can never strand a child). */
+h.topic = function(){
+  var t = h.topicById(CAL.ui.topic);
+  if (!t || t.soon) t = h.topicById(D.TOPIC_DEFAULT);
+  return t || D.TOPICS[0];
+};
+/* resolved topic units (D.UNITS entries) / Learn card sets (D.CARD_TOPICS) */
+h.topicUnits = function(){
+  var ids = h.topic().units || [];
+  var out = [];
+  ids.forEach(function(id){
+    D.UNITS.forEach(function(u){ if (u.id === id) out.push(u); });
+  });
+  return out;
+};
+h.topicCards = function(){
+  var ids = h.topic().cards || [];
+  var out = [];
+  ids.forEach(function(id){
+    D.CARD_TOPICS.forEach(function(c){ if (c.id === id) out.push(c); });
+  });
+  return out;
+};
+h.topicName = function(){ var t = h.topic(); return t.nm[CAL.ui.lang] || t.nm[0]; };
+
 /* ---------- persistence ---------- */
 h.storeKey = function(){ var p=D.PROFILES[CAL.ui.profile].id; return p==='p1' ? 'cal' : 'cal_'+p; };
 
@@ -64,6 +96,7 @@ h.loadPrefs = function(){
         CAL.ui.voice    = (typeof p.voice === 'string') ? p.voice : '';
         CAL.ui.showTr   = p.showTr   !== false;
         CAL.ui.speed    = p.speed    === 1 ? 1 : 0;
+        CAL.ui.topic    = (typeof p.topic === 'string') ? p.topic : CAL.ui.topic;
       }
     }
   } catch(e){ /* ignore */ }
@@ -73,7 +106,8 @@ h.savePrefs = function(){
   try {
     localStorage.setItem('cal_prefs', JSON.stringify({
       sound:CAL.ui.sound, calm:CAL.ui.calm, lang:CAL.ui.lang,
-      profile:CAL.ui.profile, unlockAll:CAL.ui.unlockAll, voice:CAL.ui.voice, showTr:CAL.ui.showTr, speed:CAL.ui.speed
+      profile:CAL.ui.profile, unlockAll:CAL.ui.unlockAll, voice:CAL.ui.voice, showTr:CAL.ui.showTr,
+      speed:CAL.ui.speed, topic:CAL.ui.topic
     }));
   } catch(e){ /* ignore */ }
 };

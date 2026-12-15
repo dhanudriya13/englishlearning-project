@@ -5,7 +5,9 @@
    4. Sound off = silent (active clip stops, new speech does nothing)
    5. Settings speed -> playbackRate 0.85 with preservesPitch
    Run:  python3 -m http.server 8901 &   then  node qa/voice.js */
-const { firefox } = require('playwright');
+const { firefox, chromium } = require('playwright');
+require('./pick-topic');   /* auto-click the topic picker on goto/reload */
+const browserType = process.env.QA_BROWSER === 'chromium' ? chromium : firefox;
 const fs = require('fs');
 const path = require('path');
 
@@ -27,9 +29,11 @@ ok(missing.length === 0, 'every core manifest line has a real MP3 (' + core.leng
 console.log('NOTE  ' + deferred + ' birthday combos are generated as well (all ' + manifest.length + ' lines recorded)');
 
 (async () => {
-  const b = await firefox.launch({
-    firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0 }
-  });
+  const b = await browserType.launch(
+    process.env.QA_BROWSER === 'chromium'
+      ? { args: ['--autoplay-policy=no-user-gesture-required'] }
+      : { firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0 } }
+  );
   const p = await b.newPage({ viewport: { width: 1280, height: 860 } });
 
   /* instrument: log Audio elements, TTS calls, audio requests */
@@ -53,7 +57,14 @@ console.log('NOTE  ' + deferred + ' birthday combos are generated as well (all '
   p.on('response', r => { if (r.url().indexOf('/audio/') > -1) audioReqs.push({ url: r.url().replace(BASE + '/', ''), status: r.status() }); });
   const errors = [];
   p.on('pageerror', e => errors.push('pageerror: ' + String(e)));
-  p.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  p.on('console', m => {
+    if (m.type() !== 'error') return;
+    /* Chromium surfaces the deliberately-missing clip (and offline Google
+       Fonts) as a "Failed to load resource" console error — the fallback is
+       asserted separately below, so network 404s are not regressions here. */
+    if (/^Failed to load resource/.test(m.text())) return;
+    errors.push(m.text());
+  });
 
   await p.goto(BASE + '/index.html');
   await p.evaluate(() => localStorage.clear());

@@ -371,6 +371,34 @@ D.CARD_TOPICS = [
 /* flat path order = unlock order */
 D.ORDER = D.UNITS.reduce(function(acc,u){ return acc.concat(u.lessons); },[]);
 
+/* ================= topics =================
+   The child picks a topic on the very first screen, then the rest of the app
+   (Learn / Quiz) shows only that topic's material. A topic owns a set of
+   Quiz units (ids from D.UNITS) and a set of Learn card sets (ids from
+   D.CARD_TOPICS). `soon:true` marks a disabled "coming soon" placeholder.
+   Extra topics are pure data: add one here and it appears on the picker —
+   no UI code changes needed once its units/cards exist. */
+D.TOPICS = [
+  { id:'calendar', hue:'h-blue',   ico:'calendar', coff:0,
+    nm:['My Calendar','Kalender Saya'],
+    dsc:['Days, months and birthdays','Hari, bulan, dan ulang tahun'],
+    units:['ord','days','mon','pre','party','bd'],
+    cards:['ord1','ord2','ord3','days','mon','pre'] },
+  { id:'animals', hue:'h-green',  ico:'lion', coff:1,
+    nm:['Animals','Hewan'],
+    dsc:['Animal names and sounds','Nama dan suara hewan'],
+    units:[], cards:[], soon:true },
+  { id:'family', hue:'h-gold',   ico:'heart', coff:2,
+    nm:['My Family','Keluargaku'],
+    dsc:['The people in your family','Orang-orang di keluargamu'],
+    units:[], cards:[], soon:true },
+  { id:'food',   hue:'h-orange', ico:'melon', coff:3,
+    nm:['Food & Drinks','Makanan & Minuman'],
+    dsc:['Yummy food and drinks','Makanan dan minuman enak'],
+    units:[], cards:[], soon:true }
+];
+D.TOPIC_DEFAULT = 'calendar';
+
 /* ================= UI strings  [English, Bahasa Indonesia] ================= */
 D.T = {
   appName:    ["Cali's Calendar Club",'Klub Kalender Cali'],
@@ -398,6 +426,12 @@ D.T = {
   notEnough:  ['You have {a} stars. Keep collecting — nothing is lost!','Kamu punya {a} bintang. Terus kumpulkan — tidak ada yang hilang!'],
   learnNote:  ['Read and listen first. No stars, no rush — the quiz is here when you feel ready.','Baca dan dengar dulu. Tidak ada bintang, tidak perlu buru-buru — kuisnya ada di sini saat kamu siap.'],
   allTopics:  ['All topics','Semua materi'],
+  topics:     ['Topics','Topik'],
+  pickTitle:  ['What do you want to learn today?','Apa yang ingin kamu pelajari hari ini?'],
+  pickNote:   ['Pick a topic to start. You can change it any time.','Pilih topik untuk mulai. Kamu bisa menggantinya kapan saja.'],
+  soonLbl:    ['Coming soon','Segera hadir'],
+  soonTip:    ['This topic is coming soon. Try another one!','Topik ini segera hadir. Coba yang lain ya!'],
+  changeTopic:['Change topic','Ganti topik'],
   back:       ['Back','Kembali'],
   next:       ['Next','Lanjut'],
   cardOf:     ['Card {a} of {b}','Kartu {a} dari {b}'],

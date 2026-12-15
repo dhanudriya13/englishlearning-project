@@ -53,6 +53,7 @@ shell.renderNav = function(){
 };
 shell.go = function(tab){
   if (CAL.lesson && CAL.lesson.isOpen()) return;   /* focus mode owns the screen */
+  document.body.classList.remove('picking');        /* tab open → hide the picker chrome */
   CAL.vars.tab = tab;
   var fn = tab==='quiz'     ? (CAL.path && CAL.path.render)
         :  tab==='stickers' ? (CAL.rewards && CAL.rewards.render)
@@ -171,12 +172,13 @@ shell.clearFx = function(){
 /* ---------- top bar events ---------- */
 function refreshScreen(){
   if (CAL.lesson && CAL.lesson.isOpen()) CAL.lesson.redraw();
+  else if (document.body.classList.contains('picking')) CAL.topics.render();
   else shell.rerender();
 }
 shell.wire = function(){
   h.$('brandHome').addEventListener('click', function(){
     if (CAL.lesson && CAL.lesson.isOpen()) return;
-    shell.go('learn');
+    CAL.topics.render();
   });
   h.$('btnSound').addEventListener('click', function(){
     CAL.ui.sound = !CAL.ui.sound;
