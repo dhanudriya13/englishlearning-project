@@ -259,17 +259,22 @@ var BUNNY_HATS = {
   crown:'<svg viewBox="36 2 48 26" focusable="false"><path d="M40 24l2-16 9 8 9-12 9 12 9-8 2 16z" fill="#f2b300" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/></svg>',
   flower:'<svg viewBox="74 -2 32 28" focusable="false"><g stroke="#243b53" stroke-width="3"><circle cx="94" cy="16" r="7" fill="#f286b6"/><circle cx="84" cy="10" r="7" fill="#f2b300"/><circle cx="98" cy="6" r="6" fill="#95d5b2"/></g></svg>'
 };
+/* Every Cali is rendered MASCOT_SCALE× the size callers ask for — the single
+   knob for mascot size app-wide. css/20-ui.css caps the rendered box on narrow
+   viewports (height follows width), so she never overflows the screen. */
+var MASCOT_SCALE = 2;
 I.mascot = function(mood, size, label, hatOverride){
   mood = BUNNY_SRC[mood] ? mood : 'idle';
-  size = size || 96;
+  var req = size || 96;
+  size = Math.round(req * MASCOT_SCALE);
   if (label === undefined || label === null) label = 'Cali the bunny friend';
   var hat = (hatOverride !== undefined && hatOverride !== null) ? hatOverride
           : ((CAL.state && CAL.state.shop && CAL.state.shop.hat) || 'none');
-  var showHat = !!BUNNY_HATS[hat] && size >= 64 && (mood === 'idle' || mood === 'hello');
+  var showHat = !!BUNNY_HATS[hat] && req >= 64 && (mood === 'idle' || mood === 'hello');
   var alt = label
     ? ' alt="'+String(label).replace(/"/g, '&quot;')+'"'
     : ' alt="" aria-hidden="true"';
-  return '<span class="bunny" style="width:'+size+'px;height:'+size+'px">'
+  return '<span class="bunny" style="width:'+size+'px">'
        + '<img src="'+BUNNY_SRC[mood]+'" width="'+size+'" height="'+size+
          '" decoding="async" onerror="this.style.display=\'none\'"'+alt+'>'
        + (showHat ? '<span class="bunny-hat hat-'+hat+'" aria-hidden="true">'+BUNNY_HATS[hat]+'</span>' : '')

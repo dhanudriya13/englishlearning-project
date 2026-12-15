@@ -340,8 +340,11 @@ D.LESSONS = {
 
 D.ordinalCards = function(from,to){
   var c=[];
-  for (var n=from;n<=to;n++)
-    c.push({pic:D.oForm(n), n:n, shape:(n-1)%7, big:D.ORD[n], sub:'Bahasa: ke-'+n, sent:'Today is the '+D.ORD[n]+'.', say:D.ORD[n]+'. Today is the '+D.ORD[n]+'.'});
+  for (var n=from;n<=to;n++){
+    var w = D.ORD[n];
+    var cap = w.charAt(0).toUpperCase() + w.slice(1);   /* "first" → "First." */
+    c.push({pic:D.oForm(n), n:n, shape:(n-1)%7, big:w, sub:'Bahasa: ke-'+n, sent:cap+'.', say:cap+'.'});
+  }
   return c;
 };
 

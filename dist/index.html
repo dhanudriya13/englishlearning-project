@@ -123,9 +123,12 @@ body.theme-galaxy   {--bg:#f5f3fc; --paper-2:#e8e2f8; --accent:#b8a1fb; --accent
 
 .ic{display:inline-block;vertical-align:middle;flex:none;color:var(--ink)}
 
-/* ---------- Cali the bunny (mascot images; hats sit between her ears) ---------- */
-.bunny{position:relative;display:inline-block;flex:none;line-height:0;vertical-align:middle}
-.bunny img{width:100%;height:100%;display:block}
+/* ---------- Cali the bunny (mascot images; hats sit between her ears) ----------
+   Sizes come from CAL.mascot() (js/02-icons.js, MASCOT_SCALE); the max-width
+   cap keeps big poses inside narrow viewports, height following the width. */
+.bunny{position:relative;display:inline-block;flex:none;line-height:0;vertical-align:middle;
+  aspect-ratio:1;max-width:min(100%,80vw)}
+.bunny img{width:100%;height:auto;display:block}
 .bunny-hat{position:absolute;pointer-events:none;line-height:0}
 .bunny-hat svg{width:100%;height:auto;display:block}
 .bunny-hat.hat-party{width:34%;left:33%;top:-2%}
@@ -1268,8 +1271,11 @@ D.LESSONS = {
 
 D.ordinalCards = function(from,to){
   var c=[];
-  for (var n=from;n<=to;n++)
-    c.push({pic:D.oForm(n), n:n, shape:(n-1)%7, big:D.ORD[n], sub:'Bahasa: ke-'+n, sent:'Today is the '+D.ORD[n]+'.', say:D.ORD[n]+'. Today is the '+D.ORD[n]+'.'});
+  for (var n=from;n<=to;n++){
+    var w = D.ORD[n];
+    var cap = w.charAt(0).toUpperCase() + w.slice(1);   /* "first" → "First." */
+    c.push({pic:D.oForm(n), n:n, shape:(n-1)%7, big:w, sub:'Bahasa: ke-'+n, sent:cap+'.', say:cap+'.'});
+  }
   return c;
 };
 
@@ -1754,17 +1760,22 @@ var BUNNY_HATS = {
   crown:'<svg viewBox="36 2 48 26" focusable="false"><path d="M40 24l2-16 9 8 9-12 9 12 9-8 2 16z" fill="#f2b300" stroke="#243b53" stroke-width="4" stroke-linejoin="round"/></svg>',
   flower:'<svg viewBox="74 -2 32 28" focusable="false"><g stroke="#243b53" stroke-width="3"><circle cx="94" cy="16" r="7" fill="#f286b6"/><circle cx="84" cy="10" r="7" fill="#f2b300"/><circle cx="98" cy="6" r="6" fill="#95d5b2"/></g></svg>'
 };
+/* Every Cali is rendered MASCOT_SCALE× the size callers ask for — the single
+   knob for mascot size app-wide. css/20-ui.css caps the rendered box on narrow
+   viewports (height follows width), so she never overflows the screen. */
+var MASCOT_SCALE = 2;
 I.mascot = function(mood, size, label, hatOverride){
   mood = BUNNY_SRC[mood] ? mood : 'idle';
-  size = size || 96;
+  var req = size || 96;
+  size = Math.round(req * MASCOT_SCALE);
   if (label === undefined || label === null) label = 'Cali the bunny friend';
   var hat = (hatOverride !== undefined && hatOverride !== null) ? hatOverride
           : ((CAL.state && CAL.state.shop && CAL.state.shop.hat) || 'none');
-  var showHat = !!BUNNY_HATS[hat] && size >= 64 && (mood === 'idle' || mood === 'hello');
+  var showHat = !!BUNNY_HATS[hat] && req >= 64 && (mood === 'idle' || mood === 'hello');
   var alt = label
     ? ' alt="'+String(label).replace(/"/g, '&quot;')+'"'
     : ' alt="" aria-hidden="true"';
-  return '<span class="bunny" style="width:'+size+'px;height:'+size+'px">'
+  return '<span class="bunny" style="width:'+size+'px">'
        + '<img src="'+BUNNY_SRC[mood]+'" width="'+size+'" height="'+size+
          '" decoding="async" onerror="this.style.display=\'none\'"'+alt+'>'
        + (showHat ? '<span class="bunny-hat hat-'+hat+'" aria-hidden="true">'+BUNNY_HATS[hat]+'</span>' : '')
