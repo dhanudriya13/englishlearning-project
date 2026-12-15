@@ -18,6 +18,9 @@ as before, and those two screens now show only the chosen topic's material (the
 `"{Topic} · Topics"` chip at the top, or the brand button, jumps back to the picker).
 "Coming soon" placeholder tiles are gentle — tapping one shows a toast, never an error.
 Stickers, Store and Settings stay global. The choice is remembered in `cal_prefs`.
+Inside a lesson or a Learn card, a **Home** button (house icon) returns one step to
+that section's list — the Quiz path or the Learn topic list — not all the way back to
+the picker (use the brand button or the "{Topic} · Topics" chip for that).
 
 Store: children spend stars on 5 color themes and 4 hats for Cali. Spending is always a
 confirmed, deliberate choice; stars are re-earnable by replaying; owned items re-equip for

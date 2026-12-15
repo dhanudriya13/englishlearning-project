@@ -84,7 +84,7 @@ learn.renderCard = function(autoSpeak){
   h.$('app').innerHTML =
       '<section class="screen '+t.hue+'">'
     + '<div class="learnbar">'
-    +   '<button class="chip" id="topicsBtn" type="button">'+CAL.ico('book',20,true)+'<span class="ct">'+h.esc(h.t('allTopics'))+'</span></button>'
+    +   '<button class="chip" id="topicsBtn" type="button" aria-label="'+h.esc(h.t('home'))+'">'+CAL.ico('home',20,true)+'<span class="ct">'+h.esc(h.t('home'))+'</span></button>'
     +   '<span class="lq">'+h.esc(t.nm[CAL.ui.lang])+'</span>'
     +   trBtn
     + '</div>'

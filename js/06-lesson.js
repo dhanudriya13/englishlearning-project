@@ -49,6 +49,7 @@ lesson.open = function(id){
   p.hidden = false;
   p.innerHTML =
       '<div class="pl-top">'
+    +   '<button class="xbtn" id="plHome" type="button" aria-label="'+h.esc(h.t('home'))+'">'+CAL.ico('home',30,true)+'</button>'
     +   '<button class="xbtn" id="plX" type="button" aria-label="'+h.esc(h.t('leaveQ'))+'">'+CAL.ico('close',30,true)+'</button>'
     +   '<div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson progress" id="plBar"><div class="pl-fill" id="plFill"></div></div>'
     +   '<span class="pl-count" id="plCount" aria-hidden="true"></span>'
@@ -58,6 +59,7 @@ lesson.open = function(id){
     + '<div class="pl-foot"><div class="inner" id="plFootInner"></div></div>'
     + '<div class="pl-fb" id="plFb" hidden></div>';
   h.$('plX').addEventListener('click', askLeave);
+  h.$('plHome').addEventListener('click', function(){ CAL.sfx.tap(); lesson.close(); });
   renderStep();
 };
 

@@ -137,6 +137,9 @@ var ICONS = {
   bulb:'<path d="M32 6a16 16 0 0 1 10 28c-3 3-4 6-4 10H26c0-4-1-7-4-10A16 16 0 0 1 32 6z" fill="#fdf0c8" '+INK+'/>'+
        '<path d="M26 50h12M28 57h8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
   back:'<path d="M40 12L18 32l22 20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  home:'<path d="M12 30 32 14l20 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+       '<path d="M16 27h32v22a1 1 0 0 1-1 1H17a1 1 0 0 1-1-1z" fill="#a5d8ff" '+INK+'/>'+
+       '<path d="M27 50V37h10v13z" fill="#ffd43b" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',
   shop:'<path d="M14 22h36l-4 30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z" fill="#f2b300" '+INK+'/>'+
        '<path d="M24 22v-6a8 8 0 0 1 16 0v6" fill="none" stroke="currentColor" stroke-width="4"/>',
   mic:'<rect x="24" y="6" width="16" height="30" rx="8" fill="#4c8df6" '+INK+'/>'+
@@ -182,7 +185,7 @@ var LABELS = {
   star:'star', 'star-soft':'empty star', check:'check mark',
   'check-badge':'tick badge for true', 'x-badge':'cross badge for false',
   close:'close', speaker:'speaker', 'speaker-off':'speaker off', leaf:'calm leaf',
-  path:'winding learning path', gear:'settings', retry:'try again', bulb:'hint', back:'back arrow',
+  path:'winding learning path', gear:'settings', retry:'try again', bulb:'hint', back:'back arrow', home:'home',
   eye:'eye', 'eye-off':'eye with a slash', shop:'shopping bag', mic:'microphone',
   lion:'lion', elephant:'elephant', rabbit:'rabbit'
 };

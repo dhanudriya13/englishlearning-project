@@ -9,13 +9,22 @@
    `firefox` / `chromium` they destructure afterwards is already wrapped. */
 const pw = require('playwright');
 
+/* wait until the app has booted (window.CAL.state exists) before we look for
+   the picker, so a reload is never observed mid-load by the caller */
+async function waitReady(page){
+  try { await page.waitForFunction(() => !!(window.CAL && window.CAL.state), null, { timeout: 10000 }); }
+  catch (e) { /* page may be intentionally broken (e.g. storage-blocked test) — carry on */ }
+}
+
 async function pickTopic(page){
+  await waitReady(page);
   try {
     if (!(await page.locator('body.picking').count())) return;
     const tile = page.locator('[data-topic="calendar"].ttile');
     if (!(await tile.count())) return;
     await tile.click();
     page.__pickShimHit = (page.__pickShimHit || 0) + 1;   /* node-side counter for checks */
+    await waitReady(page);                                /* app settled on Learn after the pick */
   } catch (e) { /* never break a QA flow just because the picker was odd */ }
 }
 

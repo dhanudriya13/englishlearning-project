@@ -432,6 +432,7 @@ D.T = {
   soonLbl:    ['Coming soon','Segera hadir'],
   soonTip:    ['This topic is coming soon. Try another one!','Topik ini segera hadir. Coba yang lain ya!'],
   changeTopic:['Change topic','Ganti topik'],
+  home:       ['Home','Beranda'],
   back:       ['Back','Kembali'],
   next:       ['Next','Lanjut'],
   cardOf:     ['Card {a} of {b}','Kartu {a} dari {b}'],

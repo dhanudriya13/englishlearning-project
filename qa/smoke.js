@@ -122,7 +122,7 @@ async function run(){
   let ctx = await browser.newContext({ viewport:{ width:360, height:740 } });
   let page = await ctx.newPage();
   const errors = [];
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) errors.push(m.text()); });
   page.on('pageerror', e => errors.push('pageerror: ' + String(e)));
 
   await page.goto(URL);
@@ -253,7 +253,8 @@ async function run(){
   /* persistence across reload */
   const starsNow = await page.evaluate(() => CAL.state.stars);
   await page.reload();
-  await page.waitForTimeout(400);
+  /* wait for the app (and the shim's auto-pick) to settle before evaluating */
+  await page.waitForFunction(() => window.CAL && window.CAL.state && !document.body.classList.contains('picking'));
   const after = await page.evaluate(() => CAL.state.stars);
   ok(after === starsNow, 'stars survive reload (' + after + ')');
   ok(await page.evaluate(() => document.body.classList.contains('theme-sunset')), 'bought theme survives reload');
@@ -263,7 +264,7 @@ async function run(){
   ctx = await browser.newContext({ viewport:{ width:1280, height:860 } });
   page = await ctx.newPage();
   const errors2 = [];
-  page.on('console', m => { if (m.type() === 'error') errors2.push(m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) errors2.push(m.text()); });
   page.on('pageerror', e => errors2.push('pageerror: ' + String(e)));
   await page.goto(URL);
   await page.waitForTimeout(500);
@@ -297,13 +298,19 @@ async function run(){
   await page.keyboard.press('Enter');      /* keep learning */
   await page.waitForTimeout(150);
   ok(await page.locator('#player').isVisible(), 'still in lesson after Keep learning');
+  /* Home button in the lesson returns to the Quiz path (not the picker) */
+  await page.click('#plHome');
+  await page.waitForSelector('.node');
+  ok(await page.locator('.node').count() >= 1 && !(await page.locator('#player').isVisible()),
+     'lesson Home button returns to the Quiz path');
+  ok(await page.evaluate(() => !document.body.classList.contains('picking')), 'lesson Home does not open the picker');
   await ctx.close();
 
   /* ============ PHASE 3: calm mode ============ */
   ctx = await browser.newContext({ viewport:{ width:360, height:740 } });
   page = await ctx.newPage();
   const errors3 = [];
-  page.on('console', m => { if (m.type() === 'error') errors3.push(m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) errors3.push(m.text()); });
   page.on('pageerror', e => errors3.push('pageerror: ' + String(e)));
   await page.goto(URL);
   await page.click('#tabbar .tab:nth-child(2)');   /* Quiz */

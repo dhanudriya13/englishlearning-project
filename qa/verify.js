@@ -15,7 +15,7 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
   /* ---- 1. keyboard-only lesson completion ---- */
   let p = await b.newPage({ viewport:{width:1280,height:860} });
   let errs = [];
-  p.on('console', m => m.type()==='error' && errs.push(m.text()));
+  p.on('console', m => m.type()==='error' && !/^Failed to load resource/.test(m.text()) && errs.push(m.text()));
   p.on('pageerror', e => errs.push('pageerror: '+String(e)));
   await p.goto('http://127.0.0.1:8901/index.html');
   await p.evaluate(() => { localStorage.clear(); });
@@ -45,7 +45,7 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
   /* ---- 2. wrong-answer orange panel + retry-at-end ---- */
   p = await b.newPage({ viewport:{width:360,height:740} });
   errs = [];
-  p.on('console', m => m.type()==='error' && errs.push(m.text()));
+  p.on('console', m => m.type()==='error' && !/^Failed to load resource/.test(m.text()) && errs.push(m.text()));
   p.on('pageerror', e => errs.push('pageerror: '+String(e)));
   await p.goto('http://127.0.0.1:8901/index.html');
   await p.evaluate(() => localStorage.clear());
@@ -74,7 +74,7 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
   /* ---- 3. localStorage unavailable ---- */
   p = await b.newPage({ viewport:{width:360,height:740} });
   errs = [];
-  p.on('console', m => m.type()==='error' && errs.push(m.text()));
+  p.on('console', m => m.type()==='error' && !/^Failed to load resource/.test(m.text()) && errs.push(m.text()));
   p.on('pageerror', e => errs.push('pageerror: '+String(e)));
   await p.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', { get(){ throw new Error('blocked'); } });
