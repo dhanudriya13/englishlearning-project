@@ -43,6 +43,24 @@ if (fs.existsSync(bunnySrc)) {
   console.log('No assets/bunny/ folder found — mascot images left as file references');
 }
 
+/* ---- copy other static assets (images referenced by URL, not inlined) ---- */
+function copyDir(src, dst) {
+  let n = 0;
+  fs.mkdirSync(dst, { recursive: true });
+  for (const f of fs.readdirSync(src, { withFileTypes: true })) {
+    if (f.name === '.DS_Store') continue;
+    const s = path.join(src, f.name), d = path.join(dst, f.name);
+    if (f.isDirectory()) { n += copyDir(s, d); }
+    else { fs.copyFileSync(s, d); n++; }
+  }
+  return n;
+}
+const assetsSrc = path.join(root, 'assets');
+if (fs.existsSync(assetsSrc)) {
+  const n = copyDir(assetsSrc, path.join(root, 'dist', 'assets'));
+  console.log('Copied ' + n + ' asset files to dist/assets/');
+}
+
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist', 'index.html'), out);
 console.log('Built dist/index.html (' + (Buffer.byteLength(out) / 1024).toFixed(1) + ' KB, single file)');

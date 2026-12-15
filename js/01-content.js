@@ -22,6 +22,8 @@ var D = CAL.D = {};
 D.DAYS    = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 D.DAYS_ID = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 D.DAY_ICO = ['sun','moon','fire','water','thunder','iron','earth'];
+/* two-letter day initials for the Progress week chart, [EN, ID], Sunday-first */
+D.DAY_MIN = [['Su','Mo','Tu','We','Th','Fr','Sa'],['Mg','Sn','Sl','Rb','Km','Jm','Sb']];
 D.MONTHS  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 D.MONTH_ICO = ['fireworks','heart','tulip','rain','hibiscus','sun2','melon','kite','book','pumpkin','turkey','gift'];
 D.MONTH_LEN = [31,29,31,30,31,30,31,31,30,31,30,31]; /* Feb allows 29 */
@@ -570,6 +572,8 @@ D.T = {
   tabLearn:   ['Learn','Belajar'],
   tabQuiz:    ['Quiz','Kuis'],
   tabStickers:['Stickers','Stiker'],
+  tabProgress:['Progress','Kemajuan'],
+  tabProgressShort:['Stats','Progres'],
   tabStore:   ['Store','Toko'],
   tabSettings:['Settings','Pengaturan'],
   storeNote:  ['Spend stars on themes and hats for Cali. Stars you spend come back as you play — nothing is ever taken away.','Belanjakan bintang untuk tema dan topi Cali. Bintang akan datang lagi saat kamu bermain — tidak ada yang hilang.'],
@@ -686,6 +690,37 @@ D.T = {
   champion:   ['You did all {b} lessons. Well done!','Semua {b} pelajaran selesai. Hebat!'],
   stickersIntro:['Finish a lesson to win its sticker. Play it 3 times for gold!','Selesaikan pelajaran untuk dapat stiker. Main 3 kali untuk emas!'],
   stickerEmpty:['Not yet','Belum'],
+
+  /* ---- Progress & statistics screen ---- */
+  progressIntro:['Your learning journey, day by day','Perjalanan belajarmu, hari demi hari'],
+  statsEmpty: ['Play a lesson and your stars will grow here!','Mainkan pelajaran dan bintangmu akan bertambah di sini!'],
+  statStars:  ['Stars earned','Bintang terkumpul'],
+  statDays:   ['Days played','Hari bermain'],
+  statStreak: ['Day streak','Hari beruntun'],
+  statBest:   ['Best: {a}','Rekor: {a}'],
+  statLessons:['Lessons done','Pelajaran selesai'],
+  statGold:   ['Golden stickers','Stiker emas'],
+  statAccuracy:['Correct answers','Jawaban benar'],
+  statAccSub: ['{a} of {b} answers','{a} dari {b} jawaban'],
+  statPerfect:['Perfect lessons','Pelajaran sempurna'],
+  statPlays:  ['Lessons played','Pelajaran dimainkan'],
+  weekTitle:  ['This week','Minggu ini'],
+  weekTotal:  ['{a} stars · {b} lessons this week','{a} bintang · {b} pelajaran minggu ini'],
+  chaptersTitle:['Chapter progress','Kemajuan bab'],
+  chapStars:  ['{a} of {b} stars','{a} dari {b} bintang'],
+  badgesTitle:['Milestones','Pencapaian'],
+  badgesNote: ['Little goals to celebrate — nothing is ever lost!','Target kecil untuk dirayakan — tidak ada yang hilang!'],
+  badgeDone:  ['Done!','Selesai!'],
+  badgeTodo:  ['Keep going!','Terus semangat!'],
+  msFirstLesson:['First lesson','Pelajaran pertama'],
+  msPlays10:  ['10 lessons played','Main 10 pelajaran'],
+  msStars50:  ['50 stars earned','Kumpulkan 50 bintang'],
+  msStars100: ['100 stars earned','Kumpulkan 100 bintang'],
+  msFirstGold:['First golden sticker','Stiker emas pertama'],
+  msPerfect:  ['A perfect lesson','Pelajaran sempurna'],
+  msStreak3:  ['3 days in a row','3 hari berturut-turut'],
+  msStreak7:  ['7 days in a row','7 hari berturut-turut'],
+  msChampion: ['Every lesson done','Semua pelajaran selesai'],
 
   bdayTitle:  ['My Birthday','Ulang Tahunku'],
   bdaySub:    ['Say your birthday','Katakan ulang tahunmu'],

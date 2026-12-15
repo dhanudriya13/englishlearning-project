@@ -10,7 +10,7 @@ name, colours and sounds. No hearts, no timers, no failure screens, no competiti
 
 ## Structure
 
-Navigation: a **topic picker** (first screen) → **Learn** (study material, no stars) · **Quiz** (the lesson path) · **Stickers** · **Store** · **Settings**.
+Navigation: a **topic picker** (first screen) → **Learn** (study material, no stars) · **Quiz** (the lesson path) · **Stickers** · **Progress** (statistics) · **Store** · **Settings**.
 
 On every load the app opens on a topic picker — "What do you want to learn today?"
 with Cali the bunny. The child taps a topic, then continues into Learn / Quiz exactly
@@ -26,6 +26,13 @@ Store: children spend stars on 5 color themes and 4 hats for Cali. Spending is a
 confirmed, deliberate choice; stars are re-earnable by replaying; owned items re-equip for
 free forever; "not enough stars" is a gentle nudge — nothing is ever taken away or lost.
 
+Progress: the statistics tab shows the child's own journey — lifetime counters (stars earned,
+days played, day streak + best streak, lessons done, golden stickers, correct-answer %,
+perfect lessons, total plays), a friendly 7-day star chart, chapter progress bars for the
+current topic, and milestone badges. Statistics are tracked automatically (`h.trackAnswer` /
+`h.trackLessonDone` / daily `activity` log in `js/03-core.js`), never shown as pressure:
+empty states encourage, numbers only grow, and a missed day simply starts a new streak.
+
 Speaking exercises ("Say it out loud!") use the browser's Web Speech API to transcribe the
 child's voice and fuzzy-match it against the target word. Ground rules: the mic guides, it
 never grades — retries are unlimited, near-misses are accepted, a speaking step always ends
@@ -38,7 +45,7 @@ class, deny mic permission in the browser — the self-report path is used autom
 index.html          dev entry: shell markup + links to css/ and js/ (works via file:// or any static server)
 css/10-base.css     design tokens: palette as CSS variables, typography, focus, motion policy
 css/20-ui.css       chunky 3D buttons, pills, chips, tabs, sidebar, modal, toast
-css/30-screens.css  home path, lesson player, exercises, feedback, celebration, stickers, settings, birthday
+css/30-screens.css  home path, lesson player, exercises, feedback, celebration, stickers, progress, settings, birthday
 css/40-fx.css       keyframes + decoration-only effects (all disabled by Calm / reduced-motion)
 js/01-content.js    ALL learning content as data: topics, units, lessons, exercises, EN/ID strings
 js/02-icons.js      inline SVG pictograms + Cali the bunny (CAL.mascot mood → assets/bunny/*.png)
@@ -54,6 +61,7 @@ js/10-birthday.js   My Birthday activity
 js/11-learn.js      Learn tab: unscored study cards (PRD §4.3) with a "Try the quiz" bridge
 js/12-store.js      Store: spend stars on color themes and Cali hats (voluntary, nothing lost)
 js/13-topics.js     topic picker (first screen): choose a topic, then Learn / Quiz show only that topic
+js/14-progress.js   Progress tab: statistics cards, 7-day star chart, chapter bars, milestone badges
 js/99-app.js        boot
 build.js            zero-dependency bundler → dist/index.html (bunny PNGs inlined as data URIs) + copies audio/ → dist/audio/
 tools/              voice pipeline: tts.config.json, build-manifest.js, gen-audio.js
@@ -220,8 +228,11 @@ Vercel never calls the ElevenLabs API.
 ## Save data (localStorage, wrapped in try/catch — the app works without it)
 
 - `cal` / `cal_p2` / `cal_p3` — per-profile progress:
-  `{stars, earned, daysPlayed, lastDay, lessons:{id:{stars, plays}}, shop:{owned, theme, hat}}`
-  (the old `{done, play}` shape is migrated automatically; stars carry over)
+  `{stars, earned, daysPlayed, lastDay, lessons:{id:{stars, plays}}, shop:{owned, theme, hat},
+    stats:{answers, correct, wrong, plays, perfect}, activity:{'YYYY-MM-DD':{s,p,c,w}},
+    streak:{cur, best, last}}`
+  (the old `{done, play}` shape is migrated automatically; stars carry over. `stats`/`activity`/
+  `streak` are optional in saves — older ones simply start from zero. `activity` keeps 60 days.)
 - `cal_prefs` — `{sound, calm, lang, profile, unlockAll, voice, showTr, speed, topic}`
 
 "Days played" counts calendar days touched. It never resets and never scolds; reset keeps it.

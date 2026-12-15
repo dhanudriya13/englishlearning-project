@@ -117,6 +117,11 @@
 .tab:hover{background:var(--paper-2)}
 .tab[aria-current="page"]{background:var(--accent-t);border-color:var(--ink);color:var(--ink);box-shadow:0 3px 0 rgba(36,59,83,.25)}
 .tab:active{transform:translateY(2px)}
+/* six tabs must fit small phones too: compact labels, wrapped not spilled */
+@media (max-width:430px){
+  .tab{font-size:.78rem;gap:1px}
+  .tab span{text-align:center;line-height:1.1;overflow-wrap:anywhere}
+}
 
 #sidebar{display:none}
 @media (min-width:900px){

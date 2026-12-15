@@ -141,6 +141,11 @@ settings.render = function(){
     CAL.state.stars = 0; CAL.state.earned = 0;
     CAL.state.lessons = (function(){ var o={}; D.ORDER.forEach(function(id){ o[id]={stars:0,plays:0}; }); return o; })();
     CAL.state.shop = {owned:{}, theme:'classic', hat:'none'};
+    CAL.state.stats = {answers:0, correct:0, wrong:0, plays:0, perfect:0};
+    CAL.state.activity = {};
+    /* days played stays (we never punish or erase history) — and since the
+       child is here today, today's streak stays alive with it */
+    CAL.state.streak = {cur:1, best:1, last:h.today()};
     CAL.store.apply();
     /* days played stays: we never punish or erase history */
     try { localStorage.removeItem(h.storeKey()); } catch(e){}

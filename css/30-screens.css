@@ -454,6 +454,15 @@ body.picking #sidebar{display:none}
 }
 .cardpic{font-size:3rem;line-height:1.15;min-height:3.4rem;display:block}
 .cardpic.num{font-family:'Fredoka',sans-serif;font-weight:700}
+/* bunny-number photo (assets/numbers/bunny-numbers1-10.jpeg): 5x2 sprite, numbers 1-10 */
+.numphoto{
+  display:inline-block;width:min(230px,64vw);aspect-ratio:544/765;
+  border-radius:18px;border:var(--bw) solid var(--ink);
+  background-color:var(--paper);background-repeat:no-repeat;background-size:500% 200%;
+  box-shadow:0 3px 0 rgba(36,59,83,.25);
+}
+.cardpic.numphoto{width:min(230px,64vw)}
+.pl-disp .numphoto{width:min(260px,70vw)}
 .cardpic.picdot{
   width:172px;height:172px;border-radius:50%;
   background:var(--paper);
@@ -498,3 +507,60 @@ select{
 .bdaycard .numbig{font-size:clamp(2.4rem,12vw,3.4rem);padding:6px 26px 10px}
 .bdaycard .sent{font-size:1.3rem;margin:10px 0 0;overflow-wrap:anywhere}
 .bdaycard .sent b{background:var(--gold-t);padding:0 4px;border-radius:6px}
+
+/* ================= progress & statistics ================= */
+/* stat cards: one big friendly number each, tinted like the rest of the app */
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.statcard{
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:12px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;
+}
+.statcard.gold{background:var(--gold-t)}
+.statcard.blue{background:var(--blue-t)}
+.statcard.green{background:var(--green-t)}
+.statcard.orange{background:var(--orange-t)}
+.statcard .sv{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.7rem;line-height:1.15}
+.statcard .sl{color:var(--ink-2);font-weight:600;font-size:.88rem;line-height:1.2}
+.statcard .sl.sub{font-size:.8rem}
+
+/* week chart: stars per day, today marked; decoration — the note below it
+   carries the same information as text */
+.weekchart{display:flex;gap:8px;height:150px;margin-top:6px}
+.wcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.wnum{font-family:'Fredoka',sans-serif;font-weight:600;font-size:.85rem;color:var(--ink-2);min-height:1.2em}
+.wtrack{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.wbar{
+  width:74%;max-width:42px;min-height:8px;
+  background:var(--gold);border:var(--bw) solid var(--ink);border-radius:10px 10px 4px 4px;
+}
+.wbar.zero{background:var(--grey-t);border-color:var(--grey-d);border-style:dashed;min-height:12px}
+.wday{font-weight:700;font-size:.82rem;color:var(--ink-2)}
+.wcol.today .wday{color:var(--ink);background:var(--gold-t);border-radius:8px;padding:0 6px}
+
+/* chapter progress bars */
+.chaprow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:2px solid var(--line)}
+.chaprow:last-child{border-bottom:0}
+.cbub{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:46px;border-radius:50%;
+  background:var(--paper-2);border:var(--bw) solid var(--ink);
+}
+.cmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ctop{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cnm{font-family:'Fredoka',sans-serif;font-weight:600}
+.cnums{color:var(--ink-2);font-weight:600;font-size:.88rem;white-space:nowrap}
+.cbar{display:block;height:16px;background:var(--grey-t);border:var(--bw) solid var(--ink);border-radius:999px;overflow:hidden}
+.cbar>span{display:block;height:100%;background:var(--gold);border-radius:0 999px 999px 0;transition:width var(--t) ease}
+.cstars{display:flex;align-items:center;gap:4px;color:var(--ink-2);font-size:.82rem;font-weight:600}
+
+/* milestone badges: earned = gold, still to go = dashed and gentle */
+.badgegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:8px}
+.badge{
+  border:var(--bw) solid var(--ink);border-radius:var(--r);background:var(--gold-t);
+  padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;
+}
+.badge .bnm{font-family:'Fredoka',sans-serif;font-weight:600;font-size:.92rem;line-height:1.15}
+.badge .bsub{color:var(--ink-2);font-weight:700;font-size:.82rem;display:flex;align-items:center;gap:4px}
+.badge.todo{background:var(--paper);border-style:dashed;border-color:var(--grey-d)}
+.badge.todo .bic{opacity:.45}

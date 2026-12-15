@@ -171,7 +171,7 @@ async function run(){
   await page.waitForTimeout(600);
 
   /* --- Learn tab (default) --- */
-  ok(await page.locator('#tabbar .tab').count() === 5, 'five tabs in navbar');
+  ok(await page.locator('#tabbar .tab').count() === 6, 'six tabs in navbar');
   ok(await page.locator('.ltile').count() === 6, 'six learn topics listed');
   await page.click('.ltile');
   await page.waitForSelector('.card .word');
@@ -250,8 +250,22 @@ async function run(){
   ok(await page.locator('.stcard.won').count() === 1, 'one sticker earned');
   await page.screenshot({ path: OUT + '/05-stickers-360.png' });
 
-  /* store tab */
+  /* progress tab: statistics screen reflects the lesson just finished */
   await page.click('#tabbar .tab:nth-child(4)');
+  ok(await page.locator('.statcard').count() === 8, 'progress tab shows 8 stat cards');
+  ok(await page.locator('.wcol').count() === 7, 'week chart has 7 day columns');
+  ok(await page.locator('.chaprow').count() >= 1, 'chapter progress rows listed');
+  ok(await page.locator('.badge').count() === 9, 'nine milestone badges');
+  ok(await page.locator('.badge.won').count() >= 1, 'first-lesson milestone earned');
+  ok(await page.evaluate(() => {
+    const s = CAL.state;
+    return s.stats.plays === 1 && s.stats.answers > 0 && s.streak.cur >= 1
+        && (s.activity[CAL.h.today()] || {s:0}).s > 0;
+  }), 'lesson tracked: plays, answers, streak and today\u2019s stars');
+  await page.screenshot({ path: OUT + '/05b-progress-360.png' });
+
+  /* store tab */
+  await page.click('#tabbar .tab:nth-child(5)');
   await page.waitForTimeout(200);
   ok(await page.locator('.shopcard').count() === 11, 'store shows 6 themes + 5 hats');
   /* too expensive right now (11 stars < 15): gentle toast, no modal, no charge */
@@ -289,7 +303,7 @@ async function run(){
   await page.waitForTimeout(200);
 
   /* settings tab */
-  await page.click('#tabbar .tab:nth-child(5)');
+  await page.click('#tabbar .tab:nth-child(6)');
   ok(await page.locator('#setUnlock').count() === 1, 'teacher unlock switch present');
   await page.screenshot({ path: OUT + '/06-settings-360.png' });
 
@@ -312,7 +326,7 @@ async function run(){
   await page.goto(URL);
   await page.waitForTimeout(500);
 
-  ok(await page.locator('#sidebar .tab').count() === 5, 'sidebar nav at 1280px');
+  ok(await page.locator('#sidebar .tab').count() === 6, 'sidebar nav at 1280px');
   await page.click('#sidebar .tab:nth-child(2)');   /* Quiz */
   await page.waitForTimeout(200);
   await page.screenshot({ path: OUT + '/10-home-1280.png' });

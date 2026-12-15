@@ -20,7 +20,12 @@ function promptText(ex){
 }
 function displayHtml(d){
   if (!d) return '';
-  if (d.kind === 'num')  return '<div class="pl-disp"><span class="numbig">'+d.n+'<span class="sup">'+D.oSuffix(d.n)+'</span></span></div>';
+  if (d.kind === 'num') {
+    if (d.n >= 1 && d.n <= 10 && CAL.numPhoto) {
+      return '<div class="pl-disp">'+CAL.numPhoto(d.n, 'numphoto quiz-num', D.oForm(d.n))+'</div>';
+    }
+    return '<div class="pl-disp"><span class="numbig">'+d.n+'<span class="sup">'+D.oSuffix(d.n)+'</span></span></div>';
+  }
   if (d.kind === 'icon') return '<div class="pl-disp">'+CAL.ico(d.icon, 96)+'</div>';
   if (d.kind === 'text') return '<div class="pl-disp"><span class="numbig" style="font-size:2rem">'+h.esc(d.text)+'</span></div>';
   return '';

@@ -219,6 +219,11 @@ var ICONS = {
       '<path d="M32 46v8M24 54h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
   eye:'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#fff" '+INK+'/>'+
       '<circle cx="32" cy="32" r="7" fill="#4c8df6" '+INK+'/>',
+  chart:'<rect x="10" y="34" width="12" height="20" rx="3" fill="#4c8df6" '+INK+'/>'+
+        '<rect x="26" y="24" width="12" height="30" rx="3" fill="#3cb878" '+INK+'/>'+
+        '<rect x="42" y="14" width="12" height="40" rx="3" fill="#f2b300" '+INK+'/>',
+  crown:'<path d="M12 46l4-26 16 12L44 18l4 28z" fill="#f2b300" '+INK+'/>'+
+        '<rect x="12" y="46" width="40" height="8" rx="3" fill="#ffd43b" '+INK+'/>',
   'eye-off':'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#edf2f6" '+INK+'/>'+
       '<circle cx="32" cy="32" r="7" fill="#c3d0dc" '+INK+'/>'+
       '<path d="M12 12l40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
@@ -264,6 +269,7 @@ var LABELS = {
   close:'close', speaker:'speaker', 'speaker-off':'speaker off', leaf:'calm leaf',
   path:'winding learning path', gear:'settings', retry:'try again', bulb:'hint', back:'back arrow', home:'home',
   eye:'eye', 'eye-off':'eye with a slash', shop:'shopping bag', mic:'microphone',
+  chart:'bar chart', crown:'crown',
   lion:'lion', elephant:'elephant', rabbit:'rabbit'
 };
 
@@ -358,5 +364,18 @@ I.mascot = function(mood, size, label, hatOverride){
        + '</span>';
 };
 CAL.mascot = I.mascot;
+
+/* Bunny number photo: crops the 5x2 sprite (assets/numbers/bunny-numbers1-10.jpeg)
+   so each number 1-10 shows its matching bunny illustration. */
+function escAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+I.numPhoto = function(n, cls, label){
+  n = Math.max(1, Math.min(10, n|0));
+  var col = ((n - 1) % 5) * 25;
+  var row = Math.floor((n - 1) / 5) * 100;
+  return '<span class="'+escAttr(cls||'numphoto')+'" role="img" aria-label="'+escAttr(label||String(n))+'"'
+    + ' style="background-image:url(\'assets/numbers/bunny-numbers1-10.jpeg\');'
+    + 'background-position:'+col+'% '+row+'%"></span>';
+};
+CAL.numPhoto = I.numPhoto;
 
 })(window.CAL);

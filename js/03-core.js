@@ -7,7 +7,9 @@ var D = CAL.D;
 
 /* Mutable shared objects (never reassigned, only mutated) */
 CAL.ui    = { sound:true, calm:false, lang:0, profile:0, unlockAll:false, voice:'', showTr:true, speed:0, topic:D.TOPIC_DEFAULT };
-CAL.state = { stars:0, daysPlayed:0, lastDay:'', lessons:{}, earned:0, shop:{owned:{}, theme:'classic', hat:'none'} };
+CAL.state = { stars:0, daysPlayed:0, lastDay:'', lessons:{}, earned:0, shop:{owned:{}, theme:'classic', hat:'none'},
+              stats:{answers:0, correct:0, wrong:0, plays:0, perfect:0},
+              activity:{}, streak:{cur:0, best:0, last:''} };
 CAL.vars  = { app:null, tab:'learn', resetArmed:false };
 
 var h = CAL.h = {};
@@ -113,11 +115,29 @@ h.savePrefs = function(){
 };
 
 function blankLessons(){ var o={}; D.ORDER.forEach(function(id){ o[id]={stars:0,plays:0}; }); return o; }
+function blankStats(){ return {answers:0, correct:0, wrong:0, plays:0, perfect:0}; }
+function num0(v){ return (typeof v === 'number' && isFinite(v) && v >= 0) ? Math.floor(v) : 0; }
+function dayBefore(iso){
+  try { return new Date(new Date(iso + 'T00:00:00Z').getTime() - 86400000).toISOString().slice(0,10); }
+  catch(e){ return ''; }
+}
+/* today's activity bucket {s:tars, p:lays, c:orrect, w:rong} — created on demand */
+function actToday(){
+  var t = h.today(), a = CAL.state.activity[t];
+  if (!a) a = CAL.state.activity[t] = {s:0, p:0, c:0, w:0};
+  return a;
+}
+/* the log only ever keeps the last 60 days — plenty for the week chart */
+function pruneActivity(){
+  var keys = Object.keys(CAL.state.activity).sort();
+  while (keys.length > 60){ delete CAL.state.activity[keys.shift()]; }
+}
 
 h.loadState = function(){
   var st = CAL.state;
   st.stars = 0; st.daysPlayed = 0; st.lastDay = ''; st.lessons = blankLessons();
   st.earned = 0; st.shop = {owned:{}, theme:'classic', hat:'none'};
+  st.stats = blankStats(); st.activity = {}; st.streak = {cur:0, best:0, last:''};
   try {
     var raw = localStorage.getItem(h.storeKey());
     if (raw){
@@ -153,19 +173,73 @@ h.loadState = function(){
             });
           }
         }
+        /* progress statistics (added later than the original save shape —
+           every field is optional and validated, old saves just start at 0) */
+        if (s.stats && typeof s.stats === 'object'){
+          for (var sk in st.stats) if (st.stats.hasOwnProperty(sk)) st.stats[sk] = num0(s.stats[sk]);
+        }
+        if (s.activity && typeof s.activity === 'object'){
+          for (var day in s.activity){
+            var a = s.activity[day];
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !a || typeof a !== 'object') continue;
+            st.activity[day] = { s:num0(a.s), p:num0(a.p), c:num0(a.c), w:num0(a.w) };
+          }
+          pruneActivity();
+        }
+        if (s.streak && typeof s.streak === 'object'){
+          st.streak.cur  = num0(s.streak.cur);
+          st.streak.best = num0(s.streak.best);
+          if (typeof s.streak.last === 'string') st.streak.last = s.streak.last;
+        }
       }
     }
   } catch(e){ /* storage unavailable: run in memory */ }
 
-  /* days played: counts calendar days touched, never resets, never scolds */
+  /* days played: counts calendar days touched, never resets, never scolds.
+     The streak counts consecutive days touched — gentle by design: opening
+     the app keeps it alive, a missed day simply starts a new streak, and the
+     best streak is kept forever as a proud record. */
   var today = h.today();
-  if (st.lastDay !== today){ st.lastDay = today; st.daysPlayed += 1; h.saveState(); }
+  if (st.lastDay !== today){
+    st.streak.cur = (st.streak.last === dayBefore(today)) ? st.streak.cur + 1 : 1;
+    st.streak.last = today;
+    if (st.streak.cur > st.streak.best) st.streak.best = st.streak.cur;
+    st.lastDay = today; st.daysPlayed += 1; h.saveState();
+  }
 };
 h.saveState = function(){
   try { localStorage.setItem(h.storeKey(), JSON.stringify(CAL.state)); }
   catch(e){ /* ignore */ }
 };
-h.addStars = function(n){ CAL.state.stars += n; CAL.state.earned += n; h.saveState(); if (CAL.shell) CAL.shell.updateBar(); };
+h.addStars = function(n){
+  CAL.state.stars += n; CAL.state.earned += n;
+  actToday().s += n;                                   /* feeds the week chart */
+  h.saveState(); if (CAL.shell) CAL.shell.updateBar();
+};
+/* ---------- progress statistics tracking (Progress tab reads these) ---------- */
+h.trackAnswer = function(correct){
+  var s = CAL.state.stats, a = actToday();
+  s.answers++;
+  if (correct){ s.correct++; a.c++; } else { s.wrong++; a.w++; }
+  h.saveState();
+};
+h.trackLessonDone = function(perfect){
+  var s = CAL.state.stats, a = actToday();
+  s.plays++; a.p++;
+  if (perfect) s.perfect++;
+  pruneActivity();
+  h.saveState();
+};
+/* the last n day-keys (same UTC calendar h.today() uses), oldest first */
+h.lastNDays = function(n){
+  var out = [];
+  try {
+    var now = new Date();
+    var base = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    for (var i = n - 1; i >= 0; i--) out.push(new Date(base - i * 86400000).toISOString().slice(0,10));
+  } catch(e){ for (var k = 0; k < n; k++) out.push(''); }
+  return out;
+};
 h.lessonDone = function(id){ return CAL.state.lessons[id] && CAL.state.lessons[id].plays > 0; };
 h.unitOf = function(id){
   var u = null;

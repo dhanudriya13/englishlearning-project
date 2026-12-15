@@ -237,6 +237,11 @@ body.theme-galaxy   {--bg:#f5f3fc; --paper-2:#e8e2f8; --accent:#b8a1fb; --accent
 .tab:hover{background:var(--paper-2)}
 .tab[aria-current="page"]{background:var(--accent-t);border-color:var(--ink);color:var(--ink);box-shadow:0 3px 0 rgba(36,59,83,.25)}
 .tab:active{transform:translateY(2px)}
+/* six tabs must fit small phones too: compact labels, wrapped not spilled */
+@media (max-width:430px){
+  .tab{font-size:.78rem;gap:1px}
+  .tab span{text-align:center;line-height:1.1;overflow-wrap:anywhere}
+}
 
 #sidebar{display:none}
 @media (min-width:900px){
@@ -782,6 +787,15 @@ body.picking #sidebar{display:none}
 }
 .cardpic{font-size:3rem;line-height:1.15;min-height:3.4rem;display:block}
 .cardpic.num{font-family:'Fredoka',sans-serif;font-weight:700}
+/* bunny-number photo (assets/numbers/bunny-numbers1-10.jpeg): 5x2 sprite, numbers 1-10 */
+.numphoto{
+  display:inline-block;width:min(230px,64vw);aspect-ratio:544/765;
+  border-radius:18px;border:var(--bw) solid var(--ink);
+  background-color:var(--paper);background-repeat:no-repeat;background-size:500% 200%;
+  box-shadow:0 3px 0 rgba(36,59,83,.25);
+}
+.cardpic.numphoto{width:min(230px,64vw)}
+.pl-disp .numphoto{width:min(260px,70vw)}
 .cardpic.picdot{
   width:172px;height:172px;border-radius:50%;
   background:var(--paper);
@@ -826,6 +840,63 @@ select{
 .bdaycard .numbig{font-size:clamp(2.4rem,12vw,3.4rem);padding:6px 26px 10px}
 .bdaycard .sent{font-size:1.3rem;margin:10px 0 0;overflow-wrap:anywhere}
 .bdaycard .sent b{background:var(--gold-t);padding:0 4px;border-radius:6px}
+
+/* ================= progress & statistics ================= */
+/* stat cards: one big friendly number each, tinted like the rest of the app */
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.statcard{
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:12px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;
+}
+.statcard.gold{background:var(--gold-t)}
+.statcard.blue{background:var(--blue-t)}
+.statcard.green{background:var(--green-t)}
+.statcard.orange{background:var(--orange-t)}
+.statcard .sv{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.7rem;line-height:1.15}
+.statcard .sl{color:var(--ink-2);font-weight:600;font-size:.88rem;line-height:1.2}
+.statcard .sl.sub{font-size:.8rem}
+
+/* week chart: stars per day, today marked; decoration — the note below it
+   carries the same information as text */
+.weekchart{display:flex;gap:8px;height:150px;margin-top:6px}
+.wcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.wnum{font-family:'Fredoka',sans-serif;font-weight:600;font-size:.85rem;color:var(--ink-2);min-height:1.2em}
+.wtrack{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.wbar{
+  width:74%;max-width:42px;min-height:8px;
+  background:var(--gold);border:var(--bw) solid var(--ink);border-radius:10px 10px 4px 4px;
+}
+.wbar.zero{background:var(--grey-t);border-color:var(--grey-d);border-style:dashed;min-height:12px}
+.wday{font-weight:700;font-size:.82rem;color:var(--ink-2)}
+.wcol.today .wday{color:var(--ink);background:var(--gold-t);border-radius:8px;padding:0 6px}
+
+/* chapter progress bars */
+.chaprow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:2px solid var(--line)}
+.chaprow:last-child{border-bottom:0}
+.cbub{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:46px;border-radius:50%;
+  background:var(--paper-2);border:var(--bw) solid var(--ink);
+}
+.cmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ctop{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cnm{font-family:'Fredoka',sans-serif;font-weight:600}
+.cnums{color:var(--ink-2);font-weight:600;font-size:.88rem;white-space:nowrap}
+.cbar{display:block;height:16px;background:var(--grey-t);border:var(--bw) solid var(--ink);border-radius:999px;overflow:hidden}
+.cbar>span{display:block;height:100%;background:var(--gold);border-radius:0 999px 999px 0;transition:width var(--t) ease}
+.cstars{display:flex;align-items:center;gap:4px;color:var(--ink-2);font-size:.82rem;font-weight:600}
+
+/* milestone badges: earned = gold, still to go = dashed and gentle */
+.badgegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:8px}
+.badge{
+  border:var(--bw) solid var(--ink);border-radius:var(--r);background:var(--gold-t);
+  padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;
+}
+.badge .bnm{font-family:'Fredoka',sans-serif;font-weight:600;font-size:.92rem;line-height:1.15}
+.badge .bsub{color:var(--ink-2);font-weight:700;font-size:.82rem;display:flex;align-items:center;gap:4px}
+.badge.todo{background:var(--paper);border-style:dashed;border-color:var(--grey-d)}
+.badge.todo .bic{opacity:.45}
 
 </style>
 <style>
@@ -953,6 +1024,8 @@ var D = CAL.D = {};
 D.DAYS    = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 D.DAYS_ID = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 D.DAY_ICO = ['sun','moon','fire','water','thunder','iron','earth'];
+/* two-letter day initials for the Progress week chart, [EN, ID], Sunday-first */
+D.DAY_MIN = [['Su','Mo','Tu','We','Th','Fr','Sa'],['Mg','Sn','Sl','Rb','Km','Jm','Sb']];
 D.MONTHS  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 D.MONTH_ICO = ['fireworks','heart','tulip','rain','hibiscus','sun2','melon','kite','book','pumpkin','turkey','gift'];
 D.MONTH_LEN = [31,29,31,30,31,30,31,31,30,31,30,31]; /* Feb allows 29 */
@@ -1501,6 +1574,8 @@ D.T = {
   tabLearn:   ['Learn','Belajar'],
   tabQuiz:    ['Quiz','Kuis'],
   tabStickers:['Stickers','Stiker'],
+  tabProgress:['Progress','Kemajuan'],
+  tabProgressShort:['Stats','Progres'],
   tabStore:   ['Store','Toko'],
   tabSettings:['Settings','Pengaturan'],
   storeNote:  ['Spend stars on themes and hats for Cali. Stars you spend come back as you play — nothing is ever taken away.','Belanjakan bintang untuk tema dan topi Cali. Bintang akan datang lagi saat kamu bermain — tidak ada yang hilang.'],
@@ -1617,6 +1692,37 @@ D.T = {
   champion:   ['You did all {b} lessons. Well done!','Semua {b} pelajaran selesai. Hebat!'],
   stickersIntro:['Finish a lesson to win its sticker. Play it 3 times for gold!','Selesaikan pelajaran untuk dapat stiker. Main 3 kali untuk emas!'],
   stickerEmpty:['Not yet','Belum'],
+
+  /* ---- Progress & statistics screen ---- */
+  progressIntro:['Your learning journey, day by day','Perjalanan belajarmu, hari demi hari'],
+  statsEmpty: ['Play a lesson and your stars will grow here!','Mainkan pelajaran dan bintangmu akan bertambah di sini!'],
+  statStars:  ['Stars earned','Bintang terkumpul'],
+  statDays:   ['Days played','Hari bermain'],
+  statStreak: ['Day streak','Hari beruntun'],
+  statBest:   ['Best: {a}','Rekor: {a}'],
+  statLessons:['Lessons done','Pelajaran selesai'],
+  statGold:   ['Golden stickers','Stiker emas'],
+  statAccuracy:['Correct answers','Jawaban benar'],
+  statAccSub: ['{a} of {b} answers','{a} dari {b} jawaban'],
+  statPerfect:['Perfect lessons','Pelajaran sempurna'],
+  statPlays:  ['Lessons played','Pelajaran dimainkan'],
+  weekTitle:  ['This week','Minggu ini'],
+  weekTotal:  ['{a} stars · {b} lessons this week','{a} bintang · {b} pelajaran minggu ini'],
+  chaptersTitle:['Chapter progress','Kemajuan bab'],
+  chapStars:  ['{a} of {b} stars','{a} dari {b} bintang'],
+  badgesTitle:['Milestones','Pencapaian'],
+  badgesNote: ['Little goals to celebrate — nothing is ever lost!','Target kecil untuk dirayakan — tidak ada yang hilang!'],
+  badgeDone:  ['Done!','Selesai!'],
+  badgeTodo:  ['Keep going!','Terus semangat!'],
+  msFirstLesson:['First lesson','Pelajaran pertama'],
+  msPlays10:  ['10 lessons played','Main 10 pelajaran'],
+  msStars50:  ['50 stars earned','Kumpulkan 50 bintang'],
+  msStars100: ['100 stars earned','Kumpulkan 100 bintang'],
+  msFirstGold:['First golden sticker','Stiker emas pertama'],
+  msPerfect:  ['A perfect lesson','Pelajaran sempurna'],
+  msStreak3:  ['3 days in a row','3 hari berturut-turut'],
+  msStreak7:  ['7 days in a row','7 hari berturut-turut'],
+  msChampion: ['Every lesson done','Semua pelajaran selesai'],
 
   bdayTitle:  ['My Birthday','Ulang Tahunku'],
   bdaySub:    ['Say your birthday','Katakan ulang tahunmu'],
@@ -1881,6 +1987,11 @@ var ICONS = {
       '<path d="M32 46v8M24 54h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
   eye:'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#fff" '+INK+'/>'+
       '<circle cx="32" cy="32" r="7" fill="#4c8df6" '+INK+'/>',
+  chart:'<rect x="10" y="34" width="12" height="20" rx="3" fill="#4c8df6" '+INK+'/>'+
+        '<rect x="26" y="24" width="12" height="30" rx="3" fill="#3cb878" '+INK+'/>'+
+        '<rect x="42" y="14" width="12" height="40" rx="3" fill="#f2b300" '+INK+'/>',
+  crown:'<path d="M12 46l4-26 16 12L44 18l4 28z" fill="#f2b300" '+INK+'/>'+
+        '<rect x="12" y="46" width="40" height="8" rx="3" fill="#ffd43b" '+INK+'/>',
   'eye-off':'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#edf2f6" '+INK+'/>'+
       '<circle cx="32" cy="32" r="7" fill="#c3d0dc" '+INK+'/>'+
       '<path d="M12 12l40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
@@ -1926,6 +2037,7 @@ var LABELS = {
   close:'close', speaker:'speaker', 'speaker-off':'speaker off', leaf:'calm leaf',
   path:'winding learning path', gear:'settings', retry:'try again', bulb:'hint', back:'back arrow', home:'home',
   eye:'eye', 'eye-off':'eye with a slash', shop:'shopping bag', mic:'microphone',
+  chart:'bar chart', crown:'crown',
   lion:'lion', elephant:'elephant', rabbit:'rabbit'
 };
 
@@ -2021,6 +2133,19 @@ I.mascot = function(mood, size, label, hatOverride){
 };
 CAL.mascot = I.mascot;
 
+/* Bunny number photo: crops the 5x2 sprite (assets/numbers/bunny-numbers1-10.jpeg)
+   so each number 1-10 shows its matching bunny illustration. */
+function escAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+I.numPhoto = function(n, cls, label){
+  n = Math.max(1, Math.min(10, n|0));
+  var col = ((n - 1) % 5) * 25;
+  var row = Math.floor((n - 1) / 5) * 100;
+  return '<span class="'+escAttr(cls||'numphoto')+'" role="img" aria-label="'+escAttr(label||String(n))+'"'
+    + ' style="background-image:url(\'assets/numbers/bunny-numbers1-10.jpeg\');'
+    + 'background-position:'+col+'% '+row+'%"></span>';
+};
+CAL.numPhoto = I.numPhoto;
+
 })(window.CAL);
 
 </script>
@@ -2044,7 +2169,9 @@ var D = CAL.D;
 
 /* Mutable shared objects (never reassigned, only mutated) */
 CAL.ui    = { sound:true, calm:false, lang:0, profile:0, unlockAll:false, voice:'', showTr:true, speed:0, topic:D.TOPIC_DEFAULT };
-CAL.state = { stars:0, daysPlayed:0, lastDay:'', lessons:{}, earned:0, shop:{owned:{}, theme:'classic', hat:'none'} };
+CAL.state = { stars:0, daysPlayed:0, lastDay:'', lessons:{}, earned:0, shop:{owned:{}, theme:'classic', hat:'none'},
+              stats:{answers:0, correct:0, wrong:0, plays:0, perfect:0},
+              activity:{}, streak:{cur:0, best:0, last:''} };
 CAL.vars  = { app:null, tab:'learn', resetArmed:false };
 
 var h = CAL.h = {};
@@ -2150,11 +2277,29 @@ h.savePrefs = function(){
 };
 
 function blankLessons(){ var o={}; D.ORDER.forEach(function(id){ o[id]={stars:0,plays:0}; }); return o; }
+function blankStats(){ return {answers:0, correct:0, wrong:0, plays:0, perfect:0}; }
+function num0(v){ return (typeof v === 'number' && isFinite(v) && v >= 0) ? Math.floor(v) : 0; }
+function dayBefore(iso){
+  try { return new Date(new Date(iso + 'T00:00:00Z').getTime() - 86400000).toISOString().slice(0,10); }
+  catch(e){ return ''; }
+}
+/* today's activity bucket {s:tars, p:lays, c:orrect, w:rong} — created on demand */
+function actToday(){
+  var t = h.today(), a = CAL.state.activity[t];
+  if (!a) a = CAL.state.activity[t] = {s:0, p:0, c:0, w:0};
+  return a;
+}
+/* the log only ever keeps the last 60 days — plenty for the week chart */
+function pruneActivity(){
+  var keys = Object.keys(CAL.state.activity).sort();
+  while (keys.length > 60){ delete CAL.state.activity[keys.shift()]; }
+}
 
 h.loadState = function(){
   var st = CAL.state;
   st.stars = 0; st.daysPlayed = 0; st.lastDay = ''; st.lessons = blankLessons();
   st.earned = 0; st.shop = {owned:{}, theme:'classic', hat:'none'};
+  st.stats = blankStats(); st.activity = {}; st.streak = {cur:0, best:0, last:''};
   try {
     var raw = localStorage.getItem(h.storeKey());
     if (raw){
@@ -2190,19 +2335,73 @@ h.loadState = function(){
             });
           }
         }
+        /* progress statistics (added later than the original save shape —
+           every field is optional and validated, old saves just start at 0) */
+        if (s.stats && typeof s.stats === 'object'){
+          for (var sk in st.stats) if (st.stats.hasOwnProperty(sk)) st.stats[sk] = num0(s.stats[sk]);
+        }
+        if (s.activity && typeof s.activity === 'object'){
+          for (var day in s.activity){
+            var a = s.activity[day];
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !a || typeof a !== 'object') continue;
+            st.activity[day] = { s:num0(a.s), p:num0(a.p), c:num0(a.c), w:num0(a.w) };
+          }
+          pruneActivity();
+        }
+        if (s.streak && typeof s.streak === 'object'){
+          st.streak.cur  = num0(s.streak.cur);
+          st.streak.best = num0(s.streak.best);
+          if (typeof s.streak.last === 'string') st.streak.last = s.streak.last;
+        }
       }
     }
   } catch(e){ /* storage unavailable: run in memory */ }
 
-  /* days played: counts calendar days touched, never resets, never scolds */
+  /* days played: counts calendar days touched, never resets, never scolds.
+     The streak counts consecutive days touched — gentle by design: opening
+     the app keeps it alive, a missed day simply starts a new streak, and the
+     best streak is kept forever as a proud record. */
   var today = h.today();
-  if (st.lastDay !== today){ st.lastDay = today; st.daysPlayed += 1; h.saveState(); }
+  if (st.lastDay !== today){
+    st.streak.cur = (st.streak.last === dayBefore(today)) ? st.streak.cur + 1 : 1;
+    st.streak.last = today;
+    if (st.streak.cur > st.streak.best) st.streak.best = st.streak.cur;
+    st.lastDay = today; st.daysPlayed += 1; h.saveState();
+  }
 };
 h.saveState = function(){
   try { localStorage.setItem(h.storeKey(), JSON.stringify(CAL.state)); }
   catch(e){ /* ignore */ }
 };
-h.addStars = function(n){ CAL.state.stars += n; CAL.state.earned += n; h.saveState(); if (CAL.shell) CAL.shell.updateBar(); };
+h.addStars = function(n){
+  CAL.state.stars += n; CAL.state.earned += n;
+  actToday().s += n;                                   /* feeds the week chart */
+  h.saveState(); if (CAL.shell) CAL.shell.updateBar();
+};
+/* ---------- progress statistics tracking (Progress tab reads these) ---------- */
+h.trackAnswer = function(correct){
+  var s = CAL.state.stats, a = actToday();
+  s.answers++;
+  if (correct){ s.correct++; a.c++; } else { s.wrong++; a.w++; }
+  h.saveState();
+};
+h.trackLessonDone = function(perfect){
+  var s = CAL.state.stats, a = actToday();
+  s.plays++; a.p++;
+  if (perfect) s.perfect++;
+  pruneActivity();
+  h.saveState();
+};
+/* the last n day-keys (same UTC calendar h.today() uses), oldest first */
+h.lastNDays = function(n){
+  var out = [];
+  try {
+    var now = new Date();
+    var base = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    for (var i = n - 1; i >= 0; i--) out.push(new Date(base - i * 86400000).toISOString().slice(0,10));
+  } catch(e){ for (var k = 0; k < n; k++) out.push(''); }
+  return out;
+};
 h.lessonDone = function(id){ return CAL.state.lessons[id] && CAL.state.lessons[id].plays > 0; };
 h.unitOf = function(id){
   var u = null;
@@ -2587,13 +2786,16 @@ var TABS = [
   {id:'learn',    ico:'book',  lbl:function(){ return h.t('tabLearn'); }},
   {id:'quiz',     ico:'path',  lbl:function(){ return h.t('tabQuiz'); }},
   {id:'stickers', ico:'star',  lbl:function(){ return h.t('tabStickers'); }},
+  {id:'progress', ico:'chart', lbl:function(){ return h.t('tabProgress'); },
+                                 short:function(){ return h.t('tabProgressShort'); }},
   {id:'store',    ico:'shop',  lbl:function(){ return h.t('tabStore'); }},
   {id:'settings', ico:'gear',  lbl:function(){ return h.t('tabSettings'); }}
 ];
 function tabHtml(t, mobile){
+  var label = (mobile && t.short) ? t.short() : t.lbl();   /* short labels keep 6 tabs tidy on phones */
   return '<button class="tab" type="button" data-tab="'+t.id+'"'+
          (CAL.vars.tab===t.id?' aria-current="page"':'')+'>'+
-         CAL.ico(t.ico, mobile?26:24, true)+'<span>'+h.esc(t.lbl())+'</span></button>';
+         CAL.ico(t.ico, mobile?26:24, true)+'<span>'+h.esc(label)+'</span></button>';
 }
 shell.renderNav = function(){
   var tb = h.$('tabbar'), sb = h.$('sidebar');
@@ -2612,6 +2814,7 @@ shell.go = function(tab){
   CAL.vars.tab = tab;
   var fn = tab==='quiz'     ? (CAL.path && CAL.path.render)
         :  tab==='stickers' ? (CAL.rewards && CAL.rewards.render)
+        :  tab==='progress' ? (CAL.progress && CAL.progress.render)
         :  tab==='store'    ? (CAL.store && CAL.store.render)
         :  tab==='settings' ? (CAL.settings && CAL.settings.render)
         :  (CAL.learn && CAL.learn.render);
@@ -3045,6 +3248,7 @@ function onCheck(){
 }
 function grade(correct){
   var item = run.current, si = item.si;
+  h.trackAnswer(correct);                              /* lifetime + daily stats */
   run.attempts[si] = (run.attempts[si] || 0) + 1;
   if (correct){
     var pts = run.attempts[si] === 1 ? 2 : 1;
@@ -3163,6 +3367,7 @@ function celebrate(){
   rec.plays += 1;
   CAL.state.lessons[id] = rec;
   h.saveState();
+  h.trackLessonDone(st === 3);   /* a 3-star finish counts as a perfect lesson */
 
   var nm = h.lessonName(id);
   var isNew = rec.plays === 1;
@@ -3248,7 +3453,12 @@ function promptText(ex){
 }
 function displayHtml(d){
   if (!d) return '';
-  if (d.kind === 'num')  return '<div class="pl-disp"><span class="numbig">'+d.n+'<span class="sup">'+D.oSuffix(d.n)+'</span></span></div>';
+  if (d.kind === 'num') {
+    if (d.n >= 1 && d.n <= 10 && CAL.numPhoto) {
+      return '<div class="pl-disp">'+CAL.numPhoto(d.n, 'numphoto quiz-num', D.oForm(d.n))+'</div>';
+    }
+    return '<div class="pl-disp"><span class="numbig">'+d.n+'<span class="sup">'+D.oSuffix(d.n)+'</span></span></div>';
+  }
   if (d.kind === 'icon') return '<div class="pl-disp">'+CAL.ico(d.icon, 96)+'</div>';
   if (d.kind === 'text') return '<div class="pl-disp"><span class="numbig" style="font-size:2rem">'+h.esc(d.text)+'</span></div>';
   return '';
@@ -3899,6 +4109,11 @@ settings.render = function(){
     CAL.state.stars = 0; CAL.state.earned = 0;
     CAL.state.lessons = (function(){ var o={}; D.ORDER.forEach(function(id){ o[id]={stars:0,plays:0}; }); return o; })();
     CAL.state.shop = {owned:{}, theme:'classic', hat:'none'};
+    CAL.state.stats = {answers:0, correct:0, wrong:0, plays:0, perfect:0};
+    CAL.state.activity = {};
+    /* days played stays (we never punish or erase history) — and since the
+       child is here today, today's streak stays alive with it */
+    CAL.state.streak = {cur:1, best:1, last:h.today()};
     CAL.store.apply();
     /* days played stays: we never punish or erase history */
     try { localStorage.removeItem(h.storeKey()); } catch(e){}
@@ -4054,15 +4269,18 @@ learn.renderCard = function(autoSpeak){
       + '<span class="ct">'+h.esc(CAL.ui.showTr ? h.t('trOn') : h.t('trOff'))+'</span></button>'
     : '';
   var isNum = typeof c.pic === 'string' && /^\d/.test(c.pic);
+  var isBunnyNum = isNum && c.n >= 1 && c.n <= 10;   /* 1-10 use the bunny photo sheet */
   /* every card gets its own colour + its own picture: the whole card is
      tinted its pastel (no more white cards), its band wears the deeper shade;
      numbers live in a shape, days/months/rules sit on a coloured disc */
   var colorIdx = (view.card + (t.coff||0)) % D.PASTELS.length;
   var color = D.PASTELS[colorIdx];
   var deep  = D.PASTEL_DEEP[colorIdx];
-  var picHtml = isNum
-    ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 164, color)+'</span>'
-    : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 120)+'</span>';
+  var picHtml = isBunnyNum
+    ? CAL.numPhoto(c.n, 'cardpic numphoto', D.oForm(c.n))
+    : isNum
+      ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 164, color)+'</span>'
+      : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 120)+'</span>';
 
   var endBtns = last
     ? '<button class="btn" id="againBtn" type="button">'+CAL.ico('retry',22,true)+' '+h.esc(h.t('learnAgain'))+'</button>'
@@ -4352,6 +4570,156 @@ document.addEventListener('click', function(e){
 });
 
 })(window.CAL);
+</script>
+<script>
+/* js/14-progress.js */
+/* 14-progress.js — Progress tab: the child's own statistics, always kind.
+    Lifetime counters, a 7-day star chart, chapter progress bars and
+    milestone badges. Read-only; numbers only ever grow (except the Settings
+    reset). Empty states encourage, never scold — same rules as everywhere. */
+(function(CAL){
+'use strict';
+var D = CAL.D, h = CAL.h, shell = CAL.shell;
+var progress = CAL.progress = {};
+
+function pct(n, d){ return d ? Math.round(n / d * 100) : 0; }
+
+function statCard(tint, icon, value, label, sub){
+  return '<div class="statcard'+(tint ? ' '+tint : '')+'" role="listitem">'
+    + '<span class="sic" aria-hidden="true">'+CAL.ico(icon,28,true)+'</span>'
+    + '<span class="sv">'+h.esc(value)+'</span>'
+    + '<span class="sl">'+h.esc(label)+'</span>'
+    + (sub ? '<span class="sl sub">'+h.esc(sub)+'</span>' : '')
+    + '</div>';
+}
+
+/* ---------- the last 7 days, as a friendly star bar chart ---------- */
+function weekPanel(){
+  var keys = h.lastNDays(7);
+  var today = h.today();
+  var max = 1, totalS = 0, totalP = 0;
+  var days = keys.map(function(k){
+    var a = CAL.state.activity[k] || {s:0, p:0, c:0, w:0};
+    totalS += a.s; totalP += a.p;
+    if (a.s > max) max = a.s;
+    var di = 0;
+    try { di = new Date(k + 'T00:00:00Z').getUTCDay(); } catch(e){}
+    return { k:k, s:a.s, min:D.DAY_MIN[CAL.ui.lang][di] || '' };
+  });
+  var cols = days.map(function(d){
+    return '<div class="wcol'+(d.k === today ? ' today' : '')+'">'
+      + '<span class="wnum">'+(d.s || '')+'</span>'
+      + '<span class="wtrack"><span class="wbar'+(d.s ? '' : ' zero')+'" style="height:'+Math.max(pct(d.s, max), 5)+'%"></span></span>'
+      + '<span class="wday">'+h.esc(d.min)+'</span>'
+      + '</div>';
+  }).join('');
+  /* the chart is decoration — the summary line below it carries the meaning
+     for screen readers (and for everyone at a glance) */
+  return '<div class="panel">'
+    + '<h2>'+CAL.ico('chart',24,true)+' '+h.esc(h.t('weekTitle'))+'</h2>'
+    + '<div class="weekchart" aria-hidden="true">'+cols+'</div>'
+    + '<p class="note">'+CAL.ico('star',18,true)+' '
+    +   h.esc(h.tf('weekTotal',{a:totalS, b:totalP}))+'</p>'
+    + '</div>';
+}
+
+/* ---------- chapter progress bars for the current topic ---------- */
+function chaptersPanel(){
+  var rows = h.topicUnits().map(function(u){
+    var total = u.lessons.length;
+    var done = u.lessons.filter(h.lessonDone).length;
+    var stars = u.lessons.reduce(function(s, id){ return s + h.lessonStars(id); }, 0);
+    return '<div class="chaprow">'
+      + '<span class="cbub" aria-hidden="true">'+CAL.ico(u.ico,24,true)+'</span>'
+      + '<span class="cmain">'
+      +   '<span class="ctop"><span class="cnm">'+h.esc(u.nm[CAL.ui.lang])+'</span>'
+      +   '<span class="cnums">'+h.esc(h.tf('of',{a:done, b:total}))+'</span></span>'
+      +   '<span class="cbar" role="img" aria-label="'+h.esc(h.tf('of',{a:done, b:total}))+'">'
+      +     '<span style="width:'+pct(done, total)+'%"></span></span>'
+      +   '<span class="cstars">'+CAL.ico('star',15,true)+' '+h.esc(h.tf('chapStars',{a:stars, b:total*3}))+'</span>'
+      + '</span></div>';
+  }).join('');
+  return '<div class="panel">'
+    + '<h2>'+CAL.ico('path',24,true)+' '+h.esc(h.t('chaptersTitle'))+'</h2>'
+    + rows
+    + '</div>';
+}
+
+/* ---------- milestone badges: little goals, never a failure ---------- */
+var MILES = [
+  { ico:'check-badge', k:'msFirstLesson', test:function(s,x){ return x.done >= 1; } },
+  { ico:'retry',  k:'msPlays10',  test:function(s,x){ return s.stats.plays >= 10; },
+                                   prog:function(s){ return Math.min(s.stats.plays,10)+'/10'; } },
+  { ico:'star',   k:'msStars50',  test:function(s,x){ return s.earned >= 50; },
+                                   prog:function(s){ return Math.min(s.earned,50)+'/50'; } },
+  { ico:'star',   k:'msStars100', test:function(s,x){ return s.earned >= 100; },
+                                   prog:function(s){ return Math.min(s.earned,100)+'/100'; } },
+  { ico:'gift',   k:'msFirstGold', test:function(s,x){ return x.gold >= 1; } },
+  { ico:'bulb',   k:'msPerfect',  test:function(s,x){ return s.stats.perfect >= 1; } },
+  { ico:'fire',   k:'msStreak3',  test:function(s,x){ return s.streak.best >= 3; },
+                                   prog:function(s){ return Math.min(s.streak.best,3)+'/3'; } },
+  { ico:'fire',   k:'msStreak7',  test:function(s,x){ return s.streak.best >= 7; },
+                                   prog:function(s){ return Math.min(s.streak.best,7)+'/7'; } },
+  { ico:'crown',  k:'msChampion', test:function(s,x){ return x.total > 0 && x.done >= x.total; },
+                                   prog:function(s,x){ return x.done+'/'+x.total; } }
+];
+function badgesPanel(x){
+  var s = CAL.state;
+  return MILES.map(function(m){
+    var won = m.test(s, x);
+    var sub = won ? CAL.ico('check',15,true)+' '+h.esc(h.t('badgeDone'))
+                  : h.esc(m.prog ? m.prog(s, x) : h.t('badgeTodo'));
+    var aria = h.t(m.k) + ' — ' + (won ? h.t('badgeDone') : (m.prog ? m.prog(s, x) : h.t('badgeTodo')));
+    return '<div class="badge'+(won ? ' won' : ' todo')+'" role="img" aria-label="'+h.esc(aria)+'">'
+      + '<span class="bic" aria-hidden="true">'+CAL.ico(m.ico,32,true)+'</span>'
+      + '<span class="bnm">'+h.esc(h.t(m.k))+'</span>'
+      + '<span class="bsub">'+sub+'</span>'
+      + '</div>';
+  }).join('');
+}
+
+/* ---------- screen ---------- */
+progress.render = function(){
+  shell.updateBar();
+  var s = CAL.state;
+  var done = h.doneCount(), total = D.ORDER.length;
+  var gold = D.ORDER.filter(h.isGold).length;
+  var answers = s.stats.correct + s.stats.wrong;
+  var hasAny = answers > 0 || s.earned > 0;
+  var x = { done:done, total:total, gold:gold };
+
+  var cards =
+      statCard('gold',  'star',        s.earned,        h.t('statStars'))
+    + statCard('blue',  'calendar',    s.daysPlayed,    h.t('statDays'))
+    + statCard('orange','fire',        s.streak.cur,    h.t('statStreak'), h.tf('statBest',{a:s.streak.best}))
+    + statCard('green', 'check-badge', done+' / '+total, h.t('statLessons'))
+    + statCard('gold',  'gift',        gold+' / '+total, h.t('statGold'))
+    + statCard('green', 'check',       answers ? pct(s.stats.correct, answers)+'%' : '—',
+                 h.t('statAccuracy'),  answers ? h.tf('statAccSub',{a:s.stats.correct, b:answers}) : '')
+    + statCard('blue',  'bulb',        s.stats.perfect, h.t('statPerfect'))
+    + statCard('',      'retry',       s.stats.plays,   h.t('statPlays'));
+
+  h.$('app').innerHTML =
+      '<section class="screen">'
+    + '<div class="home-head"><div class="txt">'
+    +   '<h1 id="pageTitle" tabindex="-1">'+CAL.ico('chart',30,true)+' '+h.esc(h.t('tabProgress'))+'</h1>'
+    +   '<p class="tagline">'+h.esc(h.t('progressIntro'))+'</p></div>'
+    +   CAL.mascot('streak', 152, 'Cali')
+    + '</div>'
+    + (hasAny ? '' :
+        '<div class="progress-note">'+CAL.ico('leaf',22,true)+' '+h.esc(h.t('statsEmpty'))+'</div>')
+    + '<div class="statgrid" role="list" aria-label="'+h.esc(h.t('tabProgress'))+'">'+cards+'</div>'
+    + weekPanel()
+    + chaptersPanel()
+    + '<div class="panel">'
+    +   '<h2>'+CAL.ico('crown',24,true)+' '+h.esc(h.t('badgesTitle'))+'</h2>'
+    +   '<p class="note">'+h.esc(h.t('badgesNote'))+'</p>'
+    +   '<div class="badgegrid">'+badgesPanel(x)+'</div>'
+    + '</div>'
+    + '</section>';
+};
+})(window.CAL);
+
 </script>
 <script>
 /* js/99-app.js */

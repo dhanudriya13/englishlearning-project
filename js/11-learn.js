@@ -66,15 +66,18 @@ learn.renderCard = function(autoSpeak){
       + '<span class="ct">'+h.esc(CAL.ui.showTr ? h.t('trOn') : h.t('trOff'))+'</span></button>'
     : '';
   var isNum = typeof c.pic === 'string' && /^\d/.test(c.pic);
+  var isBunnyNum = isNum && c.n >= 1 && c.n <= 10;   /* 1-10 use the bunny photo sheet */
   /* every card gets its own colour + its own picture: the whole card is
      tinted its pastel (no more white cards), its band wears the deeper shade;
      numbers live in a shape, days/months/rules sit on a coloured disc */
   var colorIdx = (view.card + (t.coff||0)) % D.PASTELS.length;
   var color = D.PASTELS[colorIdx];
   var deep  = D.PASTEL_DEEP[colorIdx];
-  var picHtml = isNum
-    ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 164, color)+'</span>'
-    : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 120)+'</span>';
+  var picHtml = isBunnyNum
+    ? CAL.numPhoto(c.n, 'cardpic numphoto', D.oForm(c.n))
+    : isNum
+      ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 164, color)+'</span>'
+      : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 120)+'</span>';
 
   var endBtns = last
     ? '<button class="btn" id="againBtn" type="button">'+CAL.ico('retry',22,true)+' '+h.esc(h.t('learnAgain'))+'</button>'

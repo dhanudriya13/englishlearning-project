@@ -154,6 +154,7 @@ function onCheck(){
 }
 function grade(correct){
   var item = run.current, si = item.si;
+  h.trackAnswer(correct);                              /* lifetime + daily stats */
   run.attempts[si] = (run.attempts[si] || 0) + 1;
   if (correct){
     var pts = run.attempts[si] === 1 ? 2 : 1;
@@ -272,6 +273,7 @@ function celebrate(){
   rec.plays += 1;
   CAL.state.lessons[id] = rec;
   h.saveState();
+  h.trackLessonDone(st === 3);   /* a 3-star finish counts as a perfect lesson */
 
   var nm = h.lessonName(id);
   var isNew = rec.plays === 1;

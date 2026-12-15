@@ -32,13 +32,16 @@ var TABS = [
   {id:'learn',    ico:'book',  lbl:function(){ return h.t('tabLearn'); }},
   {id:'quiz',     ico:'path',  lbl:function(){ return h.t('tabQuiz'); }},
   {id:'stickers', ico:'star',  lbl:function(){ return h.t('tabStickers'); }},
+  {id:'progress', ico:'chart', lbl:function(){ return h.t('tabProgress'); },
+                                 short:function(){ return h.t('tabProgressShort'); }},
   {id:'store',    ico:'shop',  lbl:function(){ return h.t('tabStore'); }},
   {id:'settings', ico:'gear',  lbl:function(){ return h.t('tabSettings'); }}
 ];
 function tabHtml(t, mobile){
+  var label = (mobile && t.short) ? t.short() : t.lbl();   /* short labels keep 6 tabs tidy on phones */
   return '<button class="tab" type="button" data-tab="'+t.id+'"'+
          (CAL.vars.tab===t.id?' aria-current="page"':'')+'>'+
-         CAL.ico(t.ico, mobile?26:24, true)+'<span>'+h.esc(t.lbl())+'</span></button>';
+         CAL.ico(t.ico, mobile?26:24, true)+'<span>'+h.esc(label)+'</span></button>';
 }
 shell.renderNav = function(){
   var tb = h.$('tabbar'), sb = h.$('sidebar');
@@ -57,6 +60,7 @@ shell.go = function(tab){
   CAL.vars.tab = tab;
   var fn = tab==='quiz'     ? (CAL.path && CAL.path.render)
         :  tab==='stickers' ? (CAL.rewards && CAL.rewards.render)
+        :  tab==='progress' ? (CAL.progress && CAL.progress.render)
         :  tab==='store'    ? (CAL.store && CAL.store.render)
         :  tab==='settings' ? (CAL.settings && CAL.settings.render)
         :  (CAL.learn && CAL.learn.render);
