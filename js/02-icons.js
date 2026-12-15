@@ -82,6 +82,17 @@ var ICONS = {
            '<g fill="#4dabf7"><circle cx="20" cy="34" r="3"/><circle cx="32" cy="34" r="3"/><circle cx="44" cy="34" r="3"/><circle cx="20" cy="46" r="3"/><circle cx="32" cy="46" r="3"/></g>'+
            '<circle cx="44" cy="46" r="4.5" fill="#ff9f43"/>',
 
+  /* colors (Colors topic): one vivid ball per colour + a 4-dot topic mark.
+     Each colour cue is always paired with its word in the UI, never alone. */
+  red:'<circle cx="32" cy="32" r="22" fill="#e03131" '+INK+'/>',
+  blue:'<circle cx="32" cy="32" r="22" fill="#1c7ed6" '+INK+'/>',
+  yellow:'<circle cx="32" cy="32" r="22" fill="#fcc419" '+INK+'/>',
+  green:'<circle cx="32" cy="32" r="22" fill="#37b24c" '+INK+'/>',
+  colors:'<circle cx="20" cy="20" r="11" fill="#e03131" '+INK+'/>'+
+         '<circle cx="44" cy="20" r="11" fill="#1c7ed6" '+INK+'/>'+
+         '<circle cx="20" cy="44" r="11" fill="#fcc419" '+INK+'/>'+
+         '<circle cx="44" cy="44" r="11" fill="#37b24c" '+INK+'/>',
+
   /* lessons, tabs & UI */
   badge1:'<rect x="6" y="16" width="52" height="32" rx="8" fill="#a5d8ff" '+INK+'/>'+
          '<text x="32" y="39" font-size="19" text-anchor="middle" fill="#243b53" stroke="none" font-family="Fredoka,sans-serif" font-weight="700">1-10</text>',
@@ -180,6 +191,7 @@ var LABELS = {
   sun2:'big sun', melon:'watermelon slice', kite:'kite', book:'open book', pumpkin:'pumpkin',
   turkey:'turkey', gift:'gift box', calendar:'calendar', flower:'flower',
   badge1:'numbers one to ten', badge2:'numbers eleven to twenty', badge3:'numbers twenty-one to thirty-one',
+  red:'red', blue:'blue', yellow:'yellow', green:'green', colors:'four colours',
   lock:'closed lock', 'lock-open':'open lock', cake:'birthday cake',
   balloon:'balloon', tap:'calendar with pointer', onin:'box with heart inside and star on top',
   star:'star', 'star-soft':'empty star', check:'check mark',

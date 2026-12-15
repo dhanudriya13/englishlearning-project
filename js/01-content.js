@@ -208,7 +208,8 @@ D.UNITS = [
   {id:'mon',  hue:'h-green',  nm:['Months','Bulan'],                 ico:'flower', lessons:['mon1','mon2']},
   {id:'pre',  hue:'h-orange', nm:['In and On','In dan On'],          ico:'onin',   lessons:['pre']},
   {id:'party',hue:'h-blue',   nm:["Mala's Party",'Pesta Mala'],      ico:'cake',   lessons:['story','thank']},
-  {id:'bd',   hue:'h-gold',   nm:['My Birthday','Ulang Tahunku'],    ico:'gift',   lessons:['bday']}
+  {id:'bd',   hue:'h-gold',   nm:['My Birthday','Ulang Tahunku'],    ico:'gift',   lessons:['bday']},
+  {id:'colors',hue:'h-gold',  nm:['Colors','Warna'],                 ico:'colors', lessons:['colors1']}
 ];
 
 D.LESSONS = {
@@ -335,7 +336,35 @@ D.LESSONS = {
 
   /* --- My Birthday: the birthday-maker activity --- */
   bday:{ unit:'bd', hue:'h-gold', ico:'gift', nm:['My Birthday','Ulang Tahunku'],
-    steps:[ {type:'activity', act:'birthday'} ]}
+    steps:[ {type:'activity', act:'birthday'} ]},
+
+  /* --- Colors: 4 basic colours (Red, Blue, Yellow, Green) — see colors.pdf.
+         Concrete colour balls + words, matching the module's "kartu warna". --- */
+  colors1:{ unit:'colors', hue:'h-gold', ico:'colors', nm:['Four Colors','Empat Warna'],
+    steps:[
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'red'}},
+        say:'Which one is red?',
+        options:[{text:'Red', ok:true, icon:'red'},{text:'Blue', icon:'blue'},{text:'Green', icon:'green'}],
+        hint:{k:'hintDay', v:{i:'Merah', a:'red'}} },
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'blue'}},
+        say:'Which one is blue?',
+        options:[{text:'Yellow', icon:'yellow'},{text:'Blue', ok:true, icon:'blue'},{text:'Red', icon:'red'}],
+        hint:{k:'hintDay', v:{i:'Biru', a:'blue'}} },
+      { type:'listen',
+        prompt:{k:'whichOne', v:{a:'yellow'}},
+        say:'Listen. Which one is yellow?',
+        options:[{text:'Yellow', ok:true, icon:'yellow'},{text:'Green', icon:'green'},{text:'Blue', icon:'blue'}],
+        hint:{k:'hintDay', v:{i:'Kuning', a:'yellow'}} },
+      match([['Red','Merah'],['Blue','Biru'],['Yellow','Kuning'],['Green','Hijau']], 'hintMatch'),
+      sayStep({kind:'icon', icon:'green'}, 'Green'),
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'green'}},
+        say:'Which one is green?',
+        options:[{text:'Red', icon:'red'},{text:'Yellow', icon:'yellow'},{text:'Green', ok:true, icon:'green'}],
+        hint:{k:'hintDay', v:{i:'Hijau', a:'green'}} }
+    ]}
 };
 
 D.ordinalCards = function(from,to){
@@ -368,7 +397,14 @@ D.CARD_TOPICS = [
      {pic:'calendar', big:'in', sub:'in + month', sent:'My birthday is in June.', say:'in. My birthday is in June.'},
      {pic:'balloon',  big:'on', sub:'on + day',   sent:'The party is on Monday.', say:'on. The party is on Monday.'},
      {pic:'cake',     big:'on', sub:'on + date',  sent:'My birthday is on 3rd June.', say:'on. My birthday is on the third of June.'}
-   ]}
+   ]},
+  {id:'colors', ico:'colors', hue:'h-gold', coff:4, nm:['Colors','Warna'], quiz:'colors1',
+    cards:[
+      {pic:'red',    big:'Red',    sub:'Bahasa: Merah',  sent:'The apple is red.',     say:'Red. The apple is red.'},
+      {pic:'blue',   big:'Blue',   sub:'Bahasa: Biru',   sent:'The sky is blue.',      say:'Blue. The sky is blue.'},
+      {pic:'yellow', big:'Yellow', sub:'Bahasa: Kuning', sent:'The banana is yellow.', say:'Yellow. The banana is yellow.'},
+      {pic:'green',  big:'Green',  sub:'Bahasa: Hijau',  sent:'The leaf is green.',    say:'Green. The leaf is green.'}
+    ]}
 ];
 
 /* flat path order = unlock order */
@@ -387,6 +423,11 @@ D.TOPICS = [
     dsc:['Days, months and birthdays','Hari, bulan, dan ulang tahun'],
     units:['ord','days','mon','pre','party','bd'],
     cards:['ord1','ord2','ord3','days','mon','pre'] },
+  { id:'colors', hue:'h-gold',  ico:'colors', coff:4,
+    nm:['Colors','Warna'],
+    dsc:['Red, blue, yellow and green','Merah, biru, kuning, dan hijau'],
+    units:['colors'],
+    cards:['colors'] },
   { id:'animals', hue:'h-green',  ico:'lion', coff:1,
     nm:['Animals','Hewan'],
     dsc:['Animal names and sounds','Nama dan suara hewan'],

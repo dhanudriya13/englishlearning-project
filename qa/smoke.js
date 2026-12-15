@@ -92,7 +92,7 @@ async function run(){
     await page0.evaluate(() => CAL.topics.render());
     ok(await page0.evaluate(() => document.body.classList.contains('picking')), 'body.picking set while picking');
     ok(await page0.evaluate(() => getComputedStyle(document.getElementById('tabbar')).display === 'none'), 'tab bar hidden on picker');
-    ok(await page0.locator('.ttile').count() === 4, 'four topic tiles on picker');
+    ok(await page0.locator('.ttile').count() === 5, 'five topic tiles on picker');
     ok(await page0.locator('.ttile.soon').count() === 3, 'three coming-soon tiles');
     ok((await page0.locator('.ttile.soon').count()) >= 0 && await page0.locator('.soon-pill').count() === 3,
        'coming-soon tiles carry a visible pill');
@@ -109,12 +109,28 @@ async function run(){
 
     await page0.click('#pickChip');
     ok(await page0.evaluate(() => document.body.classList.contains('picking')), 'Topics chip returns to picker');
-    ok(await page0.locator('.ttile').count() === 4, 'picker visible after Topics chip');
+    ok(await page0.locator('.ttile').count() === 5, 'picker visible after Topics chip');
 
     const saved = await page0.evaluate(() => {
       try { return JSON.parse(localStorage.getItem('cal_prefs')).topic; } catch(e){ return null; }
     });
     ok(saved === 'calendar', 'saved topic is "calendar" in cal_prefs (' + saved + ')');
+
+    /* Colors topic (from colors.pdf): real topic with 4 learn cards + 1 quiz */
+    await page0.click('[data-topic="colors"].ttile');
+    await page0.waitForSelector('.ltile');
+    ok(await page0.locator('.ltile').count() === 1, 'Colors topic lists its learn set');
+    await page0.click('.ltile');
+    await page0.waitForSelector('.card .word');
+    ok(await page0.evaluate(() => document.querySelector('.card .word').textContent) === 'Red',
+       'first Colors card is Red');
+    ok(await page0.evaluate(() => /of 4/.test(document.getElementById('pageTitle').textContent)),
+       'Colors card set has 4 cards');
+    await page0.click('#topicsBtn');            /* Home -> Colors learn list */
+    await page0.waitForSelector('.ltile');
+    await page0.click('#tabbar .tab:nth-child(2)');   /* Quiz */
+    await page0.waitForSelector('.node');
+    ok(await page0.locator('.node').count() === 1, 'Colors quiz shows its single lesson');
     await ctx0.close();
   }
 
