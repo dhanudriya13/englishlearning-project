@@ -1140,7 +1140,10 @@ D.UNITS = [
   {id:'pre',  hue:'h-orange', nm:['In and On','In dan On'],          ico:'onin',   lessons:['pre']},
   {id:'party',hue:'h-blue',   nm:["Mala's Party",'Pesta Mala'],      ico:'cake',   lessons:['story','thank']},
   {id:'bd',   hue:'h-gold',   nm:['My Birthday','Ulang Tahunku'],    ico:'gift',   lessons:['bday']},
-  {id:'colors',hue:'h-gold',  nm:['Colors','Warna'],                 ico:'colors', lessons:['colors1']}
+  {id:'colors',hue:'h-gold',  nm:['Colors','Warna'],                 ico:'colors', lessons:['colors1']},
+  {id:'fam',  hue:'h-gold',   nm:['My Family','Keluargaku'], ico:'heart',   lessons:['fam1']},
+  {id:'hob',  hue:'h-blue',   nm:['Hobbies','Hobi'],          ico:'hobbies', lessons:['hob1']},
+  {id:'veg',  hue:'h-green',  nm:['Vegetables','Sayuran'],    ico:'carrot',  lessons:['veg1']}
 ];
 
 D.LESSONS = {
@@ -1295,6 +1298,91 @@ D.LESSONS = {
         say:'Which one is green?',
         options:[{text:'Red', icon:'red'},{text:'Yellow', icon:'yellow'},{text:'Green', ok:true, icon:'green'}],
         hint:{k:'hintDay', v:{i:'Hijau', a:'green'}} }
+    ]},
+
+  /* --- Family: 4 core family members (Father, Mother, Brother, Sister) —
+         see family.pdf. Faces + words, matching the module's finger-family
+         flashcards ("kartu tokoh keluarga"). --- */
+  fam1:{ unit:'fam', hue:'h-gold', ico:'heart', nm:['My Family','Keluargaku'],
+    steps:[
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'father'}},
+        say:'Which one is father?',
+        options:[{text:'Father', ok:true, icon:'father'},{text:'Mother', icon:'mother'},{text:'Brother', icon:'brother'}],
+        hint:{k:'hintDay', v:{i:'Ayah', a:'father'}} },
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'mother'}},
+        say:'Which one is mother?',
+        options:[{text:'Sister', icon:'sister'},{text:'Mother', ok:true, icon:'mother'},{text:'Brother', icon:'brother'}],
+        hint:{k:'hintDay', v:{i:'Ibu', a:'mother'}} },
+      { type:'listen',
+        prompt:{k:'whichOne', v:{a:'brother'}},
+        say:'Listen. Which one is brother?',
+        options:[{text:'Brother', ok:true, icon:'brother'},{text:'Sister', icon:'sister'},{text:'Father', icon:'father'}],
+        hint:{k:'hintDay', v:{i:'Saudara laki-laki', a:'brother'}} },
+      match([['Father','Ayah'],['Mother','Ibu'],['Brother','Saudara laki-laki'],['Sister','Saudara perempuan']], 'hintMatch'),
+      sayStep({kind:'icon', icon:'sister'}, 'Sister'),
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'sister'}},
+        say:'Which one is sister?',
+        options:[{text:'Mother', icon:'mother'},{text:'Brother', icon:'brother'},{text:'Sister', ok:true, icon:'sister'}],
+        hint:{k:'hintDay', v:{i:'Saudara perempuan', a:'sister'}} }
+    ]},
+
+  /* --- Hobbies: 4 favourite activities (Reading, Singing, Drawing,
+         Swimming) — see hobbies.pdf. Object + word, like the TPR props. --- */
+  hob1:{ unit:'hob', hue:'h-blue', ico:'hobbies', nm:['My Hobbies','Hobiku'],
+    steps:[
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'reading'}},
+        say:'Which one is reading?',
+        options:[{text:'Reading', ok:true, icon:'reading'},{text:'Drawing', icon:'drawing'},{text:'Swimming', icon:'swimming'}],
+        hint:{k:'hintDay', v:{i:'Membaca', a:'reading'}} },
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'singing'}},
+        say:'Which one is singing?',
+        options:[{text:'Swimming', icon:'swimming'},{text:'Singing', ok:true, icon:'singing'},{text:'Reading', icon:'reading'}],
+        hint:{k:'hintDay', v:{i:'Bernyanyi', a:'singing'}} },
+      { type:'listen',
+        prompt:{k:'whichOne', v:{a:'drawing'}},
+        say:'Listen. Which one is drawing?',
+        options:[{text:'Drawing', ok:true, icon:'drawing'},{text:'Reading', icon:'reading'},{text:'Singing', icon:'singing'}],
+        hint:{k:'hintDay', v:{i:'Menggambar', a:'drawing'}} },
+      match([['Reading','Membaca'],['Singing','Bernyanyi'],['Drawing','Menggambar'],['Swimming','Berenang']], 'hintMatch'),
+      sayStep({kind:'icon', icon:'swimming'}, 'Swimming'),
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'swimming'}},
+        say:'Which one is swimming?',
+        options:[{text:'Singing', icon:'singing'},{text:'Drawing', icon:'drawing'},{text:'Swimming', ok:true, icon:'swimming'}],
+        hint:{k:'hintDay', v:{i:'Berenang', a:'swimming'}} }
+    ]},
+
+  /* --- Vegetables: 4 vegetables (Carrot, Tomato, Corn, Cabbage) — see
+         vegetables.pdf. Produce + word, matching the module's market props. --- */
+  veg1:{ unit:'veg', hue:'h-green', ico:'carrot', nm:['Four Vegetables','Empat Sayuran'],
+    steps:[
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'carrot'}},
+        say:'Which one is carrot?',
+        options:[{text:'Carrot', ok:true, icon:'carrot'},{text:'Tomato', icon:'tomato'},{text:'Corn', icon:'corn'}],
+        hint:{k:'hintDay', v:{i:'Wortel', a:'carrot'}} },
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'tomato'}},
+        say:'Which one is tomato?',
+        options:[{text:'Cabbage', icon:'cabbage'},{text:'Tomato', ok:true, icon:'tomato'},{text:'Carrot', icon:'carrot'}],
+        hint:{k:'hintDay', v:{i:'Tomat', a:'tomato'}} },
+      { type:'listen',
+        prompt:{k:'whichOne', v:{a:'corn'}},
+        say:'Listen. Which one is corn?',
+        options:[{text:'Corn', ok:true, icon:'corn'},{text:'Cabbage', icon:'cabbage'},{text:'Carrot', icon:'carrot'}],
+        hint:{k:'hintDay', v:{i:'Jagung', a:'corn'}} },
+      match([['Carrot','Wortel'],['Tomato','Tomat'],['Corn','Jagung'],['Cabbage','Kubis']], 'hintMatch'),
+      sayStep({kind:'icon', icon:'cabbage'}, 'Cabbage'),
+      { type:'choice',
+        prompt:{k:'whichOne', v:{a:'cabbage'}},
+        say:'Which one is cabbage?',
+        options:[{text:'Carrot', icon:'carrot'},{text:'Corn', icon:'corn'},{text:'Cabbage', ok:true, icon:'cabbage'}],
+        hint:{k:'hintDay', v:{i:'Kubis', a:'cabbage'}} }
     ]}
 };
 
@@ -1335,6 +1423,27 @@ D.CARD_TOPICS = [
       {pic:'blue',   big:'Blue',   sub:'Bahasa: Biru',   sent:'The sky is blue.',      say:'Blue. The sky is blue.'},
       {pic:'yellow', big:'Yellow', sub:'Bahasa: Kuning', sent:'The banana is yellow.', say:'Yellow. The banana is yellow.'},
       {pic:'green',  big:'Green',  sub:'Bahasa: Hijau',  sent:'The leaf is green.',    say:'Green. The leaf is green.'}
+    ]},
+  {id:'fam', ico:'heart', hue:'h-gold', coff:2, nm:['My Family','Keluargaku'], quiz:'fam1',
+    cards:[
+      {pic:'father', big:'Father', sub:'Bahasa: Ayah',   sent:'This is my father.',   say:'Father. This is my father.'},
+      {pic:'mother', big:'Mother', sub:'Bahasa: Ibu',    sent:'This is my mother.',   say:'Mother. This is my mother.'},
+      {pic:'brother',big:'Brother',sub:'Bahasa: Saudara laki-laki',  sent:'This is my brother.', say:'Brother. This is my brother.'},
+      {pic:'sister', big:'Sister', sub:'Bahasa: Saudara perempuan',  sent:'This is my sister.',  say:'Sister. This is my sister.'}
+    ]},
+  {id:'hob', ico:'hobbies', hue:'h-blue', coff:5, nm:['Hobbies','Hobi'], quiz:'hob1',
+    cards:[
+      {pic:'reading', big:'Reading', sub:'Bahasa: Membaca',   sent:'I like reading.',   say:'Reading. I like reading.'},
+      {pic:'singing', big:'Singing', sub:'Bahasa: Bernyanyi', sent:'I like singing.',   say:'Singing. I like singing.'},
+      {pic:'drawing', big:'Drawing', sub:'Bahasa: Menggambar',sent:'I like drawing.',   say:'Drawing. I like drawing.'},
+      {pic:'swimming',big:'Swimming',sub:'Bahasa: Berenang',  sent:'I like swimming.',  say:'Swimming. I like swimming.'}
+    ]},
+  {id:'veg', ico:'carrot', hue:'h-green', coff:6, nm:['Vegetables','Sayuran'], quiz:'veg1',
+    cards:[
+      {pic:'carrot',  big:'Carrot',  sub:'Bahasa: Wortel', sent:'The carrot is orange.', say:'Carrot. The carrot is orange.'},
+      {pic:'tomato',  big:'Tomato',  sub:'Bahasa: Tomat',  sent:'The tomato is red.',    say:'Tomato. The tomato is red.'},
+      {pic:'corn',    big:'Corn',    sub:'Bahasa: Jagung', sent:'The corn is yellow.',   say:'Corn. The corn is yellow.'},
+      {pic:'cabbage', big:'Cabbage', sub:'Bahasa: Kubis',  sent:'The cabbage is green.', say:'Cabbage. The cabbage is green.'}
     ]}
 ];
 
@@ -1359,13 +1468,24 @@ D.TOPICS = [
     dsc:['Red, blue, yellow and green','Merah, biru, kuning, dan hijau'],
     units:['colors'],
     cards:['colors'] },
+  { id:'family', hue:'h-gold',   ico:'heart', coff:2,
+    nm:['My Family','Keluargaku'],
+    dsc:['Father, mother, brother and sister','Ayah, ibu, saudara laki-laki, dan saudara perempuan'],
+    units:['fam'],
+    cards:['fam'] },
+  { id:'hobbies', hue:'h-blue',  ico:'hobbies', coff:5,
+    nm:['Hobbies','Hobi'],
+    dsc:['Reading, singing, drawing and swimming','Membaca, bernyanyi, menggambar, dan berenang'],
+    units:['hob'],
+    cards:['hob'] },
+  { id:'vegetables', hue:'h-green', ico:'carrot', coff:6,
+    nm:['Vegetables','Sayuran'],
+    dsc:['Carrot, tomato, corn and cabbage','Wortel, tomat, jagung, dan kubis'],
+    units:['veg'],
+    cards:['veg'] },
   { id:'animals', hue:'h-green',  ico:'lion', coff:1,
     nm:['Animals','Hewan'],
     dsc:['Animal names and sounds','Nama dan suara hewan'],
-    units:[], cards:[], soon:true },
-  { id:'family', hue:'h-gold',   ico:'heart', coff:2,
-    nm:['My Family','Keluargaku'],
-    dsc:['The people in your family','Orang-orang di keluargamu'],
     units:[], cards:[], soon:true },
   { id:'food',   hue:'h-orange', ico:'melon', coff:3,
     nm:['Food & Drinks','Makanan & Minuman'],
@@ -1635,6 +1755,67 @@ var ICONS = {
          '<circle cx="20" cy="44" r="11" fill="#fcc419" '+INK+'/>'+
          '<circle cx="44" cy="44" r="11" fill="#37b24c" '+INK+'/>',
 
+  /* family (Family topic): four friendly faces — father, mother, boy, girl,
+     told apart by hair + shirt colour. Always paired with the word. */
+  father:'<path d="M12 58a20 15 0 0 1 40 0z" fill="#4c8df6" '+INK+'/>'+
+         '<circle cx="32" cy="27" r="14" fill="#ffd8a8" '+INK+'/>'+
+         '<path d="M18 25a14 14 0 0 1 28 0c-4-7-9-9-14-9s-10 2-14 9z" fill="#495057" '+INK+'/>'+
+         '<g fill="currentColor"><circle cx="27" cy="27" r="2"/><circle cx="37" cy="27" r="2"/></g>'+
+         '<path d="M27 33q5 4 10 0" fill="none" '+INK+'/>',
+  mother:'<path d="M12 58a20 15 0 0 1 40 0z" fill="#f783ac" '+INK+'/>'+
+         '<circle cx="32" cy="27" r="14" fill="#ffd8a8" '+INK+'/>'+
+         '<circle cx="32" cy="10" r="6" fill="#8a5a44" '+INK+'/>'+
+         '<path d="M18 25a14 14 0 0 1 28 0c-4-7-9-9-14-9s-10 2-14 9z" fill="#8a5a44" '+INK+'/>'+
+         '<g fill="currentColor"><circle cx="27" cy="27" r="2"/><circle cx="37" cy="27" r="2"/></g>'+
+         '<path d="M27 33q5 4 10 0" fill="none" '+INK+'/>',
+  brother:'<path d="M14 58a18 16 0 0 1 36 0z" fill="#20c997" '+INK+'/>'+
+         '<circle cx="32" cy="29" r="12" fill="#ffd8a8" '+INK+'/>'+
+         '<path d="M20 27a12 12 0 0 1 24 0c-3-6-7-8-12-8s-9 2-12 8z" fill="#495057" '+INK+'/>'+
+         '<g fill="currentColor"><circle cx="27" cy="29" r="2"/><circle cx="37" cy="29" r="2"/></g>'+
+         '<path d="M27 34q5 4 10 0" fill="none" '+INK+'/>',
+  sister:'<path d="M14 58a18 16 0 0 1 36 0z" fill="#fcc419" '+INK+'/>'+
+         '<circle cx="32" cy="29" r="12" fill="#ffd8a8" '+INK+'/>'+
+         '<circle cx="19" cy="24" r="5" fill="#8a5a44" '+INK+'/>'+
+         '<circle cx="45" cy="24" r="5" fill="#8a5a44" '+INK+'/>'+
+         '<path d="M20 27a12 12 0 0 1 24 0c-3-6-7-8-12-8s-9 2-12 8z" fill="#8a5a44" '+INK+'/>'+
+         '<g fill="currentColor"><circle cx="27" cy="29" r="2"/><circle cx="37" cy="29" r="2"/></g>'+
+         '<path d="M27 34q5 4 10 0" fill="none" '+INK+'/>',
+
+  /* hobbies (Hobbies topic): one object per activity + a ball topic mark */
+  hobbies:'<circle cx="32" cy="34" r="17" fill="#74c0fc" '+INK+'/>'+
+          '<path d="M17 27q15 9 30 0M17 41q15-9 30 0" fill="none" '+INK+'/>',
+  reading:'<path d="M8 16c8-5 16-4 24 0v32c-8-4-16-3-24 0z" fill="#a5d8ff" '+INK+'/>'+
+          '<path d="M56 16c-8-5-16-4-24 0v32c8-4 16-3 24 0z" fill="#a5d8ff" '+INK+'/>'+
+          '<path d="M32 16v32" fill="none" '+INK+'/>',
+  singing:'<rect x="20" y="6" width="14" height="26" rx="7" fill="#f783ac" '+INK+'/>'+
+          '<path d="M14 30a13 13 0 0 0 26 0" fill="none" '+INK+'/>'+
+          '<path d="M27 43v8M20 52h14" fill="none" '+INK+'/>'+
+          '<circle cx="46" cy="52" r="6" fill="#fcc419" '+INK+'/>'+
+          '<path d="M52 52V26q7 3 9 10" fill="none" '+INK+'/>',
+  drawing:'<path d="M14 58q10-6 18-2 8 4 18-6" fill="none" stroke="#4c8df6" stroke-width="4" stroke-linecap="round"/>'+
+          '<path d="M26 6h12v34l-6 12-6-12z" fill="#fcc419" '+INK+'/>'+
+          '<path d="M26 40h12" fill="none" '+INK+'/>',
+  swimming:'<circle cx="26" cy="30" r="8" fill="#ffd8a8" '+INK+'/>'+
+           '<path d="M34 32q6-12 16-10M18 35q-8 2-12 7" fill="none" '+INK+'/>'+
+           '<path d="M8 44q8-7 16 0t16 0t16 0M8 54q8-7 16 0t16 0t16 0" fill="none" stroke="#4c8df6" stroke-width="4" stroke-linecap="round"/>',
+
+  /* vegetables (Vegetables topic): one produce item each + carrot topic mark */
+  carrot:'<g fill="none" stroke="#40c057" stroke-width="5" stroke-linecap="round">'+
+         '<path d="M32 22V8"/><path d="M32 14q-8-2-11-8"/><path d="M32 14q8-2 11-8"/></g>'+
+         '<path d="M20 22h24l-12 34z" fill="#ff922b" '+INK+'/>',
+  tomato:'<circle cx="32" cy="37" r="17" fill="#e03131" '+INK+'/>'+
+         '<path d="M32 22V12" fill="none" '+INK+'/>'+
+         '<g fill="none" stroke="#40c057" stroke-width="5" stroke-linecap="round">'+
+         '<path d="M32 22q-7-7-15-5"/><path d="M32 22q7-7 15-5"/></g>',
+  corn:'<ellipse cx="32" cy="34" rx="13" ry="20" fill="#fcc419" '+INK+'/>'+
+       '<g fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round">'+
+       '<path d="M24 27q8 4 16 0M23 37q9 4 18 0"/></g>'+
+       '<path d="M20 48q-9-4-11-15 9 2 13 8z" fill="#69db7c" '+INK+'/>'+
+       '<path d="M44 48q9-4 11-15-9 2-13 8z" fill="#69db7c" '+INK+'/>',
+  cabbage:'<circle cx="32" cy="35" r="17" fill="#b2f2bb" '+INK+'/>'+
+          '<path d="M32 18v34" fill="none" '+INK+'/>'+
+          '<path d="M17 28q10 5 10 14M47 28q-10 5-10 14" fill="none" '+INK+'/>',
+
   /* lessons, tabs & UI */
   badge1:'<rect x="6" y="16" width="52" height="32" rx="8" fill="#a5d8ff" '+INK+'/>'+
          '<text x="32" y="39" font-size="19" text-anchor="middle" fill="#243b53" stroke="none" font-family="Fredoka,sans-serif" font-weight="700">1-10</text>',
@@ -1734,6 +1915,10 @@ var LABELS = {
   turkey:'turkey', gift:'gift box', calendar:'calendar', flower:'flower',
   badge1:'numbers one to ten', badge2:'numbers eleven to twenty', badge3:'numbers twenty-one to thirty-one',
   red:'red', blue:'blue', yellow:'yellow', green:'green', colors:'four colours',
+  father:'father', mother:'mother', brother:'brother', sister:'sister',
+  hobbies:'ball', reading:'open book', singing:'microphone with a music note',
+  drawing:'pencil drawing a line', swimming:'swimmer in water',
+  carrot:'carrot', tomato:'tomato', corn:'corn cob', cabbage:'cabbage',
   lock:'closed lock', 'lock-open':'open lock', cake:'birthday cake',
   balloon:'balloon', tap:'calendar with pointer', onin:'box with heart inside and star on top',
   star:'star', 'star-soft':'empty star', check:'check mark',

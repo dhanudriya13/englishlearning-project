@@ -83,9 +83,11 @@ Topics are data too, in `D.TOPICS` (`js/01-content.js`). Each topic:
 ```
 
 `D.TOPIC_DEFAULT` (`'calendar'`) is the fallback when a saved topic is unknown or
-still `soon:true`. The second real topic is **Colors** (Red, Blue, Yellow, Green —
-from the Kelas 3 teaching module `colors.pdf`): one Learn card set (`colors`) and
-one Quiz lesson (`colors1`). The current topic's unit list lives in `h.topicUnits()`, its Learn
+still `soon:true`. The real topics are **My Calendar**, **Colors** (Red, Blue, Yellow,
+Green — from `colors.pdf`), **My Family** (Father, Mother, Brother, Sister — `family.pdf`),
+**Hobbies** (Reading, Singing, Drawing, Swimming — `hobbies.pdf`) and **Vegetables**
+(Carrot, Tomato, Corn, Cabbage — `vegetables.pdf`) — each with one Learn card set
+(4 cards) and one Quiz lesson. The current topic's unit list lives in `h.topicUnits()`, its Learn
 card sets in `h.topicCards()`, its name in `h.topicName()`, and `h.topic()` resolves the
 saved id safely. To add a topic: create its lessons (in `D.UNITS`) and card sets (in
 `D.CARD_TOPICS`), then add a `D.TOPICS` entry listing those ids — the picker tile appears

@@ -92,9 +92,9 @@ async function run(){
     await page0.evaluate(() => CAL.topics.render());
     ok(await page0.evaluate(() => document.body.classList.contains('picking')), 'body.picking set while picking');
     ok(await page0.evaluate(() => getComputedStyle(document.getElementById('tabbar')).display === 'none'), 'tab bar hidden on picker');
-    ok(await page0.locator('.ttile').count() === 5, 'five topic tiles on picker');
-    ok(await page0.locator('.ttile.soon').count() === 3, 'three coming-soon tiles');
-    ok((await page0.locator('.ttile.soon').count()) >= 0 && await page0.locator('.soon-pill').count() === 3,
+    ok(await page0.locator('.ttile').count() === 7, 'seven topic tiles on picker');
+    ok(await page0.locator('.ttile.soon').count() === 2, 'two coming-soon tiles');
+    ok((await page0.locator('.ttile.soon').count()) >= 0 && await page0.locator('.soon-pill').count() === 2,
        'coming-soon tiles carry a visible pill');
     await page0.screenshot({ path: OUT + '/00-picker-360.png' });
 
@@ -109,7 +109,7 @@ async function run(){
 
     await page0.click('#pickChip');
     ok(await page0.evaluate(() => document.body.classList.contains('picking')), 'Topics chip returns to picker');
-    ok(await page0.locator('.ttile').count() === 5, 'picker visible after Topics chip');
+    ok(await page0.locator('.ttile').count() === 7, 'picker visible after Topics chip');
 
     const saved = await page0.evaluate(() => {
       try { return JSON.parse(localStorage.getItem('cal_prefs')).topic; } catch(e){ return null; }
@@ -131,6 +131,32 @@ async function run(){
     await page0.click('#tabbar .tab:nth-child(2)');   /* Quiz */
     await page0.waitForSelector('.node');
     ok(await page0.locator('.node').count() === 1, 'Colors quiz shows its single lesson');
+
+    /* Family / Hobbies / Vegetables (family.pdf, hobbies.pdf, vegetables.pdf):
+       each is a real topic with one 4-card learn set and one quiz lesson */
+    const newTopics = [
+      { id:'family',    first:'Father' },
+      { id:'hobbies',   first:'Reading' },
+      { id:'vegetables',first:'Carrot'  }
+    ];
+    for (const t of newTopics) {
+      await page0.click('#pickChip');
+      await page0.waitForSelector('.ttile');
+      await page0.click('[data-topic="'+t.id+'"].ttile');
+      await page0.waitForSelector('.ltile');
+      ok(await page0.locator('.ltile').count() === 1, t.id + ' topic lists its learn set');
+      await page0.click('.ltile');
+      await page0.waitForSelector('.card .word');
+      ok(await page0.evaluate(() => document.querySelector('.card .word').textContent) === t.first,
+         t.id + ' first card is ' + t.first);
+      ok(await page0.evaluate(() => /of 4/.test(document.getElementById('pageTitle').textContent)),
+         t.id + ' card set has 4 cards');
+      await page0.click('#topicsBtn');            /* Home -> that topic's learn list */
+      await page0.waitForSelector('.ltile');
+      await page0.click('#tabbar .tab:nth-child(2)');   /* Quiz */
+      await page0.waitForSelector('.node');
+      ok(await page0.locator('.node').count() === 1, t.id + ' quiz shows its single lesson');
+    }
     await ctx0.close();
   }
 
@@ -174,7 +200,8 @@ async function run(){
   ok(overflow360, 'no horizontal overflow at 360px');
   await page.screenshot({ path: OUT + '/01-home-360.png', fullPage: false });
 
-  /* open the first lesson */
+  /* open the first lesson (let any toast from the locked-tap fade first) */
+  await page.locator('#toast').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
   await page.click('.node.current');
   await page.waitForSelector('#plStage .opt');
   await page.screenshot({ path: OUT + '/02-lesson-360.png' });
