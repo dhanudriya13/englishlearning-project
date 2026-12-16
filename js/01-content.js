@@ -191,7 +191,11 @@ D.SHOP = {
     {id:'ocean',     price:20, nm:['Ocean','Laut'],                     sw:['#2bb3c0','#a8e6f0','#f2fafc']},
     {id:'bubblegum', price:25, nm:['Bubblegum','Permen Karet'],         sw:['#f286b6','#ffd6e8','#fff5fa']},
     {id:'forest',    price:30, nm:['Forest','Hutan'],                   sw:['#8fb53f','#d4e8a8','#f6faf0']},
-    {id:'galaxy',    price:40, nm:['Galaxy','Galaksi'],                 sw:['#b8a1fb','#e0d4ff','#f5f3fc']}
+    {id:'galaxy',    price:40, nm:['Galaxy','Galaksi'],                 sw:['#b8a1fb','#e0d4ff','#f5f3fc']},
+    {id:'spring',    price:30, nm:['Spring','Musim Semi'],  season:true, ico:'flower',    sw:['#ef82a9','#78c88a','#fff6fa']},
+    {id:'summer',    price:30, nm:['Summer','Musim Panas'], season:true, ico:'sun2',      sw:['#f4c53d','#56c2e8','#fffdf2']},
+    {id:'autumn',    price:30, nm:['Autumn','Musim Gugur'], season:true, ico:'maple',     sw:['#e98f50','#d99a36','#fff7ef']},
+    {id:'winter',    price:30, nm:['Winter','Musim Dingin'],season:true, ico:'snowflake', sw:['#78aef0','#8fa3ee','#f4f8ff']}
   ],
   hats:[
     {id:'none',   price:0,  nm:['No hat','Tanpa topi']},
@@ -490,10 +494,10 @@ D.CARD_TOPICS = [
    ]},
   {id:'colors', ico:'colors', hue:'h-gold', coff:4, nm:['Colors','Warna'], quiz:'colors1',
     cards:[
-      {pic:'red',    big:'Red',    sub:'Bahasa: Merah',  sent:'The apple is red.',     say:'Red. The apple is red.'},
-      {pic:'blue',   big:'Blue',   sub:'Bahasa: Biru',   sent:'The sky is blue.',      say:'Blue. The sky is blue.'},
-      {pic:'yellow', big:'Yellow', sub:'Bahasa: Kuning', sent:'The banana is yellow.', say:'Yellow. The banana is yellow.'},
-      {pic:'green',  big:'Green',  sub:'Bahasa: Hijau',  sent:'The leaf is green.',    say:'Green. The leaf is green.'}
+      {pic:'red',    photo:{src:'assets/numbers/bunny-colors.jpeg', cols:4, i:0, w:2720, h:1530, band:[318,1385]}, big:'Red',    sub:'Bahasa: Merah',  sent:'The apple is red.',     say:'Red. The apple is red.'},
+      {pic:'blue',   photo:{src:'assets/numbers/bunny-colors.jpeg', cols:4, i:1, w:2720, h:1530, band:[318,1385]}, big:'Blue',   sub:'Bahasa: Biru',   sent:'The sky is blue.',      say:'Blue. The sky is blue.'},
+      {pic:'yellow', photo:{src:'assets/numbers/bunny-colors.jpeg', cols:4, i:2, w:2720, h:1530, band:[318,1385]}, big:'Yellow', sub:'Bahasa: Kuning', sent:'The banana is yellow.', say:'Yellow. The banana is yellow.'},
+      {pic:'green',  photo:{src:'assets/numbers/bunny-colors.jpeg', cols:4, i:3, w:2720, h:1530, band:[318,1385]}, big:'Green',  sub:'Bahasa: Hijau',  sent:'The leaf is green.',    say:'Green. The leaf is green.'}
     ]},
   {id:'fam', ico:'heart', hue:'h-gold', coff:2, nm:['My Family','Keluargaku'], quiz:'fam1',
     cards:[
@@ -580,6 +584,7 @@ D.T = {
   spendable:  ['{a} stars to spend','{a} bintang untuk dipakai'],
   earnedTotal:['{a} stars earned so far','{a} bintang terkumpul'],
   shopThemes: ['Themes','Tema'],
+  shopSeasons:['Seasonal themes','Tema Musiman'],
   shopHats:   ['Cali hats','Topi Cali'],
   buy:        ['Buy','Beli'],
   use:        ['Use','Pakai'],
@@ -694,11 +699,13 @@ D.T = {
   /* ---- Progress & statistics screen ---- */
   progressIntro:['Your learning journey, day by day','Perjalanan belajarmu, hari demi hari'],
   statsEmpty: ['Play a lesson and your stars will grow here!','Mainkan pelajaran dan bintangmu akan bertambah di sini!'],
-  rocketTitle:['My rocket progress','Progres roketku'],
+  rocketTitle:['Learning Journey','Perjalanan Belajar'],
   rocketReady:['Ready for takeoff! Play a lesson to lift off.','Siap meluncur! Mainkan pelajaran untuk terbang.'],
   rocketGo:   ['Great flying! Keep going!','Terbang hebat! Terus semangat!'],
   rocketAlmost:['Almost at the stars!','Hampir sampai bintang!'],
   rocketDone: ['You reached the stars! Amazing!','Kamu sampai bintang! Luar biasa!'],
+  rocketStart:['Start','Mulai'],
+  rocketTopics:['{a} of {b} topics learned','{a} dari {b} topik dipelajari'],
   statStars:  ['Stars earned','Bintang terkumpul'],
   statDays:   ['Days played','Hari bermain'],
   statStreak: ['Day streak','Hari beruntun'],

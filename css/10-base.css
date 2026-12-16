@@ -100,3 +100,9 @@ body.theme-forest   {--bg:#f6faf0; --paper-2:#e9f2d8; --accent:#8fb53f; --accent
                      --blue:#8fb53f; --blue-d:#5c7a1e; --blue-t:#eef5d9}
 body.theme-galaxy   {--bg:#f5f3fc; --paper-2:#e8e2f8; --accent:#b8a1fb; --accent-d:#6d4fc4; --accent-t:#ece6ff;
                      --blue:#b8a1fb; --blue-d:#6d4fc4; --blue-t:#ece6ff}
+/* seasonal themes: two-tone — the accent carries the season, the blue family
+   is its partner colour (blossom + leaf, sun + sky, pumpkin + wheat, ice + frost) */
+body.theme-spring   {--bg:#fff6fa; --paper-2:#fce4ee; --accent:#ef82a9; --accent-d:#a83a64; --accent-t:#ffe2ed; --blue:#78c88a; --blue-d:#2f7d47; --blue-t:#dff3e3}
+body.theme-summer   {--bg:#fffdf2; --paper-2:#fff2cc; --accent:#f4c53d; --accent-d:#8a6400; --accent-t:#fff0bf; --blue:#56c2e8; --blue-d:#1d789e; --blue-t:#dbf2fb}
+body.theme-autumn   {--bg:#fff7ef; --paper-2:#fbe4d0; --accent:#e98f50; --accent-d:#8f3f12; --accent-t:#ffe3ce; --blue:#d99a36; --blue-d:#8a5a0a; --blue-t:#fdeccf}
+body.theme-winter   {--bg:#f4f8ff; --paper-2:#e1ecfb; --accent:#78aef0; --accent-d:#2a5da8; --accent-t:#dcebfb; --blue:#8fa3ee; --blue-d:#3f50a8; --blue-t:#e6eafc}

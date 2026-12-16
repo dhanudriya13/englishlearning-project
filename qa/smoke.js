@@ -252,6 +252,22 @@ async function run(){
 
   /* progress tab: statistics screen reflects the lesson just finished */
   await page.click('#tabbar .tab:nth-child(4)');
+  ok((await page.locator('.rocket-panel h2').innerText()).includes('Learning Journey'),
+     'rocket progress panel is titled Learning Journey');
+  ok(await page.evaluate(() => {
+    const trail = document.querySelector('.rj-svg path[pathLength="1000"]');
+    const rocket = document.querySelector('.rj-rocket');
+    if (!trail || !rocket) return false;
+    const total = trail.getTotalLength();
+    const offset = parseFloat(trail.getAttribute('stroke-dashoffset'));
+    const pt = trail.getPointAtLength(total * (1 - offset / 1000));
+    const left = parseFloat(rocket.style.left), top = parseFloat(rocket.style.top);
+    return Math.abs(left - pt.x / 7.6) < 0.6 && Math.abs(top - pt.y / 3.2) < 0.6;
+  }), 'rocket rides the tip of the glowing trail');
+  ok(await page.evaluate(() => {
+    const tops = Array.from(document.querySelectorAll('.rj-node')).map(n => n.style.top);
+    return tops.length > 1 && tops.every(t => t === tops[0]);
+  }), 'rocket lane is horizontal (all checkpoints share one row)');
   ok(await page.locator('.statcard').count() === 8, 'progress tab shows 8 stat cards');
   ok(await page.locator('.wcol').count() === 7, 'week chart has 7 day columns');
   ok(await page.locator('.chaprow').count() >= 1, 'chapter progress rows listed');
@@ -267,7 +283,7 @@ async function run(){
   /* store tab */
   await page.click('#tabbar .tab:nth-child(5)');
   await page.waitForTimeout(200);
-  ok(await page.locator('.shopcard').count() === 11, 'store shows 6 themes + 5 hats');
+  ok(await page.locator('.shopcard').count() === 15, 'store shows 10 themes (incl. 4 seasonal) + 5 hats');
   /* too expensive right now (11 stars < 15): gentle toast, no modal, no charge */
   const starsBefore = await page.evaluate(() => CAL.state.stars);
   await page.click('[data-buy-theme="sunset"]');
@@ -315,6 +331,56 @@ async function run(){
   const after = await page.evaluate(() => CAL.state.stars);
   ok(after === starsNow, 'stars survive reload (' + after + ')');
   ok(await page.evaluate(() => document.body.classList.contains('theme-sunset')), 'bought theme survives reload');
+
+  /* seasonal themes: four in the store, each with its own ambience */
+  await page.click('#tabbar .tab:nth-child(5)');
+  await page.waitForTimeout(200);
+  ok(await page.locator('[data-buy-theme="spring"],[data-buy-theme="summer"],[data-buy-theme="autumn"],[data-buy-theme="winter"]').count() === 4,
+     'store lists spring, summer, autumn and winter themes');
+  ok(await page.locator('.shopcard .sbadge').count() === 4, 'seasonal theme cards show their season badge');
+  await page.click('[data-buy-theme="autumn"]');
+  await page.waitForSelector('.modal-dim');
+  await page.click('#mcOk');
+  await page.waitForTimeout(250);
+  ok(await page.evaluate(() => document.body.classList.contains('theme-autumn') && document.body.classList.contains('has-season')
+       && !document.body.classList.contains('theme-sunset') && CAL.state.stars === 35),
+     'seasonal theme bought, applied and previous theme class removed');
+  ok(await page.evaluate(() => {
+    const fx = document.querySelector('.season-fx.season-fx-autumn');
+    return !!fx && fx.querySelectorAll('.sf-leaf').length > 0 && fx.querySelectorAll('.sf-maple svg').length > 0;
+  }), 'autumn ambience: falling leaves layer built');
+  ok(await page.evaluate(() => {
+    const top = getComputedStyle(document.getElementById('topbar'), '::after');
+    const card = getComputedStyle(document.querySelector('.shopcard'), '::before');
+    const body = getComputedStyle(document.body);
+    return /svg/.test(getComputedStyle(document.body).getPropertyValue('--season-trim'))
+        && /svg/.test(top.backgroundImage) && /svg/.test(card.backgroundImage)
+        && /svg/.test(body.getPropertyValue('--season-mark'));
+  }), 'autumn component motifs: top bar trim and card watermarks active');
+  /* calm mode hides the ambient layer, turning it off brings it back */
+  await page.click('#btnCalm');
+  await page.waitForTimeout(100);
+  ok(await page.evaluate(() => getComputedStyle(document.querySelector('.season-fx')).display === 'none'),
+     'calm mode hides seasonal ambience');
+  await page.click('#btnCalm');
+  await page.waitForTimeout(100);
+  ok(await page.evaluate(() => getComputedStyle(document.querySelector('.season-fx')).display !== 'none'),
+     'seasonal ambience returns when calm mode is off');
+  await page.click('[data-buy-theme="winter"]');
+  await page.waitForSelector('.modal-dim');
+  await page.click('#mcOk');
+  await page.waitForTimeout(250);
+  ok(await page.evaluate(() => {
+    const fx = document.querySelector('.season-fx.season-fx-winter');
+    return document.body.classList.contains('theme-winter') && CAL.state.stars === 5 && !!fx
+        && fx.querySelectorAll('.sf-dot').length === 21 && fx.querySelectorAll('.sf-flake svg').length === 9;
+  }), 'winter ambience: snow dots and snowflake layer built');
+  await page.screenshot({ path: OUT + '/14-store-winter-360.png' });
+  await page.click('[data-equip-theme="sunset"]');
+  await page.waitForTimeout(200);
+  ok(await page.evaluate(() => document.body.classList.contains('theme-sunset') && !document.body.classList.contains('has-season')
+       && !document.querySelector('.season-fx') && CAL.state.stars === 5),
+     'switching back to an owned theme is free and clears seasonal ambience');
   await ctx.close();
 
   /* ============ PHASE 1b: Back / Next arrows inside a lesson ============ */

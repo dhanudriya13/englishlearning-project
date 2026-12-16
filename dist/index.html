@@ -114,6 +114,12 @@ body.theme-forest   {--bg:#f6faf0; --paper-2:#e9f2d8; --accent:#8fb53f; --accent
                      --blue:#8fb53f; --blue-d:#5c7a1e; --blue-t:#eef5d9}
 body.theme-galaxy   {--bg:#f5f3fc; --paper-2:#e8e2f8; --accent:#b8a1fb; --accent-d:#6d4fc4; --accent-t:#ece6ff;
                      --blue:#b8a1fb; --blue-d:#6d4fc4; --blue-t:#ece6ff}
+/* seasonal themes: two-tone — the accent carries the season, the blue family
+   is its partner colour (blossom + leaf, sun + sky, pumpkin + wheat, ice + frost) */
+body.theme-spring   {--bg:#fff6fa; --paper-2:#fce4ee; --accent:#ef82a9; --accent-d:#a83a64; --accent-t:#ffe2ed; --blue:#78c88a; --blue-d:#2f7d47; --blue-t:#dff3e3}
+body.theme-summer   {--bg:#fffdf2; --paper-2:#fff2cc; --accent:#f4c53d; --accent-d:#8a6400; --accent-t:#fff0bf; --blue:#56c2e8; --blue-d:#1d789e; --blue-t:#dbf2fb}
+body.theme-autumn   {--bg:#fff7ef; --paper-2:#fbe4d0; --accent:#e98f50; --accent-d:#8f3f12; --accent-t:#ffe3ce; --blue:#d99a36; --blue-d:#8a5a0a; --blue-t:#fdeccf}
+body.theme-winter   {--bg:#f4f8ff; --paper-2:#e1ecfb; --accent:#78aef0; --accent-d:#2a5da8; --accent-t:#dcebfb; --blue:#8fa3ee; --blue-d:#3f50a8; --blue-t:#e6eafc}
 
 </style>
 <style>
@@ -800,6 +806,8 @@ body.picking #sidebar{display:none}
   box-shadow:0 3px 0 rgba(36,59,83,.25);
 }
 .cardpic.numphoto{width:min(230px,64vw)}
+.cardpic.numphoto.wide{aspect-ratio:2720/1530;width:min(320px,74vw)}
+.cardpic.numphoto.cell{aspect-ratio:680/1067}
 .pl-disp .numphoto{width:min(260px,70vw)}
 .cardpic.picdot{
   width:172px;height:172px;border-radius:50%;
@@ -816,10 +824,17 @@ body.picking #sidebar{display:none}
 .shop-balance{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
 .shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:12px 0}
 .shopcard{
+  position:relative;
   background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);
   box-shadow:var(--shadow);padding:12px 10px;text-align:center;
   display:flex;flex-direction:column;align-items:center;gap:8px;
 }
+.shopcard .sbadge{
+  position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:50%;
+  background:var(--paper-2);border:2px solid var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.shopcard .sbadge svg{width:19px;height:19px;display:block}
 .shopcard.equipped{box-shadow:0 var(--edge) 0 var(--gold-d);background:var(--gold-t)}
 .shopcard .svis{min-height:84px;display:flex;align-items:center;justify-content:center}
 .shopcard .svis .dots{display:flex;gap:6px}
@@ -876,30 +891,56 @@ select{
 .wday{font-weight:700;font-size:.82rem;color:var(--ink-2)}
 .wcol.today .wday{color:var(--ink);background:var(--gold-t);border-radius:8px;padding:0 6px}
 
-/* rocket progress: a little rocket flies along the lesson journey */
-.rocket-wrap{display:flex;align-items:flex-end;gap:10px;margin:10px 0 6px;padding-top:34px}
-.rocket-track{
-  position:relative;flex:1;min-width:0;height:22px;
-  background:var(--grey-t);border:var(--bw) solid var(--ink);border-radius:999px;
-  overflow:visible;
-}
-.rocket-fill{
-  position:absolute;left:0;top:0;bottom:0;min-width:0;max-width:100%;
-  background:linear-gradient(90deg,#7fd7ff 0%,#6fd89a 55%,#ffd45e 100%);
-  border-radius:999px;
-  transition:width .6s ease;
-}
-.rocket-ship{
-  position:absolute;bottom:10px;transform:translateX(-50%);
-  line-height:0;filter:drop-shadow(0 3px 1px rgba(36,59,83,.12));
+/* rocket progress: curved space journey with topic checkpoints */
+.rj{position:relative;width:100%;margin:10px 0 4px;overflow:visible;border-radius:22px}
+.rj-svg{display:block;width:100%;height:100%;border-radius:22px}
+.rj-node{
+  position:absolute;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0;
   pointer-events:none;
 }
+.rj-dot{
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--shadow);
+  color:var(--ink);
+}
+.rj-node.done .rj-dot{background:#d7f5e3;border-color:#69db7c;color:#2b8a3e}
+.rj-node.here .rj-dot{background:#fff3bf;border-color:#ffd43b;color:#e67700;box-shadow:0 0 0 4px rgba(255,212,59,.25), var(--shadow)}
+.rj-node.todo .rj-dot{background:#e8edf7;border-color:#9aa8c7;color:#5c6f92;border-style:dashed;box-shadow:none}
+.rj-lab{
+  position:absolute;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  width:max-content;max-width:110px;text-align:center;line-height:1.15;
+}
+.rj-lab.above{bottom:calc(100% + 6px)}
+.rj-lab.below{top:calc(100% + 6px)}
+.rj-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:.78rem;color:var(--ink);white-space:nowrap}
+.rj-sub{font-size:.7rem;font-weight:700;color:var(--ink-2)}
+.rj-node.todo .rj-name{color:var(--ink-2)}
+.rj-space .rj-name{color:#f3f6ff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.rj-space .rj-sub{color:#d5defa;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.rj-space .rj-node.todo .rj-name{color:#d7deef}
+.rj-space .rj-node.todo .rj-sub{color:#bac7e6}
+.rj-rocket{
+  position:absolute;transform:translate(-50%,-72%);
+  line-height:0;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35)) drop-shadow(0 0 8px rgba(255,212,94,.35));
+  z-index:2;pointer-events:none;color:#fff;
+}
 .rocket-bob{display:inline-block;animation:rocketBob 2.4s ease-in-out infinite;transform-origin:50% 80%}
-.rocket-goal{flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:-2px}
 .rocket-count{font-weight:700;color:var(--ink);white-space:nowrap}
+.rj-summary{margin-top:8px}
 @keyframes rocketBob{
-  0%,100%{transform:translateY(0) rotate(-2deg)}
-  50%{transform:translateY(-5px) rotate(2deg)}
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-6px) rotate(3deg)}
+}
+@media (max-width:640px){
+  .rj-name{font-size:.68rem}
+  .rj-sub{font-size:.62rem}
+  .rj-dot{width:34px;height:34px}
+  .rj-dot .ic{width:16px!important;height:16px!important}
+  .rj-rocket .ic{width:34px!important;height:34px!important}
+  .rj-lab{max-width:84px}
 }
 
 /* chapter progress bars */
@@ -989,6 +1030,151 @@ select{
   100%{transform:translate(var(--dx,60px),var(--dy,120px)) rotate(var(--rot,360deg)) scale(1);opacity:0}
 }
 .confetti.burst{animation:burst-fly var(--dur,1s) ease-out forwards}
+
+/* ================= SEASONAL THEMES =================
+   Each seasonal theme gets its own atmosphere: an ambient particle layer
+   (built by 12-store.js) plus seasonal motifs on shared UI components
+   (top bar trim, section headings, cards, hero aura, primary buttons).
+   All of it is decoration: Calm mode and prefers-reduced-motion hide the
+   ambient layer, and the global motion policy stops every animation. */
+#layout{position:relative;z-index:1}
+
+body.theme-spring{
+  --season-mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cg%20fill%3D'%23f7a8c4'%20stroke%3D'%23d95f8e'%20stroke-width%3D'3'%3E%3Ccircle%20cx%3D'32'%20cy%3D'17'%20r%3D'10'%2F%3E%3Ccircle%20cx%3D'46'%20cy%3D'27'%20r%3D'10'%2F%3E%3Ccircle%20cx%3D'41'%20cy%3D'43'%20r%3D'10'%2F%3E%3Ccircle%20cx%3D'23'%20cy%3D'43'%20r%3D'10'%2F%3E%3Ccircle%20cx%3D'18'%20cy%3D'27'%20r%3D'10'%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D'32'%20cy%3D'31'%20r%3D'7'%20fill%3D'%23ffd43b'%20stroke%3D'%23d99a36'%20stroke-width%3D'3'%2F%3E%3C%2Fsvg%3E");
+  --season-trim:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'64'%20height%3D'14'%20viewBox%3D'0%200%2064%2014'%3E%3Cpath%20d%3D'M0%203q8%208%2016%200t16%200%2016%200%2016%200'%20fill%3D'none'%20stroke%3D'%2378c88a'%20stroke-width%3D'2.5'%2F%3E%3Cg%20fill%3D'%238fd19a'%3E%3Cellipse%20cx%3D'10'%20cy%3D'8'%20rx%3D'5'%20ry%3D'2.4'%20transform%3D'rotate(-25%2010%208)'%2F%3E%3Cellipse%20cx%3D'54'%20cy%3D'8'%20rx%3D'5'%20ry%3D'2.4'%20transform%3D'rotate(25%2054%208)'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23f7a8c4'%20stroke%3D'%23d95f8e'%20stroke-width%3D'1.4'%3E%3Ccircle%20cx%3D'24'%20cy%3D'7'%20r%3D'3.4'%2F%3E%3Ccircle%20cx%3D'40'%20cy%3D'7'%20r%3D'3.4'%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D'24'%20cy%3D'7'%20r%3D'1.2'%20fill%3D'%23ffd43b'%2F%3E%3Ccircle%20cx%3D'40'%20cy%3D'7'%20r%3D'1.2'%20fill%3D'%23ffd43b'%2F%3E%3C%2Fsvg%3E");
+  --season-ground:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'46'%20viewBox%3D'0%200%20200%2046'%3E%3Cpath%20d%3D'M10%2042q30-18%2060-8t50-4%2045%202%2025%2010z'%20fill%3D'%23bfe8c8'%20stroke%3D'%232f7d47'%20stroke-width%3D'3'%20stroke-linejoin%3D'round'%2F%3E%3Cg%20fill%3D'%23f7a8c4'%20stroke%3D'%23d95f8e'%20stroke-width%3D'2'%3E%3Ccircle%20cx%3D'42'%20cy%3D'26'%20r%3D'5'%2F%3E%3Ccircle%20cx%3D'59'%20cy%3D'30'%20r%3D'4'%2F%3E%3Ccircle%20cx%3D'132'%20cy%3D'24'%20r%3D'5'%2F%3E%3Ccircle%20cx%3D'151'%20cy%3D'29'%20r%3D'4'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23ffd43b'%3E%3Ccircle%20cx%3D'42'%20cy%3D'26'%20r%3D'2'%2F%3E%3Ccircle%20cx%3D'132'%20cy%3D'24'%20r%3D'2'%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D'%2378c88a'%20stroke-width%3D'2.5'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M90%2038v-9M100%2039v-7M110%2038v-10'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --season-aura:radial-gradient(circle, rgba(239,130,169,.24) 0%, rgba(120,200,138,.18) 46%, transparent 70%);
+}
+body.theme-summer{
+  --season-mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cg%20stroke%3D'%23e99a1e'%20stroke-width%3D'5'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M32%205v9M32%2050v9M5%2032h9M50%2032h9M13%2013l6%206M45%2045l6%206M51%2013l-6%206M19%2045l-6%206'%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D'32'%20cy%3D'32'%20r%3D'14'%20fill%3D'%23f4c53d'%20stroke%3D'%238a6400'%20stroke-width%3D'3'%2F%3E%3C%2Fsvg%3E");
+  --season-trim:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'64'%20height%3D'14'%20viewBox%3D'0%200%2064%2014'%3E%3Cpath%20d%3D'M0%202h64'%20stroke%3D'%231d789e'%20stroke-width%3D'2'%2F%3E%3Cpath%20d%3D'M0%202l8%2010L16%202z'%20fill%3D'%23f4c53d'%20stroke%3D'%231d789e'%20stroke-width%3D'1.5'%20stroke-linejoin%3D'round'%2F%3E%3Cpath%20d%3D'M16%202l8%2010%208-10z'%20fill%3D'%2356c2e8'%20stroke%3D'%231d789e'%20stroke-width%3D'1.5'%20stroke-linejoin%3D'round'%2F%3E%3Cpath%20d%3D'M32%202l8%2010%208-10z'%20fill%3D'%23fff'%20stroke%3D'%231d789e'%20stroke-width%3D'1.5'%20stroke-linejoin%3D'round'%2F%3E%3Cpath%20d%3D'M48%202l8%2010%208-10z'%20fill%3D'%23f4c53d'%20stroke%3D'%231d789e'%20stroke-width%3D'1.5'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E");
+  --season-ground:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'46'%20viewBox%3D'0%200%20200%2046'%3E%3Cpath%20d%3D'M6%2042q18-14%2040-8t36-2%2042%202%2040-4%2030%2012z'%20fill%3D'%23fff0bf'%20stroke%3D'%23d99a36'%20stroke-width%3D'3'%20stroke-linejoin%3D'round'%2F%3E%3Cg%20fill%3D'none'%20stroke%3D'%2356c2e8'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M30%2038q8-6%2016%200t16%200M120%2038q8-6%2016%200t16%200'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --season-aura:radial-gradient(circle, rgba(244,197,61,.38) 0%, rgba(86,194,232,.18) 46%, transparent 70%);
+}
+body.theme-autumn{
+  --season-mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cpath%20d%3D'M32%205l5%2011%208-5-2%2012%2012-2-6%2010%208%205-12%205%202%208-9-2-2%209h-8l-2-9-9%202%202-8-12-5%208-5-6-10%2012%202-2-12%208%205z'%20fill%3D'%23e98f50'%20stroke%3D'%238f3f12'%20stroke-width%3D'3'%20stroke-linejoin%3D'round'%2F%3E%3Cpath%20d%3D'M32%2024v24'%20stroke%3D'%238f3f12'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3C%2Fsvg%3E");
+  --season-trim:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'64'%20height%3D'14'%20viewBox%3D'0%200%2064%2014'%3E%3Cpath%20d%3D'M0%203q8%206%2016%200t16%200%2016%200%2016%200'%20fill%3D'none'%20stroke%3D'%23b86a35'%20stroke-width%3D'2'%2F%3E%3Cg%20stroke%3D'%238f3f12'%20stroke-width%3D'1.2'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M8%206q-5%203-6%208%206%200%209-4%202-3-3-4z'%20fill%3D'%23e98f50'%2F%3E%3Cpath%20d%3D'M24%206q5%204%205%208-6%200-8-4-1-3%203-4z'%20fill%3D'%23d99a36'%2F%3E%3Cpath%20d%3D'M40%206q-5%203-6%208%206%200%209-4%202-3-3-4z'%20fill%3D'%23c96a3a'%2F%3E%3Cpath%20d%3D'M56%206q5%204%205%208-6%200-8-4-1-3%203-4z'%20fill%3D'%23e98f50'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --season-ground:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'46'%20viewBox%3D'0%200%20200%2046'%3E%3Cpath%20d%3D'M12%2042q34-16%2062-6t54-4%2044%206%2016%204z'%20fill%3D'%23fbe4d0'%20stroke%3D'%23b86a35'%20stroke-width%3D'3'%20stroke-linejoin%3D'round'%2F%3E%3Cg%20stroke%3D'%238f3f12'%20stroke-width%3D'2'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M42%2030q-8%204-10%2012%209%200%2013-5%203-5-3-7z'%20fill%3D'%23e98f50'%2F%3E%3Cpath%20d%3D'M96%2026q8%205%209%2012-9%201-13-4-3-5%204-8z'%20fill%3D'%23d99a36'%2F%3E%3Cpath%20d%3D'M146%2030q-7%204-8%2011%208%201%2012-4%202-5-4-7z'%20fill%3D'%23c96a3a'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --season-aura:radial-gradient(circle, rgba(233,143,80,.30) 0%, rgba(217,154,54,.16) 46%, transparent 70%);
+}
+body.theme-winter{
+  --season-mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cg%20fill%3D'none'%20stroke%3D'%235a93dc'%20stroke-width%3D'4'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M32%205v54M8.6%2018.5l46.8%2027M55.4%2018.5L8.6%2045.5'%2F%3E%3Cpath%20d%3D'M25%2010l7%206%207-6M25%2054l7-6%207%206M11%2025l9%201-1%209M53%2025l-9%201%201%209M11%2039l9-1-1-9M53%2039l-9-1%201-9'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --season-trim:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'64'%20height%3D'14'%20viewBox%3D'0%200%2064%2014'%3E%3Cpath%20d%3D'M0%200h64v5c-5%200-6%205-10%205s-5-5-10-5-6%207-10%207-6-7-10-7-5%205-10%205S5%205%200%205z'%20fill%3D'%23eaf4ff'%20stroke%3D'%23b7d4f5'%20stroke-width%3D'1.5'%20stroke-linejoin%3D'round'%2F%3E%3Cpath%20d%3D'M22%2011l4%203%204-3zM42%209l4%203%204-3z'%20fill%3D'%23cfe6ff'%20stroke%3D'%23b7d4f5'%20stroke-width%3D'1'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E");
+  --season-ground:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'46'%20viewBox%3D'0%200%20200%2046'%3E%3Cpath%20d%3D'M8%2042q22-22%2048-10%2020-24%2048-12%2022-20%2050-6%2018-10%2038%2028z'%20fill%3D'%23fff'%20stroke%3D'%23b7d4f5'%20stroke-width%3D'3'%20stroke-linejoin%3D'round'%2F%3E%3Cg%20stroke%3D'%23b7d4f5'%20stroke-width%3D'2.5'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M44%2020l4%204M48%2020l-4%204M148%2014l4%204M152%2014l-4%204'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --season-aura:radial-gradient(circle, rgba(120,174,240,.28) 0%, rgba(255,255,255,.5) 45%, transparent 70%);
+}
+
+/* --- shared seasonal component motifs --- */
+body.has-season #topbar::after,
+body.has-season #tabbar::before{
+  content:"";position:absolute;left:0;right:0;height:14px;
+  background:var(--season-trim) repeat-x center/64px 14px;pointer-events:none;
+}
+body.has-season #topbar::after{bottom:-15px}
+body.has-season #tabbar::before{top:-14px}
+body.has-season .sec::before{
+  content:"";display:inline-block;width:26px;height:26px;margin-right:8px;vertical-align:-5px;
+  background:var(--season-mark) center/contain no-repeat;
+}
+body.has-season .shopcard,
+body.has-season .story-card,
+body.has-season .bdaycard,
+body.has-season .panel,
+body.has-season .ttile,
+body.has-season .sec-head,
+body.has-season .statcard{position:relative}
+body.has-season .shopcard::before,
+body.has-season .story-card::before,
+body.has-season .bdaycard::before,
+body.has-season .panel::before,
+body.has-season .ttile::before,
+body.has-season .sec-head::before,
+body.has-season .statcard::before{
+  content:"";position:absolute;top:7px;right:7px;width:28px;height:28px;
+  background:var(--season-mark) center/contain no-repeat;opacity:.4;pointer-events:none;
+}
+body.has-season .statcard::before{top:5px;right:5px;width:22px;height:22px;opacity:.3}
+body.has-season .btn.primary{background-image:linear-gradient(155deg, rgba(255,255,255,.42), rgba(255,255,255,0) 55%)}
+body.has-season #sidebar{
+  background-image:linear-gradient(var(--accent-t),var(--accent-t));
+  background-size:100% 7px;background-repeat:no-repeat;background-position:top left;
+}
+
+/* --- Cali's hero: seasonal aura behind her + themed ground under her paws --- */
+body.has-season .home-head .bunny{isolation:isolate}
+body.has-season .home-head .bunny::before{
+  content:"";position:absolute;left:-16%;right:-16%;top:-16%;bottom:-4%;z-index:-1;
+  border-radius:50%;background:var(--season-aura);pointer-events:none;
+}
+body.has-season .home-head .bunny::after{
+  content:"";position:absolute;left:50%;bottom:-14px;width:min(270px,180%);aspect-ratio:200/46;
+  transform:translateX(-50%);background:var(--season-ground) center/contain no-repeat;
+  z-index:-1;pointer-events:none;
+}
+body.theme-summer .home-head .bunny::before{
+  background:repeating-conic-gradient(from 0deg, rgba(244,197,61,.42) 0 9deg, transparent 9deg 24deg);
+  -webkit-mask:radial-gradient(circle, transparent 34%, #000 35% 68%, transparent 69%);
+  mask:radial-gradient(circle, transparent 34%, #000 35% 68%, transparent 69%);
+  animation:season-spin 70s linear infinite;
+}
+@keyframes season-spin{to{transform:rotate(360deg)}}
+
+/* --- ambient seasonal layer (behind the app content; JS builds .sf pieces) --- */
+.season-fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.season-fx::before,.season-fx::after{content:"";position:absolute;inset:0;pointer-events:none}
+.season-fx-winter::before{
+  background:radial-gradient(70% 18% at 50% 102%, #fff 0 52%, rgba(255,255,255,0) 53%),
+             radial-gradient(45% 15% at 12% 102%, #eaf4ff 0 55%, rgba(234,244,255,0) 56%),
+             radial-gradient(45% 15% at 90% 103%, #eaf4ff 0 55%, rgba(234,244,255,0) 56%);
+}
+.season-fx-winter::after{background:radial-gradient(80% 28% at 50% -6%, rgba(120,174,240,.22), transparent 70%)}
+.season-fx-spring::before{
+  background:radial-gradient(70% 18% at 50% 102%, #d6f0dc 0 52%, rgba(214,240,220,0) 53%),
+             radial-gradient(45% 14% at 10% 102%, #bfe8c8 0 55%, rgba(191,232,200,0) 56%),
+             radial-gradient(45% 14% at 92% 103%, #bfe8c8 0 55%, rgba(191,232,200,0) 56%);
+}
+.season-fx-spring::after{background:radial-gradient(80% 28% at 50% -6%, rgba(239,130,169,.16), transparent 70%)}
+.season-fx-summer::before{
+  background:radial-gradient(46% 46% at 88% -4%, rgba(244,197,61,.55) 0 18%, rgba(244,197,61,.2) 34%, transparent 50%),
+             radial-gradient(70% 16% at 50% 103%, #dbf2fb 0 50%, rgba(219,242,251,0) 51%);
+}
+.season-fx-summer::after{background:radial-gradient(60% 30% at 10% 112%, rgba(86,194,232,.2), transparent 70%)}
+.season-fx-autumn::before{
+  background:radial-gradient(70% 18% at 50% 102%, #fbe4d0 0 52%, rgba(251,228,208,0) 53%),
+             radial-gradient(45% 14% at 10% 102%, #f6d2b0 0 55%, rgba(246,210,176,0) 56%),
+             radial-gradient(45% 14% at 92% 103%, #f6d2b0 0 55%, rgba(246,210,176,0) 56%);
+}
+.season-fx-autumn::after{background:radial-gradient(80% 28% at 50% -6%, rgba(233,143,80,.2), transparent 70%)}
+
+.sf{
+  position:absolute;top:0;display:block;pointer-events:none;opacity:var(--op,.8);
+  animation:sf-fall var(--dur,12s) linear var(--delay,0s) infinite;will-change:transform;
+}
+.sf svg{width:100%;height:100%;display:block}
+@keyframes sf-fall{
+  0%{transform:translate3d(0,-12vh,0) rotate(0deg)}
+  100%{transform:translate3d(var(--drift,0px),112vh,0) rotate(var(--rot,360deg))}
+}
+@keyframes sf-rise{
+  0%{transform:translate3d(0,112vh,0) rotate(0deg)}
+  100%{transform:translate3d(var(--drift,0px),-14vh,0) rotate(var(--rot,0deg))}
+}
+.sf-dot{border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(120,174,240,.55), 0 0 6px rgba(120,174,240,.45)}
+.sf-flake{filter:drop-shadow(0 1px 0 rgba(36,59,83,.12))}
+.sf-petal{background:var(--c,#f6a5c2);border-radius:72% 0 72% 0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.sf-bloom{filter:drop-shadow(0 1px 0 rgba(36,59,83,.1))}
+.sf-bubble{
+  animation-name:sf-rise;border-radius:50%;border:1.5px solid rgba(86,194,232,.5);
+  background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 16%, rgba(255,255,255,.35) 20% 40%, rgba(86,194,232,.12) 62%, rgba(86,194,232,.4) 100%);
+}
+.sf-leaf{background:var(--c,#e98f50);border-radius:0 68% 0 68%;box-shadow:inset 0 0 0 1.5px rgba(143,63,18,.22)}
+.sf-maple{filter:drop-shadow(0 1px 0 rgba(36,59,83,.12))}
+
+/* Calm mode / reduced motion: no ambient particles at all */
+body.calm .season-fx{display:none}
+@media (prefers-reduced-motion:reduce){
+  .season-fx{display:none}
+}
 
 </style>
 </head>
@@ -1224,7 +1410,11 @@ D.SHOP = {
     {id:'ocean',     price:20, nm:['Ocean','Laut'],                     sw:['#2bb3c0','#a8e6f0','#f2fafc']},
     {id:'bubblegum', price:25, nm:['Bubblegum','Permen Karet'],         sw:['#f286b6','#ffd6e8','#fff5fa']},
     {id:'forest',    price:30, nm:['Forest','Hutan'],                   sw:['#8fb53f','#d4e8a8','#f6faf0']},
-    {id:'galaxy',    price:40, nm:['Galaxy','Galaksi'],                 sw:['#b8a1fb','#e0d4ff','#f5f3fc']}
+    {id:'galaxy',    price:40, nm:['Galaxy','Galaksi'],                 sw:['#b8a1fb','#e0d4ff','#f5f3fc']},
+    {id:'spring',    price:30, nm:['Spring','Musim Semi'],  season:true, ico:'flower',    sw:['#ef82a9','#78c88a','#fff6fa']},
+    {id:'summer',    price:30, nm:['Summer','Musim Panas'], season:true, ico:'sun2',      sw:['#f4c53d','#56c2e8','#fffdf2']},
+    {id:'autumn',    price:30, nm:['Autumn','Musim Gugur'], season:true, ico:'maple',     sw:['#e98f50','#d99a36','#fff7ef']},
+    {id:'winter',    price:30, nm:['Winter','Musim Dingin'],season:true, ico:'snowflake', sw:['#78aef0','#8fa3ee','#f4f8ff']}
   ],
   hats:[
     {id:'none',   price:0,  nm:['No hat','Tanpa topi']},
@@ -1523,10 +1713,10 @@ D.CARD_TOPICS = [
    ]},
   {id:'colors', ico:'colors', hue:'h-gold', coff:4, nm:['Colors','Warna'], quiz:'colors1',
     cards:[
-      {pic:'red',    big:'Red',    sub:'Bahasa: Merah',  sent:'The apple is red.',     say:'Red. The apple is red.'},
-      {pic:'blue',   big:'Blue',   sub:'Bahasa: Biru',   sent:'The sky is blue.',      say:'Blue. The sky is blue.'},
-      {pic:'yellow', big:'Yellow', sub:'Bahasa: Kuning', sent:'The banana is yellow.', say:'Yellow. The banana is yellow.'},
-      {pic:'green',  big:'Green',  sub:'Bahasa: Hijau',  sent:'The leaf is green.',    say:'Green. The leaf is green.'}
+      {pic:'red',    photo:{src:'assets/numbers/bunny-colors.jpeg', cols:4, i:0, w:2720, h:1530, band:[318,1385]}, big:'Red',    sub:'Bahasa: Merah',  sent:'The apple is red.',     say:'Red. The apple is red.'},
+      {pic:'blue',   photo:{src:'assets/numbers/bunny-colors.jpeg', cols:4, i:1, w:2720, h:1530, band:[318,1385]}, big:'Blue',   sub:'Bahasa: Biru',   sent:'The sky is blue.',      say:'Blue. The sky is blue.'},
+      {pic:'yellow', photo:{src:'assets/numbers/bunny-colors.jpeg', cols:4, i:2, w:2720, h:1530, band:[318,1385]}, big:'Yellow', sub:'Bahasa: Kuning', sent:'The banana is yellow.', say:'Yellow. The banana is yellow.'},
+      {pic:'green',  photo:{src:'assets/numbers/bunny-colors.jpeg', cols:4, i:3, w:2720, h:1530, band:[318,1385]}, big:'Green',  sub:'Bahasa: Hijau',  sent:'The leaf is green.',    say:'Green. The leaf is green.'}
     ]},
   {id:'fam', ico:'heart', hue:'h-gold', coff:2, nm:['My Family','Keluargaku'], quiz:'fam1',
     cards:[
@@ -1613,6 +1803,7 @@ D.T = {
   spendable:  ['{a} stars to spend','{a} bintang untuk dipakai'],
   earnedTotal:['{a} stars earned so far','{a} bintang terkumpul'],
   shopThemes: ['Themes','Tema'],
+  shopSeasons:['Seasonal themes','Tema Musiman'],
   shopHats:   ['Cali hats','Topi Cali'],
   buy:        ['Buy','Beli'],
   use:        ['Use','Pakai'],
@@ -1727,11 +1918,13 @@ D.T = {
   /* ---- Progress & statistics screen ---- */
   progressIntro:['Your learning journey, day by day','Perjalanan belajarmu, hari demi hari'],
   statsEmpty: ['Play a lesson and your stars will grow here!','Mainkan pelajaran dan bintangmu akan bertambah di sini!'],
-  rocketTitle:['My rocket progress','Progres roketku'],
+  rocketTitle:['Learning Journey','Perjalanan Belajar'],
   rocketReady:['Ready for takeoff! Play a lesson to lift off.','Siap meluncur! Mainkan pelajaran untuk terbang.'],
   rocketGo:   ['Great flying! Keep going!','Terbang hebat! Terus semangat!'],
   rocketAlmost:['Almost at the stars!','Hampir sampai bintang!'],
   rocketDone: ['You reached the stars! Amazing!','Kamu sampai bintang! Luar biasa!'],
+  rocketStart:['Start','Mulai'],
+  rocketTopics:['{a} of {b} topics learned','{a} dari {b} topik dipelajari'],
   statStars:  ['Stars earned','Bintang terkumpul'],
   statDays:   ['Days played','Hari bermain'],
   statStreak: ['Day streak','Hari beruntun'],
@@ -2003,6 +2196,11 @@ var ICONS = {
           '<path d="M46 24l12 14M58 24L46 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
   leaf:'<path d="M32 58C18 50 14 34 18 14c20-4 36 0 38 14 2 16-8 26-24 30z" fill="#95d5b2" '+INK+'/>'+
        '<path d="M34 52c-6-10-8-20-6-32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  snowflake:'<g fill="none" stroke="#5a93dc" stroke-width="4" stroke-linecap="round">'+
+       '<path d="M32 5v54M8.6 18.5l46.8 27M55.4 18.5L8.6 45.5"/>'+
+       '<path d="M25 10l7 6 7-6M25 54l7-6 7 6M11 25l9 1-1 9M53 25l-9 1 1 9M11 39l9-1-1-9M53 39l-9-1 1-9"/></g>',
+  maple:'<path d="M32 5l5 11 8-5-2 12 12-2-6 10 8 5-12 5 2 8-9-2-2 9h-8l-2-9-9 2 2-8-12-5 8-5-6-10 12 2-2-12 8 5z" fill="#e98f50" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'+
+        '<path d="M32 24v24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
   path:'<path d="M14 58c14-6 6-18 20-22s14-16 16-26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>'+
        '<circle cx="14" cy="58" r="6" fill="#3cb878" '+INK+'/><circle cx="50" cy="10" r="6" fill="#f2b300" '+INK+'/>',
   gear:'<circle cx="32" cy="32" r="10" fill="#edf2f6" '+INK+'/>'+
@@ -2075,6 +2273,7 @@ var LABELS = {
   star:'star', 'star-soft':'empty star', check:'check mark',
   'check-badge':'tick badge for true', 'x-badge':'cross badge for false',
   close:'close', speaker:'speaker', 'speaker-off':'speaker off', leaf:'calm leaf',
+  snowflake:'snowflake', maple:'maple leaf',
   path:'winding learning path', gear:'settings', retry:'try again', bulb:'hint', back:'back arrow', home:'home',
   eye:'eye', 'eye-off':'eye with a slash', shop:'shopping bag', mic:'microphone',
   chart:'bar chart', crown:'crown', rocket:'rocket',
@@ -3578,6 +3777,8 @@ function promptText(ex){
   if (!p) return '';
   return p.t ? p.t : h.tf(p.k, p.v);
 }
+/* bunny-colors.jpeg is one composed poster (title + all 4 colours), so the quiz
+   keeps the plain colour swatch icons for options — only the Learn card shows it. */
 function displayHtml(d){
   if (!d) return '';
   if (d.kind === 'num') {
@@ -4403,11 +4604,36 @@ learn.renderCard = function(autoSpeak){
   var colorIdx = (view.card + (t.coff||0)) % D.PASTELS.length;
   var color = D.PASTELS[colorIdx];
   var deep  = D.PASTEL_DEEP[colorIdx];
+  var photo = c.photo;
   var picHtml = isBunnyNum
     ? CAL.numPhoto(c.n, 'cardpic numphoto', D.oForm(c.n))
     : isNum
       ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 164, color)+'</span>'
-      : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 120)+'</span>';
+      : photo
+        ? (function(p){
+            var style, cls = 'cardpic numphoto';
+            if (p.band) {
+              /* sprite is a row of cells; `band` trims the empty margins so each
+                 card frames just its own bunny + label, undistorted. */
+              var rh = p.band[1] - p.band[0];
+              var k  = p.h / rh;                                  /* scale factor  */
+              var x  = p.cols > 1 ? (p.i * 100 / (p.cols - 1)) : 0;
+              var y  = 100 * (p.band[0] / p.h) * k / (k - 1);
+              style = 'background-position:'+x.toFixed(3)+'% '+y.toFixed(3)+'%;'
+                    + 'background-size:'+(p.cols*100)+'% '+(k*100).toFixed(2)+'%;';
+              cls += ' cell';
+            } else if (p.full) {
+              style = 'background-size:100% 100%;background-position:0% 0%;';
+              cls += ' wide';
+            } else {
+              var col = (p.i % p.cols) * (100 / Math.max(1, p.cols - 1));
+              var row = Math.floor(p.i / p.cols) * (100 / Math.max(1, (p.rows||1) - 1));
+              style = 'background-position:'+col+'% '+row+'%;background-size:'+(p.cols*100)+'% '+((p.rows||1)*100)+'%;';
+            }
+            return '<span class="'+cls+'" role="img" aria-label="'+h.esc(c.big)+'"'
+              + ' style="background-image:url(\''+p.src+'\');'+style+'"></span>';
+          })(photo)
+        : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 120)+'</span>';
 
   var endBtns = last
     ? '<button class="btn" id="againBtn" type="button">'+CAL.ico('retry',22,true)+' '+h.esc(h.t('learnAgain'))+'</button>'
@@ -4483,11 +4709,76 @@ var store = CAL.store = {};
 
 store.apply = function(){
   var sh = CAL.state.shop;
-  document.body.classList.remove('theme-sunset','theme-ocean','theme-bubblegum','theme-forest','theme-galaxy');
+  D.SHOP.themes.forEach(function(t){ document.body.classList.remove('theme-' + t.id); });
+  var active = null;
   if (sh.theme && sh.theme !== 'classic'){
-    var ok = D.SHOP.themes.some(function(t){ return t.id === sh.theme; });
-    if (ok) document.body.classList.add('theme-' + sh.theme);
+    D.SHOP.themes.forEach(function(t){ if (t.id === sh.theme) active = t; });
+    if (active) document.body.classList.add('theme-' + sh.theme);
   }
+  var seasonal = !!(active && active.season);
+  document.body.classList.toggle('has-season', seasonal);
+  store.seasonFx(seasonal ? active.id : null);
+};
+
+/* Seasonal ambience: falling snow / petals / leaves or rising summer bubbles.
+   Pure decoration (aria-hidden, pointer-events none): CSS hides the whole
+   layer in Calm mode and under prefers-reduced-motion. */
+store.seasonFx = function(season){
+  var old = document.querySelector('.season-fx');
+  if (old && old.parentNode) old.parentNode.removeChild(old);
+  if (!season) return;
+  var html = '';
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+  function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+  function span(cls, o, inner){
+    var st = 'left:' + rnd(0, 100).toFixed(2) + 'vw;width:' + o.size.toFixed(1) + 'px;height:' + o.size.toFixed(1) + 'px'
+           + ';--dur:' + o.dur.toFixed(2) + 's;--delay:' + (-rnd(0, o.dur)).toFixed(2) + 's'
+           + ';--drift:' + rnd(-(o.drift || 60), (o.drift || 60)).toFixed(0) + 'px'
+           + ';--rot:' + rnd(o.rotMin || 0, o.rotMax || 0).toFixed(0) + 'deg;--op:' + rnd(o.opMin, o.opMax).toFixed(2);
+    if (o.color) st += ';--c:' + o.color;
+    return '<span class="sf ' + cls + '" style="' + st + '">' + (inner || '') + '</span>';
+  }
+  var i, dur, size;
+  if (season === 'winter'){
+    for (i = 0; i < 21; i++){
+      dur = rnd(10, 19); size = rnd(5, 10);
+      html += span('sf-dot', { size:size, dur:dur, drift:55, opMin:.5, opMax:.9 });
+    }
+    for (i = 0; i < 9; i++){
+      dur = rnd(13, 23); size = rnd(14, 26);
+      html += span('sf-flake', { size:size, dur:dur, drift:70, rotMin:120, rotMax:360, opMin:.45, opMax:.8 }, CAL.ico('snowflake', 24, true));
+    }
+  } else if (season === 'spring'){
+    var pinks = ['#f6a5c2','#f7b8c9','#fbd3df','#f3a6c8'];
+    for (i = 0; i < 15; i++){
+      dur = rnd(8, 15); size = rnd(9, 16);
+      html += span('sf-petal', { size:size, dur:dur, drift:90, rotMin:180, rotMax:540, opMin:.65, opMax:.95, color:pick(pinks) });
+    }
+    for (i = 0; i < 7; i++){
+      dur = rnd(11, 18); size = rnd(15, 23);
+      html += span('sf-bloom', { size:size, dur:dur, drift:75, rotMin:120, rotMax:300, opMin:.6, opMax:.85 }, CAL.ico('flower', 22, true));
+    }
+  } else if (season === 'summer'){
+    for (i = 0; i < 20; i++){
+      dur = rnd(9, 17); size = rnd(9, 28);
+      html += span('sf-bubble', { size:size, dur:dur, drift:45, opMin:.45, opMax:.85 });
+    }
+  } else if (season === 'autumn'){
+    var leaves = ['#e98f50','#d99a36','#c96a3a','#e7b25a','#c8553d'];
+    for (i = 0; i < 17; i++){
+      dur = rnd(8, 15); size = rnd(10, 18);
+      html += span('sf-leaf', { size:size, dur:dur, drift:95, rotMin:240, rotMax:720, opMin:.65, opMax:.9, color:pick(leaves) });
+    }
+    for (i = 0; i < 7; i++){
+      dur = rnd(10, 18); size = rnd(15, 24);
+      html += span('sf-maple', { size:size, dur:dur, drift:80, rotMin:180, rotMax:420, opMin:.6, opMax:.85 }, CAL.ico('maple', 22, true));
+    }
+  }
+  var layer = document.createElement('div');
+  layer.className = 'season-fx season-fx-' + season;
+  layer.setAttribute('aria-hidden', 'true');
+  layer.innerHTML = html;
+  document.body.appendChild(layer);
 };
 
 function owned(id){ return !!CAL.state.shop.owned[id]; }
@@ -4505,7 +4796,9 @@ function themeCard(t){
     : (t.price === 0 || owned('th_'+t.id))
       ? '<button class="btn secondary" type="button" data-equip-theme="'+t.id+'">'+h.esc(h.t('use'))+'</button>'
       : '<button class="btn primary" type="button" data-buy-theme="'+t.id+'">'+h.esc(h.t('buy'))+' '+t.price+'</button>';
-  return '<div class="shopcard'+(inUse?' equipped':'')+'">'
+  var badge = (t.season && t.ico) ? '<span class="sbadge" aria-hidden="true">'+CAL.ico(t.ico,20,true)+'</span>' : '';
+  return '<div class="shopcard'+(inUse?' equipped':'')+(t.season?' season':'')+'">'
+    + badge
     + '<span class="svis"><span class="dots" aria-hidden="true">'
     +   '<span class="sd" style="background:'+t.sw[0]+'"></span>'
     +   '<span class="sd" style="background:'+t.sw[1]+'"></span>'
@@ -4550,7 +4843,9 @@ store.render = function(){
     + '</div>'
     + '<p class="progress">'+h.esc(h.tf('spendable',{a:st.stars}))+' &nbsp;·&nbsp; '+h.esc(h.tf('earnedTotal',{a:st.earned}))+'</p>'
     + '<h2 class="sec">'+h.esc(h.t('shopThemes'))+'</h2>'
-    + '<div class="shopgrid">'+D.SHOP.themes.map(themeCard).join('')+'</div>'
+    + '<div class="shopgrid">'+D.SHOP.themes.filter(function(t){ return !t.season; }).map(themeCard).join('')+'</div>'
+    + '<h2 class="sec">'+h.esc(h.t('shopSeasons'))+'</h2>'
+    + '<div class="shopgrid">'+D.SHOP.themes.filter(function(t){ return t.season; }).map(themeCard).join('')+'</div>'
     + '<h2 class="sec">'+h.esc(h.t('shopHats'))+'</h2>'
     + '<div class="shopgrid">'+D.SHOP.hats.map(hatCard).join('')+'</div>'
     + '</section>';
@@ -4805,25 +5100,135 @@ function badgesPanel(x){
   }).join('');
 }
 
-/* ---------- rocket progress: a friendly "how far you've flown" ---------- */
-function rocketPanel(x){
-  var p = pct(x.done, x.total);
-  var shipP = Math.min(Math.max(p, 4), 96); /* keep the rocket inside the track */
+/* ---------- rocket progress: a curved space journey with topic checkpoints ---------- */
+function rocketPanel(){
+  var topics = D.TOPICS.filter(function(t){ return !t.soon; }).map(function(t){
+    var ids = [];
+    (t.units || []).forEach(function(uid){
+      D.UNITS.forEach(function(u){ if (u.id === uid) ids = ids.concat(u.lessons); });
+    });
+    var done = ids.filter(h.lessonDone).length;
+    return { id:t.id, ico:t.ico, name:(t.nm[CAL.ui.lang]||t.nm[0]), done:done, total:ids.length, complete: ids.length>0 && done>=ids.length };
+  });
+  var totalLessons = 0, doneLessons = 0;
+  topics.forEach(function(tp){ totalLessons += tp.total; doneLessons += tp.done; });
+  var p = pct(doneLessons, totalLessons);
+  var topicsDone = topics.filter(function(tp){ return tp.complete; }).length;
   var msg = p >= 100 ? h.t('rocketDone')
           : p >= 75  ? h.t('rocketAlmost')
           : p > 0    ? h.t('rocketGo')
           : h.t('rocketReady');
-  var label = h.tf('of',{a:x.done, b:x.total}) + ' (' + p + '%)';
+  var label = h.tf('rocketTopics',{a:topicsDone, b:topics.length}) + ' · ' + h.tf('of',{a:doneLessons, b:totalLessons}) + ' (' + p + '%)';
+
+  /* layout: start point + one checkpoint per topic on one horizontal lane */
+  var n = topics.length;
+  var W = 760, H = 320, padX = 62, laneY = H / 2;
+  var stepX = n ? (W - padX*2) / n : (W - padX*2);
+  var pts = [];
+  for (var i=0; i<=n; i++){
+    pts.push({ x: padX + i * stepX, y: laneY });
+  }
+
+  /* smooth cubic path through the points */
+  function segPath(a, b){
+    var dx = (b.x - a.x) * 0.5;
+    return 'C '+(a.x+dx).toFixed(1)+' '+a.y.toFixed(1)+' '+(b.x-dx).toFixed(1)+' '+b.y.toFixed(1)+' '+b.x.toFixed(1)+' '+b.y.toFixed(1);
+  }
+  var d = 'M '+pts[0].x.toFixed(1)+' '+pts[0].y.toFixed(1);
+  for (var i=1; i<pts.length; i++) d += ' ' + segPath(pts[i-1], pts[i]);
+
+  /* map overall lesson progress onto the path; the rocket rides the exact
+     point where the glowing trail currently ends (same arc-length fraction) */
+  var prog = totalLessons ? doneLessons/totalLessons : 0;
+  var samples = [], totalLen = 0;
+  function pushSample(x, y){
+    if (samples.length){
+      var prev = samples[samples.length-1];
+      var ddx = x - prev.x, ddy = y - prev.y;
+      totalLen += Math.sqrt(ddx*ddx + ddy*ddy);
+    }
+    samples.push({ x:x, y:y, len:totalLen });
+  }
+  for (var si=1; si<pts.length; si++){
+    var a = pts[si-1], b = pts[si], cdx = (b.x - a.x) * 0.5;
+    var c1x = a.x + cdx, c1y = a.y, c2x = b.x - cdx, c2y = b.y;
+    for (var j = (si === 1 ? 0 : 1); j <= 50; j++){
+      var t = j / 50, mt = 1 - t;
+      pushSample(
+        mt*mt*mt*a.x + 3*mt*mt*t*c1x + 3*mt*t*t*c2x + t*t*t*b.x,
+        mt*mt*mt*a.y + 3*mt*mt*t*c1y + 3*mt*t*t*c2y + t*t*t*b.y
+      );
+    }
+  }
+  var rpos = pts[0];
+  if (samples.length && totalLen > 0 && prog > 0){
+    var target = prog * totalLen, k = 1;
+    while (k < samples.length && samples[k].len < target) k++;
+    var s0 = samples[k-1], s1 = samples[Math.min(k, samples.length-1)];
+    var span = s1.len - s0.len;
+    var frac = span > 0 ? (target - s0.len) / span : 0;
+    rpos = { x: s0.x + (s1.x - s0.x) * frac, y: s0.y + (s1.y - s0.y) * frac };
+  }
+
+  /* space background decorations (deterministic) */
+  var stars = '';
+  var starPts = [[40,30,2.2],[120,90,1.5],[200,40,2.8],[310,70,1.6],[430,35,2.4],[540,85,1.8],[640,45,2.6],[700,100,1.4],[90,260,1.8],[260,270,2.2],[470,255,1.6],[610,275,2.0],[730,240,1.5],[360,150,1.2],[160,170,1.0],[580,160,1.3],[680,190,1.1],[30,180,1.4]];
+  starPts.forEach(function(s, idx){
+    stars += '<circle cx="'+s[0]+'" cy="'+s[1]+'" r="'+s[2]+'" fill="#fff" opacity="'+(0.35 + (idx%3)*0.2).toFixed(2)+'"/>';
+  });
+  /* a couple of little planets */
+  stars += '<circle cx="690" cy="58" r="18" fill="#7c5cff" opacity="0.35"/><circle cx="684" cy="52" r="5" fill="#b197fc" opacity="0.35"/>';
+  stars += '<circle cx="95" cy="58" r="10" fill="#4dabf7" opacity="0.25"/>';
+  stars += '<path d="M668 58c10-8 30-8 44 0" fill="none" stroke="#d0bfff" stroke-width="2" opacity="0.35" stroke-linecap="round"/>';
+
+  /* checkpoints (start + each topic) */
+  var markers = '';
+  function marker(pt, cls, icon, label, sub, above){
+    var lx = (pt.x / W * 100);
+    var ly = (pt.y / H * 100);
+    var labClass = above ? ' above' : ' below';
+    markers += '<div class="rj-node '+cls+'" style="left:'+lx+'%;top:'+ly+'%">'
+      + '<span class="rj-dot" aria-hidden="true">'+CAL.ico(icon, 20, true)+'</span>'
+      + '<span class="rj-lab'+labClass+'"><span class="rj-name">'+h.esc(label)+'</span>'
+      + (sub ? '<span class="rj-sub">'+h.esc(sub)+'</span>' : '')
+      + '</span></div>';
+  }
+  /* one horizontal lane: Start label above, topic labels alternate below/above */
+  marker(pts[0], (p>0 ? 'done' : 'here'), 'path', h.t('rocketStart'), '', true);
+  topics.forEach(function(tp, ti){
+    var pt = pts[ti+1];
+    var cls = tp.complete ? 'done' : (tp.done > 0 ? 'here' : 'todo');
+    var sub = tp.done + '/' + tp.total;
+    marker(pt, cls, tp.ico, tp.name, sub, ti % 2 === 1);
+  });
+
+  var rLeft = (rpos.x / W * 100);
+  var rTop = (rpos.y / H * 100);
+  var dashOffset = (1000 - (prog * 1000)).toFixed(1);
+
   return '<div class="panel rocket-panel">'
     + '<h2>'+CAL.ico('rocket',24,true)+' '+h.esc(h.t('rocketTitle'))+'</h2>'
-    + '<div class="rocket-wrap">'
-    +   '<div class="rocket-track" role="img" aria-label="'+h.esc(h.t('rocketTitle')+': '+label)+'">'
-    +     '<span class="rocket-fill" style="width:'+p+'%"></span>'
-    +     '<span class="rocket-ship" style="left:'+shipP+'%"><span class="rocket-bob">'+CAL.ico('rocket',40,true)+'</span></span>'
-    +   '</div>'
-    +   '<span class="rocket-goal" aria-hidden="true">'+CAL.ico('star',28,true)+'</span>'
+    + '<div class="rj rj-space" style="aspect-ratio:'+W+' / '+H+'" role="img" aria-label="'+h.esc(h.t('rocketTitle')+': '+label)+'">'
+    +   '<svg class="rj-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+    +     '<defs>'
+    +       '<linearGradient id="rjSpaceBg" x1="0%" y1="0%" x2="100%" y2="100%">'
+    +         '<stop offset="0%" stop-color="#1a1b4b"/><stop offset="55%" stop-color="#243b7a"/><stop offset="100%" stop-color="#2b1f5e"/>'
+    +       '</linearGradient>'
+    +       '<linearGradient id="rjGrad" x1="0%" y1="0%" x2="100%" y2="0%">'
+    +         '<stop offset="0%" stop-color="#7fd7ff"/><stop offset="50%" stop-color="#b197fc"/><stop offset="100%" stop-color="#ffd45e"/>'
+    +       '</linearGradient>'
+    +       '<filter id="rjGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    +     '</defs>'
+    +     '<rect x="0" y="0" width="'+W+'" height="'+H+'" rx="22" fill="url(#rjSpaceBg)"/>'
+    +     stars
+    +     '<path d="'+d+'" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="12" stroke-linecap="round"/>'
+    +     '<path d="'+d+'" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>'
+    +     (prog > 0 ? '<path d="'+d+'" fill="none" stroke="url(#rjGrad)" stroke-width="7" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="'+dashOffset+'" filter="url(#rjGlow)"/>' : '')
+    +   '</svg>'
+    +   markers
+    +   '<div class="rj-rocket" style="left:'+rLeft+'%;top:'+rTop+'%" aria-hidden="true"><span class="rocket-bob">'+CAL.ico('rocket',44,true)+'</span></div>'
     + '</div>'
-    + '<p class="note">'+CAL.ico('leaf',18,true)+' '+h.esc(msg)+' <span class="rocket-count">'+h.esc(label)+'</span></p>'
+    + '<p class="note rj-summary">'+CAL.ico('leaf',18,true)+' '+h.esc(msg)+' <span class="rocket-count">'+h.esc(label)+'</span></p>'
     + '</div>';
 }
 

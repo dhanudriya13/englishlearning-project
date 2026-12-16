@@ -18,6 +18,8 @@ function promptText(ex){
   if (!p) return '';
   return p.t ? p.t : h.tf(p.k, p.v);
 }
+/* bunny-colors.jpeg is one composed poster (title + all 4 colours), so the quiz
+   keeps the plain colour swatch icons for options — only the Learn card shows it. */
 function displayHtml(d){
   if (!d) return '';
   if (d.kind === 'num') {

@@ -73,11 +73,36 @@ learn.renderCard = function(autoSpeak){
   var colorIdx = (view.card + (t.coff||0)) % D.PASTELS.length;
   var color = D.PASTELS[colorIdx];
   var deep  = D.PASTEL_DEEP[colorIdx];
+  var photo = c.photo;
   var picHtml = isBunnyNum
     ? CAL.numPhoto(c.n, 'cardpic numphoto', D.oForm(c.n))
     : isNum
       ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 164, color)+'</span>'
-      : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 120)+'</span>';
+      : photo
+        ? (function(p){
+            var style, cls = 'cardpic numphoto';
+            if (p.band) {
+              /* sprite is a row of cells; `band` trims the empty margins so each
+                 card frames just its own bunny + label, undistorted. */
+              var rh = p.band[1] - p.band[0];
+              var k  = p.h / rh;                                  /* scale factor  */
+              var x  = p.cols > 1 ? (p.i * 100 / (p.cols - 1)) : 0;
+              var y  = 100 * (p.band[0] / p.h) * k / (k - 1);
+              style = 'background-position:'+x.toFixed(3)+'% '+y.toFixed(3)+'%;'
+                    + 'background-size:'+(p.cols*100)+'% '+(k*100).toFixed(2)+'%;';
+              cls += ' cell';
+            } else if (p.full) {
+              style = 'background-size:100% 100%;background-position:0% 0%;';
+              cls += ' wide';
+            } else {
+              var col = (p.i % p.cols) * (100 / Math.max(1, p.cols - 1));
+              var row = Math.floor(p.i / p.cols) * (100 / Math.max(1, (p.rows||1) - 1));
+              style = 'background-position:'+col+'% '+row+'%;background-size:'+(p.cols*100)+'% '+((p.rows||1)*100)+'%;';
+            }
+            return '<span class="'+cls+'" role="img" aria-label="'+h.esc(c.big)+'"'
+              + ' style="background-image:url(\''+p.src+'\');'+style+'"></span>';
+          })(photo)
+        : '<span class="cardpic picdot" style="--pb:'+color+'">'+CAL.ico(c.pic, 120)+'</span>';
 
   var endBtns = last
     ? '<button class="btn" id="againBtn" type="button">'+CAL.ico('retry',22,true)+' '+h.esc(h.t('learnAgain'))+'</button>'

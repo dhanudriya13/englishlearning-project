@@ -199,6 +199,11 @@ var ICONS = {
           '<path d="M46 24l12 14M58 24L46 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
   leaf:'<path d="M32 58C18 50 14 34 18 14c20-4 36 0 38 14 2 16-8 26-24 30z" fill="#95d5b2" '+INK+'/>'+
        '<path d="M34 52c-6-10-8-20-6-32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  snowflake:'<g fill="none" stroke="#5a93dc" stroke-width="4" stroke-linecap="round">'+
+       '<path d="M32 5v54M8.6 18.5l46.8 27M55.4 18.5L8.6 45.5"/>'+
+       '<path d="M25 10l7 6 7-6M25 54l7-6 7 6M11 25l9 1-1 9M53 25l-9 1 1 9M11 39l9-1-1-9M53 39l-9-1 1-9"/></g>',
+  maple:'<path d="M32 5l5 11 8-5-2 12 12-2-6 10 8 5-12 5 2 8-9-2-2 9h-8l-2-9-9 2 2-8-12-5 8-5-6-10 12 2-2-12 8 5z" fill="#e98f50" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'+
+        '<path d="M32 24v24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
   path:'<path d="M14 58c14-6 6-18 20-22s14-16 16-26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>'+
        '<circle cx="14" cy="58" r="6" fill="#3cb878" '+INK+'/><circle cx="50" cy="10" r="6" fill="#f2b300" '+INK+'/>',
   gear:'<circle cx="32" cy="32" r="10" fill="#edf2f6" '+INK+'/>'+
@@ -271,6 +276,7 @@ var LABELS = {
   star:'star', 'star-soft':'empty star', check:'check mark',
   'check-badge':'tick badge for true', 'x-badge':'cross badge for false',
   close:'close', speaker:'speaker', 'speaker-off':'speaker off', leaf:'calm leaf',
+  snowflake:'snowflake', maple:'maple leaf',
   path:'winding learning path', gear:'settings', retry:'try again', bulb:'hint', back:'back arrow', home:'home',
   eye:'eye', 'eye-off':'eye with a slash', shop:'shopping bag', mic:'microphone',
   chart:'bar chart', crown:'crown', rocket:'rocket',

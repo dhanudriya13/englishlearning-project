@@ -22,9 +22,16 @@ Inside a lesson or a Learn card, a **Home** button (house icon) returns one step
 that section's list — the Quiz path or the Learn topic list — not all the way back to
 the picker (use the brand button or the "{Topic} · Topics" chip for that).
 
-Store: children spend stars on 5 color themes and 4 hats for Cali. Spending is always a
-confirmed, deliberate choice; stars are re-earnable by replaying; owned items re-equip for
-free forever; "not enough stars" is a gentle nudge — nothing is ever taken away or lost.
+Store: children spend stars on 5 color themes, 4 seasonal themes (Spring, Summer, Autumn,
+Winter — 30 stars each, grouped under "Seasonal themes") and 4 hats for Cali. Each seasonal
+theme brings its own atmosphere, not just a palette: Spring has falling petals and blossoms,
+Summer has rising bubbles and a sunny glow, Autumn has tumbling leaves, and Winter has a
+snowfall layer with snowflakes. Seasonal themes also decorate shared components (top-bar and
+tab-bar trim, section-heading marks, card watermarks, Cali's hero aura/ground and glossy
+primary buttons). All of it is decoration and respects Calm mode and reduced motion — the
+ambient layer is hidden and animations stop. Spending is always a confirmed, deliberate
+choice; stars are re-earnable by replaying; owned items re-equip for free forever; "not
+enough stars" is a gentle nudge — nothing is ever taken away or lost.
 
 Progress: the statistics tab shows the child's own journey — lifetime counters (stars earned,
 days played, day streak + best streak, lessons done, golden stickers, correct-answer %,
@@ -59,7 +66,7 @@ js/08-rewards.js    sticker book
 js/09-settings.js   profiles, sound/calm/language, voice speed + fallback voice, teacher "unlock all", reset
 js/10-birthday.js   My Birthday activity
 js/11-learn.js      Learn tab: unscored study cards (PRD §4.3) with a "Try the quiz" bridge
-js/12-store.js      Store: spend stars on color themes and Cali hats (voluntary, nothing lost)
+js/12-store.js      Store: spend stars on color/seasonal themes and Cali hats (voluntary, nothing lost)
 js/13-topics.js     topic picker (first screen): choose a topic, then Learn / Quiz show only that topic
 js/14-progress.js   Progress tab: statistics cards, 7-day star chart, chapter bars, milestone badges
 js/99-app.js        boot
