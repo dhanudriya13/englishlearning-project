@@ -22,7 +22,9 @@ async function pickTopic(page){
     if (!(await page.locator('body.picking').count())) return;
     const tile = page.locator('[data-topic="calendar"].ttile');
     if (!(await tile.count())) return;
-    await tile.click();
+    await tile.click();                                   /* opens the objective dropdown */
+    const start = page.locator('[data-start-topic="calendar"]');
+    if (await start.count()) await start.click();
     page.__pickShimHit = (page.__pickShimHit || 0) + 1;   /* node-side counter for checks */
     await waitReady(page);                                /* app settled on Learn after the pick */
   } catch (e) { /* never break a QA flow just because the picker was odd */ }

@@ -732,14 +732,41 @@ body.theme-winter   {--bg:#f4f8ff; --paper-2:#e1ecfb; --accent:#78aef0; --accent
 /* ================= TOPIC PICKER ================= */
 /* first screen: one big tile per topic, dimmed "coming soon" placeholders.
    While it is up, the tab bar and sidebar are hidden via body.picking. */
-.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:16px 0}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:16px 0;align-items:start}
+.tpick{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tpick .ttile{width:100%}
 .ttile{
+  position:relative;
   min-height:150px;padding:16px 12px;text-align:center;cursor:pointer;color:var(--ink);
   background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);
   box-shadow:0 var(--edge) 0 var(--ink);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   transition:transform var(--t-fast) var(--spring),box-shadow var(--t-fast) ease,filter var(--t-fast) ease;
 }
+.ttile .lobjhint{
+  display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:3px 11px;
+  border:2px solid var(--ink);border-radius:999px;background:var(--paper);
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:.78rem;line-height:1.2;color:var(--ink);
+}
+.ttile .lobjhint .ic{color:var(--ink)}
+.ttile .lobjhint .chev{
+  width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;
+  border-top:5px solid currentColor;transition:transform var(--t-fast) ease;
+}
+.tpick.open .ttile .lobjhint .chev{transform:rotate(180deg)}
+.tpick.open .ttile{box-shadow:0 2px 0 var(--ink);transform:translateY(2px)}
+.tobj{
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);
+  box-shadow:0 var(--edge) 0 var(--ink);padding:12px 14px;text-align:left;
+  animation:rise-in var(--t) var(--spring);
+}
+.tobj[hidden]{display:none}
+.tobj .objhead{
+  margin:0;display:flex;align-items:center;gap:6px;
+  font-family:'Fredoka',sans-serif;font-weight:700;font-size:1rem;color:var(--ink);
+}
+.tobj .objtxt{margin:6px 0 10px;font-size:.95rem;line-height:1.42;color:var(--ink)}
+.tobj .btn{width:100%;min-height:54px;font-size:1.05rem}
 .ttile:hover{filter:brightness(.94)}
 .ttile:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
 .ttile .lico{min-height:52px}
@@ -1755,35 +1782,47 @@ D.TOPICS = [
   { id:'calendar', hue:'h-blue',   ico:'calendar', coff:0,
     nm:['My Calendar','Kalender Saya'],
     dsc:['Days, months and birthdays','Hari, bulan, dan ulang tahun'],
+    obj:['Use ordinal numbers (1st–31st), name the days and months, use in and on for dates, and talk about my birthday.',
+         'Memakai angka urutan (ke-1–ke-31), menyebut hari dan bulan, memakai in dan on untuk tanggal, dan menceritakan ulang tahunku.'],
     units:['ord','days','mon','pre','party','bd'],
     cards:['ord1','ord2','ord3','days','mon','pre'] },
   { id:'colors', hue:'h-gold',  ico:'colors', coff:4,
     nm:['Colors','Warna'],
     dsc:['Red, blue, yellow and green','Merah, biru, kuning, dan hijau'],
+    obj:['Name the colours red, blue, yellow and green, and use them in simple sentences like “The apple is red.”',
+         'Menyebut warna merah, biru, kuning, dan hijau, serta memakainya dalam kalimat sederhana seperti “The apple is red.”'],
     units:['colors'],
     cards:['colors'] },
   { id:'family', hue:'h-gold',   ico:'heart', coff:2,
     nm:['My Family','Keluargaku'],
     dsc:['Father, mother, brother and sister','Ayah, ibu, saudara laki-laki, dan saudara perempuan'],
+    obj:['Name family members — father, mother, brother and sister — and introduce them with “This is my …”.',
+         'Menyebut anggota keluarga — ayah, ibu, saudara laki-laki, dan saudara perempuan — serta memperkenalkannya dengan “This is my …”.'],
     units:['fam'],
     cards:['fam'] },
   { id:'hobbies', hue:'h-blue',  ico:'hobbies', coff:5,
     nm:['Hobbies','Hobi'],
     dsc:['Reading, singing, drawing and swimming','Membaca, bernyanyi, menggambar, dan berenang'],
+    obj:['Name hobbies — reading, singing, drawing and swimming — and say what I like with “I like …”.',
+         'Menyebut hobi — membaca, bernyanyi, menggambar, dan berenang — serta mengatakan yang aku suka dengan “I like …”.'],
     units:['hob'],
     cards:['hob'] },
   { id:'vegetables', hue:'h-green', ico:'carrot', coff:6,
     nm:['Vegetables','Sayuran'],
     dsc:['Carrot, tomato, corn and cabbage','Wortel, tomat, jagung, dan kubis'],
+    obj:['Name vegetables — carrot, tomato, corn and cabbage — and describe their colours in simple sentences.',
+         'Menyebut sayuran — wortel, tomat, jagung, dan kubis — serta mendeskripsikan warnanya dalam kalimat sederhana.'],
     units:['veg'],
     cards:['veg'] },
   { id:'animals', hue:'h-green',  ico:'lion', coff:1,
     nm:['Animals','Hewan'],
     dsc:['Animal names and sounds','Nama dan suara hewan'],
+    obj:['Name animals and their sounds.','Menyebut nama dan suara hewan.'],
     units:[], cards:[], soon:true },
   { id:'food',   hue:'h-orange', ico:'melon', coff:3,
     nm:['Food & Drinks','Makanan & Minuman'],
     dsc:['Yummy food and drinks','Makanan dan minuman enak'],
+    obj:['Name food and drinks in English.','Menyebut nama makanan dan minuman dalam bahasa Inggris.'],
     units:[], cards:[], soon:true }
 ];
 D.TOPIC_DEFAULT = 'calendar';
@@ -1821,6 +1860,9 @@ D.T = {
   topics:     ['Topics','Topik'],
   pickTitle:  ['What do you want to learn today?','Apa yang ingin kamu pelajari hari ini?'],
   pickNote:   ['Pick a topic to start. You can change it any time.','Pilih topik untuk mulai. Kamu bisa menggantinya kapan saja.'],
+  objective:  ['Learning objective','Tujuan pembelajaran'],
+  objectiveShort:['Objective','Tujuan'],
+  objStart:   ['Start learning','Mulai belajar'],
   soonLbl:    ['Coming soon','Segera hadir'],
   soonTip:    ['This topic is coming soon. Try another one!','Topik ini segera hadir. Coba yang lain ya!'],
   changeTopic:['Change topic','Ganti topik'],
@@ -4949,8 +4991,19 @@ topics.render = function(){
       return '<button class="ttile soon" type="button" data-topic="'+t.id+'" aria-disabled="true">'
         + label + '<span class="soon-pill">'+h.esc(h.t('soonLbl'))+'</span></button>';
     }
-    return '<button class="ttile '+t.hue+'" style="background:'+tileColor+'" type="button" data-topic="'+t.id+'">'
-      + label + '</button>';
+    var obj = (t.obj && t.obj[CAL.ui.lang]) || '';
+    return '<div class="tpick" data-tpick="'+t.id+'">'
+      + '<button class="ttile '+t.hue+'" style="background:'+tileColor+'" type="button" data-topic="'+t.id
+      + '" aria-expanded="false" aria-controls="tobj-'+t.id+'">'
+      +   label
+      +   '<span class="lobjhint" aria-hidden="true">'+CAL.ico('bulb',16,true)+' '+h.esc(h.t('objectiveShort'))+' <span class="chev"></span></span>'
+      + '</button>'
+      + '<div class="tobj" id="tobj-'+t.id+'" hidden>'
+      +   '<p class="objhead">'+CAL.ico('bulb',18,true)+' '+h.esc(h.t('objective'))+'</p>'
+      +   '<p class="objtxt">'+h.esc(obj)+'</p>'
+      +   '<button class="btn primary" type="button" data-start-topic="'+t.id+'">'+h.esc(h.t('objStart'))+'</button>'
+      + '</div>'
+      + '</div>';
   }).join('');
 
   h.$('app').innerHTML =
@@ -4963,6 +5016,15 @@ topics.render = function(){
     + '<div class="pick-grid">'+cards+'</div>'
     + '</section>';
 
+  function closePicker(except){
+    CAL.vars.app.querySelectorAll('.tpick.open').forEach(function(w){
+      if (w === except) return;
+      w.classList.remove('open');
+      var tl = w.querySelector('.ttile'); if (tl) tl.setAttribute('aria-expanded', 'false');
+      var pn = w.querySelector('.tobj'); if (pn) pn.hidden = true;
+    });
+  }
+
   CAL.vars.app.querySelectorAll('[data-topic]').forEach(function(b){
     b.addEventListener('click', function(){
       var id = b.getAttribute('data-topic');
@@ -4972,6 +5034,35 @@ topics.render = function(){
         CAL.sfx.tap();
         return;
       }
+      /* tapping a topic opens its learning-objective dropdown; tapping it
+         again (or another topic) closes it */
+      var wrap = b.parentNode;
+      var panel = h.$('tobj-' + id);
+      var wasOpen = wrap.classList.contains('open');
+      closePicker(wrap);
+      if (wasOpen){
+        wrap.classList.remove('open');
+        b.setAttribute('aria-expanded', 'false');
+        if (panel) panel.hidden = true;
+      } else {
+        wrap.classList.add('open');
+        b.setAttribute('aria-expanded', 'true');
+        if (panel){
+          panel.hidden = false;
+          if (panel.scrollIntoView){
+            try { panel.scrollIntoView({ block:'nearest' }); } catch(e){}
+          }
+        }
+      }
+      CAL.sfx.tap();
+    });
+  });
+
+  CAL.vars.app.querySelectorAll('[data-start-topic]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-start-topic');
+      var t = h.topicById(id);
+      if (!t || t.soon) return;
       CAL.sfx.select();
       CAL.ui.topic = id;
       h.savePrefs();

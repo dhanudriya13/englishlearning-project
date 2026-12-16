@@ -96,6 +96,10 @@ async function run(){
     ok(await page0.locator('.ttile.soon').count() === 2, 'two coming-soon tiles');
     ok((await page0.locator('.ttile.soon').count()) >= 0 && await page0.locator('.soon-pill').count() === 2,
        'coming-soon tiles carry a visible pill');
+    ok(await page0.locator('.tpick').count() === 5, 'five selectable topics with objective dropdowns');
+    ok(await page0.locator('.tpick .tobj[hidden]').count() === 5, 'objective dropdowns start closed');
+    ok(await page0.evaluate(() => CAL.D.TOPICS.filter(t => !t.soon).every(t => t.obj && t.obj[0] && t.obj[1])),
+       'every topic has an English and Indonesian learning objective');
     await page0.screenshot({ path: OUT + '/00-picker-360.png' });
 
     await page0.click('.ttile.soon', { force: true });   /* aria-disabled still fires the gentle toast */
@@ -103,6 +107,19 @@ async function run(){
     ok(await page0.locator('#toast').count() === 1, 'soon tap shows a gentle toast');
 
     await page0.click('[data-topic="calendar"].ttile');
+    ok(await page0.locator('#tobj-calendar:not([hidden])').count() === 1,
+       'tapping a topic opens its learning objective dropdown');
+    ok((await page0.locator('#tobj-calendar .objtxt').innerText()).length > 20,
+       'My Calendar learning objective text shown');
+    ok(await page0.evaluate(() => document.querySelector('[data-topic="calendar"]').getAttribute('aria-expanded') === 'true'),
+       'topic tile reports aria-expanded while open');
+    await page0.waitForTimeout(250);
+    await page0.screenshot({ path: OUT + '/00b-picker-objective-360.png' });
+    await page0.click('[data-topic="calendar"].ttile');
+    ok(await page0.locator('#tobj-calendar[hidden]').count() === 1,
+       'tapping the same topic again closes the dropdown');
+    await page0.click('[data-topic="calendar"].ttile');
+    await page0.click('[data-start-topic="calendar"]');
     await page0.waitForSelector('.ltile');
     ok(await page0.locator('.ltile').count() === 6, 'My Calendar lands on Learn with 6 tiles');
     ok(await page0.evaluate(() => !document.body.classList.contains('picking')), 'picking removed after choosing');
@@ -118,6 +135,10 @@ async function run(){
 
     /* Colors topic (from colors.pdf): real topic with 4 learn cards + 1 quiz */
     await page0.click('[data-topic="colors"].ttile');
+    ok(await page0.locator('#tobj-colors:not([hidden])').count() === 1
+       && (await page0.locator('#tobj-colors .objtxt').innerText()).length > 20,
+       'Colors learning objective dropdown shown');
+    await page0.click('[data-start-topic="colors"]');
     await page0.waitForSelector('.ltile');
     ok(await page0.locator('.ltile').count() === 1, 'Colors topic lists its learn set');
     await page0.click('.ltile');
@@ -143,6 +164,10 @@ async function run(){
       await page0.click('#pickChip');
       await page0.waitForSelector('.ttile');
       await page0.click('[data-topic="'+t.id+'"].ttile');
+      ok(await page0.locator('#tobj-'+t.id+':not([hidden])').count() === 1
+         && (await page0.locator('#tobj-'+t.id+' .objtxt').innerText()).length > 20,
+         t.id + ' learning objective dropdown shown');
+      await page0.click('[data-start-topic="'+t.id+'"]');
       await page0.waitForSelector('.ltile');
       ok(await page0.locator('.ltile').count() === 1, t.id + ' topic lists its learn set');
       await page0.click('.ltile');

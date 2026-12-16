@@ -30,8 +30,19 @@ topics.render = function(){
       return '<button class="ttile soon" type="button" data-topic="'+t.id+'" aria-disabled="true">'
         + label + '<span class="soon-pill">'+h.esc(h.t('soonLbl'))+'</span></button>';
     }
-    return '<button class="ttile '+t.hue+'" style="background:'+tileColor+'" type="button" data-topic="'+t.id+'">'
-      + label + '</button>';
+    var obj = (t.obj && t.obj[CAL.ui.lang]) || '';
+    return '<div class="tpick" data-tpick="'+t.id+'">'
+      + '<button class="ttile '+t.hue+'" style="background:'+tileColor+'" type="button" data-topic="'+t.id
+      + '" aria-expanded="false" aria-controls="tobj-'+t.id+'">'
+      +   label
+      +   '<span class="lobjhint" aria-hidden="true">'+CAL.ico('bulb',16,true)+' '+h.esc(h.t('objectiveShort'))+' <span class="chev"></span></span>'
+      + '</button>'
+      + '<div class="tobj" id="tobj-'+t.id+'" hidden>'
+      +   '<p class="objhead">'+CAL.ico('bulb',18,true)+' '+h.esc(h.t('objective'))+'</p>'
+      +   '<p class="objtxt">'+h.esc(obj)+'</p>'
+      +   '<button class="btn primary" type="button" data-start-topic="'+t.id+'">'+h.esc(h.t('objStart'))+'</button>'
+      + '</div>'
+      + '</div>';
   }).join('');
 
   h.$('app').innerHTML =
@@ -44,6 +55,15 @@ topics.render = function(){
     + '<div class="pick-grid">'+cards+'</div>'
     + '</section>';
 
+  function closePicker(except){
+    CAL.vars.app.querySelectorAll('.tpick.open').forEach(function(w){
+      if (w === except) return;
+      w.classList.remove('open');
+      var tl = w.querySelector('.ttile'); if (tl) tl.setAttribute('aria-expanded', 'false');
+      var pn = w.querySelector('.tobj'); if (pn) pn.hidden = true;
+    });
+  }
+
   CAL.vars.app.querySelectorAll('[data-topic]').forEach(function(b){
     b.addEventListener('click', function(){
       var id = b.getAttribute('data-topic');
@@ -53,6 +73,35 @@ topics.render = function(){
         CAL.sfx.tap();
         return;
       }
+      /* tapping a topic opens its learning-objective dropdown; tapping it
+         again (or another topic) closes it */
+      var wrap = b.parentNode;
+      var panel = h.$('tobj-' + id);
+      var wasOpen = wrap.classList.contains('open');
+      closePicker(wrap);
+      if (wasOpen){
+        wrap.classList.remove('open');
+        b.setAttribute('aria-expanded', 'false');
+        if (panel) panel.hidden = true;
+      } else {
+        wrap.classList.add('open');
+        b.setAttribute('aria-expanded', 'true');
+        if (panel){
+          panel.hidden = false;
+          if (panel.scrollIntoView){
+            try { panel.scrollIntoView({ block:'nearest' }); } catch(e){}
+          }
+        }
+      }
+      CAL.sfx.tap();
+    });
+  });
+
+  CAL.vars.app.querySelectorAll('[data-start-topic]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-start-topic');
+      var t = h.topicById(id);
+      if (!t || t.soon) return;
       CAL.sfx.select();
       CAL.ui.topic = id;
       h.savePrefs();

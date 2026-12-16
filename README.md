@@ -13,9 +13,11 @@ name, colours and sounds. No hearts, no timers, no failure screens, no competiti
 Navigation: a **topic picker** (first screen) → **Learn** (study material, no stars) · **Quiz** (the lesson path) · **Stickers** · **Progress** (statistics) · **Store** · **Settings**.
 
 On every load the app opens on a topic picker — "What do you want to learn today?"
-with Cali the bunny. The child taps a topic, then continues into Learn / Quiz exactly
-as before, and those two screens now show only the chosen topic's material (the
-`"{Topic} · Topics"` chip at the top, or the brand button, jumps back to the picker).
+with Cali the bunny. Tapping a topic opens a dropdown with that topic's **learning
+objective** (English/Bahasa Indonesia) and a **Start learning** button; the child then
+continues into Learn / Quiz, and those two screens show only the chosen topic's
+material (the `"{Topic} · Topics"` chip at the top, or the brand button, jumps back to
+the picker).
 "Coming soon" placeholder tiles are gentle — tapping one shows a toast, never an error.
 Stickers, Store and Settings stay global. The choice is remembered in `cal_prefs`.
 Inside a lesson or a Learn card, a **Home** button (house icon) returns one step to
@@ -92,6 +94,7 @@ Topics are data too, in `D.TOPICS` (`js/01-content.js`). Each topic:
   coff:0,                 // colour offset into D.PASTEL_DEEP (tile colour)
   nm:['My Calendar','Kalender Saya'],   // name [EN, ID]
   dsc:['…','…'],          // short description [EN, ID]
+  obj:['…','…'],          // learning objective shown in the dropdown [EN, ID]
   units:['ord','days','mon','pre','party','bd'], // Quiz units (ids from D.UNITS)
   cards:['ord1','ord2','ord3','days','mon','pre'] // Learn card sets (ids from D.CARD_TOPICS)
 }

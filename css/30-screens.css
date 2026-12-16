@@ -393,14 +393,41 @@
 /* ================= TOPIC PICKER ================= */
 /* first screen: one big tile per topic, dimmed "coming soon" placeholders.
    While it is up, the tab bar and sidebar are hidden via body.picking. */
-.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:16px 0}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:16px 0;align-items:start}
+.tpick{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tpick .ttile{width:100%}
 .ttile{
+  position:relative;
   min-height:150px;padding:16px 12px;text-align:center;cursor:pointer;color:var(--ink);
   background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);
   box-shadow:0 var(--edge) 0 var(--ink);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   transition:transform var(--t-fast) var(--spring),box-shadow var(--t-fast) ease,filter var(--t-fast) ease;
 }
+.ttile .lobjhint{
+  display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:3px 11px;
+  border:2px solid var(--ink);border-radius:999px;background:var(--paper);
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:.78rem;line-height:1.2;color:var(--ink);
+}
+.ttile .lobjhint .ic{color:var(--ink)}
+.ttile .lobjhint .chev{
+  width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;
+  border-top:5px solid currentColor;transition:transform var(--t-fast) ease;
+}
+.tpick.open .ttile .lobjhint .chev{transform:rotate(180deg)}
+.tpick.open .ttile{box-shadow:0 2px 0 var(--ink);transform:translateY(2px)}
+.tobj{
+  background:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);
+  box-shadow:0 var(--edge) 0 var(--ink);padding:12px 14px;text-align:left;
+  animation:rise-in var(--t) var(--spring);
+}
+.tobj[hidden]{display:none}
+.tobj .objhead{
+  margin:0;display:flex;align-items:center;gap:6px;
+  font-family:'Fredoka',sans-serif;font-weight:700;font-size:1rem;color:var(--ink);
+}
+.tobj .objtxt{margin:6px 0 10px;font-size:.95rem;line-height:1.42;color:var(--ink)}
+.tobj .btn{width:100%;min-height:54px;font-size:1.05rem}
 .ttile:hover{filter:brightness(.94)}
 .ttile:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
 .ttile .lico{min-height:52px}
