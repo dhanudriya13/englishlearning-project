@@ -32,6 +32,16 @@ function preloadLesson(id){
   h.preload(out);
 }
 
+/* match-the-pairs always comes last in the question list (keeps its relative
+   order if there is more than one); other steps keep their original order. */
+function orderSteps(steps){
+  var rest = [], matches = [];
+  steps.forEach(function(s, i){
+    (s && s.type === 'match' ? matches : rest).push({ex:s, si:i});
+  });
+  return rest.concat(matches);
+}
+
 /* ================= frame ================= */
 lesson.open = function(id){
   var t = h.$('toast'); if (t && t.parentNode) t.parentNode.removeChild(t);
@@ -39,7 +49,7 @@ lesson.open = function(id){
   preloadLesson(id);
   run = {
     id:id, L:L,
-    queue: L.steps.map(function(s,i){ return {ex:s, si:i}; }),
+    queue: orderSteps(L.steps),
     solved:0,
     attempts:{}, misses:0, points:0, firstTry:0,
     phase:'q', fb:null, spokeAnswer:false, ended:false

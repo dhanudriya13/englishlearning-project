@@ -103,6 +103,28 @@ function badgesPanel(x){
   }).join('');
 }
 
+/* ---------- rocket progress: a friendly "how far you've flown" ---------- */
+function rocketPanel(x){
+  var p = pct(x.done, x.total);
+  var shipP = Math.min(Math.max(p, 4), 96); /* keep the rocket inside the track */
+  var msg = p >= 100 ? h.t('rocketDone')
+          : p >= 75  ? h.t('rocketAlmost')
+          : p > 0    ? h.t('rocketGo')
+          : h.t('rocketReady');
+  var label = h.tf('of',{a:x.done, b:x.total}) + ' (' + p + '%)';
+  return '<div class="panel rocket-panel">'
+    + '<h2>'+CAL.ico('rocket',24,true)+' '+h.esc(h.t('rocketTitle'))+'</h2>'
+    + '<div class="rocket-wrap">'
+    +   '<div class="rocket-track" role="img" aria-label="'+h.esc(h.t('rocketTitle')+': '+label)+'">'
+    +     '<span class="rocket-fill" style="width:'+p+'%"></span>'
+    +     '<span class="rocket-ship" style="left:'+shipP+'%"><span class="rocket-bob">'+CAL.ico('rocket',40,true)+'</span></span>'
+    +   '</div>'
+    +   '<span class="rocket-goal" aria-hidden="true">'+CAL.ico('star',28,true)+'</span>'
+    + '</div>'
+    + '<p class="note">'+CAL.ico('leaf',18,true)+' '+h.esc(msg)+' <span class="rocket-count">'+h.esc(label)+'</span></p>'
+    + '</div>';
+}
+
 /* ---------- screen ---------- */
 progress.render = function(){
   shell.updateBar();
@@ -133,6 +155,7 @@ progress.render = function(){
     + '</div>'
     + (hasAny ? '' :
         '<div class="progress-note">'+CAL.ico('leaf',22,true)+' '+h.esc(h.t('statsEmpty'))+'</div>')
+    + rocketPanel(x)
     + '<div class="statgrid" role="list" aria-label="'+h.esc(h.t('tabProgress'))+'">'+cards+'</div>'
     + weekPanel()
     + chaptersPanel()

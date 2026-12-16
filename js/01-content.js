@@ -694,6 +694,11 @@ D.T = {
   /* ---- Progress & statistics screen ---- */
   progressIntro:['Your learning journey, day by day','Perjalanan belajarmu, hari demi hari'],
   statsEmpty: ['Play a lesson and your stars will grow here!','Mainkan pelajaran dan bintangmu akan bertambah di sini!'],
+  rocketTitle:['My rocket progress','Progres roketku'],
+  rocketReady:['Ready for takeoff! Play a lesson to lift off.','Siap meluncur! Mainkan pelajaran untuk terbang.'],
+  rocketGo:   ['Great flying! Keep going!','Terbang hebat! Terus semangat!'],
+  rocketAlmost:['Almost at the stars!','Hampir sampai bintang!'],
+  rocketDone: ['You reached the stars! Amazing!','Kamu sampai bintang! Luar biasa!'],
   statStars:  ['Stars earned','Bintang terkumpul'],
   statDays:   ['Days played','Hari bermain'],
   statStreak: ['Day streak','Hari beruntun'],

@@ -871,6 +871,32 @@ select{
 .wday{font-weight:700;font-size:.82rem;color:var(--ink-2)}
 .wcol.today .wday{color:var(--ink);background:var(--gold-t);border-radius:8px;padding:0 6px}
 
+/* rocket progress: a little rocket flies along the lesson journey */
+.rocket-wrap{display:flex;align-items:flex-end;gap:10px;margin:10px 0 6px;padding-top:34px}
+.rocket-track{
+  position:relative;flex:1;min-width:0;height:22px;
+  background:var(--grey-t);border:var(--bw) solid var(--ink);border-radius:999px;
+  overflow:visible;
+}
+.rocket-fill{
+  position:absolute;left:0;top:0;bottom:0;min-width:0;max-width:100%;
+  background:linear-gradient(90deg,#7fd7ff 0%,#6fd89a 55%,#ffd45e 100%);
+  border-radius:999px;
+  transition:width .6s ease;
+}
+.rocket-ship{
+  position:absolute;bottom:10px;transform:translateX(-50%);
+  line-height:0;filter:drop-shadow(0 3px 1px rgba(36,59,83,.12));
+  pointer-events:none;
+}
+.rocket-bob{display:inline-block;animation:rocketBob 2.4s ease-in-out infinite;transform-origin:50% 80%}
+.rocket-goal{flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:-2px}
+.rocket-count{font-weight:700;color:var(--ink);white-space:nowrap}
+@keyframes rocketBob{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-5px) rotate(2deg)}
+}
+
 /* chapter progress bars */
 .chaprow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:2px solid var(--line)}
 .chaprow:last-child{border-bottom:0}
@@ -1696,6 +1722,11 @@ D.T = {
   /* ---- Progress & statistics screen ---- */
   progressIntro:['Your learning journey, day by day','Perjalanan belajarmu, hari demi hari'],
   statsEmpty: ['Play a lesson and your stars will grow here!','Mainkan pelajaran dan bintangmu akan bertambah di sini!'],
+  rocketTitle:['My rocket progress','Progres roketku'],
+  rocketReady:['Ready for takeoff! Play a lesson to lift off.','Siap meluncur! Mainkan pelajaran untuk terbang.'],
+  rocketGo:   ['Great flying! Keep going!','Terbang hebat! Terus semangat!'],
+  rocketAlmost:['Almost at the stars!','Hampir sampai bintang!'],
+  rocketDone: ['You reached the stars! Amazing!','Kamu sampai bintang! Luar biasa!'],
   statStars:  ['Stars earned','Bintang terkumpul'],
   statDays:   ['Days played','Hari bermain'],
   statStreak: ['Day streak','Hari beruntun'],
@@ -1992,6 +2023,10 @@ var ICONS = {
         '<rect x="42" y="14" width="12" height="40" rx="3" fill="#f2b300" '+INK+'/>',
   crown:'<path d="M12 46l4-26 16 12L44 18l4 28z" fill="#f2b300" '+INK+'/>'+
         '<rect x="12" y="46" width="40" height="8" rx="3" fill="#ffd43b" '+INK+'/>',
+  rocket:'<path d="M32 6c-9 9-13 20-13 32 0 4 1 8 3 12h20c2-4 3-8 3-12 0-12-4-23-13-32z" fill="#ff8787" '+INK+'/>'+
+        '<circle cx="32" cy="28" r="6" fill="#e7f5ff" '+INK+'/>'+
+        '<path d="M19 41 8 52l13-5M45 41l10 11-13-5" fill="#ffd43b" '+INK+'/>'+
+        '<path d="M26 50c2 5 4 8 6 11 2-3 4-6 6-11" fill="#ffa94d" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
   'eye-off':'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#edf2f6" '+INK+'/>'+
       '<circle cx="32" cy="32" r="7" fill="#c3d0dc" '+INK+'/>'+
       '<path d="M12 12l40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
@@ -2037,7 +2072,7 @@ var LABELS = {
   close:'close', speaker:'speaker', 'speaker-off':'speaker off', leaf:'calm leaf',
   path:'winding learning path', gear:'settings', retry:'try again', bulb:'hint', back:'back arrow', home:'home',
   eye:'eye', 'eye-off':'eye with a slash', shop:'shopping bag', mic:'microphone',
-  chart:'bar chart', crown:'crown',
+  chart:'bar chart', crown:'crown', rocket:'rocket',
   lion:'lion', elephant:'elephant', rabbit:'rabbit'
 };
 
@@ -3126,6 +3161,16 @@ function preloadLesson(id){
   h.preload(out);
 }
 
+/* match-the-pairs always comes last in the question list (keeps its relative
+   order if there is more than one); other steps keep their original order. */
+function orderSteps(steps){
+  var rest = [], matches = [];
+  steps.forEach(function(s, i){
+    (s && s.type === 'match' ? matches : rest).push({ex:s, si:i});
+  });
+  return rest.concat(matches);
+}
+
 /* ================= frame ================= */
 lesson.open = function(id){
   var t = h.$('toast'); if (t && t.parentNode) t.parentNode.removeChild(t);
@@ -3133,7 +3178,7 @@ lesson.open = function(id){
   preloadLesson(id);
   run = {
     id:id, L:L,
-    queue: L.steps.map(function(s,i){ return {ex:s, si:i}; }),
+    queue: orderSteps(L.steps),
     solved:0,
     attempts:{}, misses:0, points:0, firstTry:0,
     phase:'q', fb:null, spokeAnswer:false, ended:false
@@ -4678,6 +4723,28 @@ function badgesPanel(x){
   }).join('');
 }
 
+/* ---------- rocket progress: a friendly "how far you've flown" ---------- */
+function rocketPanel(x){
+  var p = pct(x.done, x.total);
+  var shipP = Math.min(Math.max(p, 4), 96); /* keep the rocket inside the track */
+  var msg = p >= 100 ? h.t('rocketDone')
+          : p >= 75  ? h.t('rocketAlmost')
+          : p > 0    ? h.t('rocketGo')
+          : h.t('rocketReady');
+  var label = h.tf('of',{a:x.done, b:x.total}) + ' (' + p + '%)';
+  return '<div class="panel rocket-panel">'
+    + '<h2>'+CAL.ico('rocket',24,true)+' '+h.esc(h.t('rocketTitle'))+'</h2>'
+    + '<div class="rocket-wrap">'
+    +   '<div class="rocket-track" role="img" aria-label="'+h.esc(h.t('rocketTitle')+': '+label)+'">'
+    +     '<span class="rocket-fill" style="width:'+p+'%"></span>'
+    +     '<span class="rocket-ship" style="left:'+shipP+'%"><span class="rocket-bob">'+CAL.ico('rocket',40,true)+'</span></span>'
+    +   '</div>'
+    +   '<span class="rocket-goal" aria-hidden="true">'+CAL.ico('star',28,true)+'</span>'
+    + '</div>'
+    + '<p class="note">'+CAL.ico('leaf',18,true)+' '+h.esc(msg)+' <span class="rocket-count">'+h.esc(label)+'</span></p>'
+    + '</div>';
+}
+
 /* ---------- screen ---------- */
 progress.render = function(){
   shell.updateBar();
@@ -4708,6 +4775,7 @@ progress.render = function(){
     + '</div>'
     + (hasAny ? '' :
         '<div class="progress-note">'+CAL.ico('leaf',22,true)+' '+h.esc(h.t('statsEmpty'))+'</div>')
+    + rocketPanel(x)
     + '<div class="statgrid" role="list" aria-label="'+h.esc(h.t('tabProgress'))+'">'+cards+'</div>'
     + weekPanel()
     + chaptersPanel()

@@ -538,6 +538,32 @@ select{
 .wday{font-weight:700;font-size:.82rem;color:var(--ink-2)}
 .wcol.today .wday{color:var(--ink);background:var(--gold-t);border-radius:8px;padding:0 6px}
 
+/* rocket progress: a little rocket flies along the lesson journey */
+.rocket-wrap{display:flex;align-items:flex-end;gap:10px;margin:10px 0 6px;padding-top:34px}
+.rocket-track{
+  position:relative;flex:1;min-width:0;height:22px;
+  background:var(--grey-t);border:var(--bw) solid var(--ink);border-radius:999px;
+  overflow:visible;
+}
+.rocket-fill{
+  position:absolute;left:0;top:0;bottom:0;min-width:0;max-width:100%;
+  background:linear-gradient(90deg,#7fd7ff 0%,#6fd89a 55%,#ffd45e 100%);
+  border-radius:999px;
+  transition:width .6s ease;
+}
+.rocket-ship{
+  position:absolute;bottom:10px;transform:translateX(-50%);
+  line-height:0;filter:drop-shadow(0 3px 1px rgba(36,59,83,.12));
+  pointer-events:none;
+}
+.rocket-bob{display:inline-block;animation:rocketBob 2.4s ease-in-out infinite;transform-origin:50% 80%}
+.rocket-goal{flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:-2px}
+.rocket-count{font-weight:700;color:var(--ink);white-space:nowrap}
+@keyframes rocketBob{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-5px) rotate(2deg)}
+}
+
 /* chapter progress bars */
 .chaprow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:2px solid var(--line)}
 .chaprow:last-child{border-bottom:0}

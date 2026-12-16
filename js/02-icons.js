@@ -224,6 +224,10 @@ var ICONS = {
         '<rect x="42" y="14" width="12" height="40" rx="3" fill="#f2b300" '+INK+'/>',
   crown:'<path d="M12 46l4-26 16 12L44 18l4 28z" fill="#f2b300" '+INK+'/>'+
         '<rect x="12" y="46" width="40" height="8" rx="3" fill="#ffd43b" '+INK+'/>',
+  rocket:'<path d="M32 6c-9 9-13 20-13 32 0 4 1 8 3 12h20c2-4 3-8 3-12 0-12-4-23-13-32z" fill="#ff8787" '+INK+'/>'+
+        '<circle cx="32" cy="28" r="6" fill="#e7f5ff" '+INK+'/>'+
+        '<path d="M19 41 8 52l13-5M45 41l10 11-13-5" fill="#ffd43b" '+INK+'/>'+
+        '<path d="M26 50c2 5 4 8 6 11 2-3 4-6 6-11" fill="#ffa94d" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
   'eye-off':'<path d="M6 32q13-15 26-15t26 15q-13 15-26 15T6 32z" fill="#edf2f6" '+INK+'/>'+
       '<circle cx="32" cy="32" r="7" fill="#c3d0dc" '+INK+'/>'+
       '<path d="M12 12l40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
@@ -269,7 +273,7 @@ var LABELS = {
   close:'close', speaker:'speaker', 'speaker-off':'speaker off', leaf:'calm leaf',
   path:'winding learning path', gear:'settings', retry:'try again', bulb:'hint', back:'back arrow', home:'home',
   eye:'eye', 'eye-off':'eye with a slash', shop:'shopping bag', mic:'microphone',
-  chart:'bar chart', crown:'crown',
+  chart:'bar chart', crown:'crown', rocket:'rocket',
   lion:'lion', elephant:'elephant', rabbit:'rabbit'
 };
 
