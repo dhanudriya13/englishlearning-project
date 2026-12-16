@@ -20,7 +20,7 @@ async function answerCurrent(page, { wrong = false } = {}){
   return page.evaluate(({ wrong }) => {
     const run = CAL.lesson._debug();
     if (!run) return 'closed';
-    const ex = run.queue[0].ex;
+    const ex = run.current.ex;
     const q = document.getElementById('plStage');
     const click = el => el && el.click();
     const texts = Array.from(q.querySelectorAll('.opts .opt'));
@@ -316,6 +316,120 @@ async function run(){
   ok(after === starsNow, 'stars survive reload (' + after + ')');
   ok(await page.evaluate(() => document.body.classList.contains('theme-sunset')), 'bought theme survives reload');
   await ctx.close();
+
+  /* ============ PHASE 1b: Back / Next arrows inside a lesson ============ */
+  {
+    const nctx = await browser.newContext({ viewport:{ width:360, height:740 } });
+    const np = await nctx.newPage();
+    const nerrs = [];
+    np.on('console', m => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) nerrs.push(m.text()); });
+    np.on('pageerror', e => nerrs.push('pageerror: ' + String(e)));
+    await np.goto(URL);
+    await np.waitForTimeout(600);
+    await np.click('#tabbar .tab:nth-child(2)');
+    await np.click('.node.current');
+    await np.waitForSelector('#plStage .opt');
+
+    /* arrows present, sized for little fingers, Back off at the start */
+    ok(await np.locator('#plPrev').count() === 1 && await np.locator('#plNext').count() === 1,
+       'lesson shows Back and Next arrows');
+    ok(await np.locator('#plPrev:disabled').count() === 1, 'Back is disabled on the first question');
+    ok(await np.evaluate(() => {
+      const p = document.getElementById('plPrev').getBoundingClientRect();
+      const n = document.getElementById('plNext').getBoundingClientRect();
+      return p.width >= 60 && p.height >= 60 && n.width >= 60 && n.height >= 60;
+    }), 'both arrows are at least 60x60');
+    ok(await np.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+       'no horizontal overflow with the arrows at 360px');
+    await np.screenshot({ path: OUT + '/14-nav-360.png' });
+
+    /* answer question 1 correctly, then go Back to it */
+    await answerCurrent(np);
+    await checkAndContinue(np);
+    ok(await np.evaluate(() => CAL.lesson._debug().solved) === 1, 'first question counted as solved');
+    await np.click('#plPrev');
+    ok(await np.evaluate(() => CAL.lesson._debug().idx) === 0, 'Back returns to the previous question');
+    ok(await np.locator('#plCheck:disabled').count() === 1, 'revisited question starts fresh (CHECK disabled)');
+
+    /* practice round, correct: praise but no stars and no progress change */
+    const ptsBefore = await np.evaluate(() => CAL.lesson._debug().points);
+    await answerCurrent(np);
+    await np.click('#plCheck');
+    await np.waitForSelector('#plFb:not([hidden])');
+    ok(await np.evaluate(() => /\+\s*\d/.test(document.querySelector('.pl-fb').textContent)) === false,
+       'practice round shows no +stars line');
+    ok(await np.evaluate(() => CAL.lesson._debug().points) === ptsBefore, 'practice round earns no points');
+    ok(await np.evaluate(() => CAL.lesson._debug().solved) === 1, 'practice round does not change progress');
+    await np.click('#fbCont');
+    ok(await np.evaluate(() => CAL.lesson._debug().idx) === 1, 'Continue returns to the pending questions');
+
+    /* practice round, wrong: gentle panel, but nothing counts against the lesson */
+    await np.click('#plPrev');
+    await answerCurrent(np, { wrong:true });
+    await np.click('#plCheck');
+    await np.waitForSelector('#plFb:not([hidden])');
+    ok(await np.evaluate(() => document.querySelector('.pl-fb').classList.contains('wrong')),
+       'practice miss still shows the gentle orange panel');
+    ok(await np.evaluate(() => CAL.lesson._debug().misses) === 0, 'practice miss does not count against the lesson');
+    ok(await np.evaluate(() => CAL.lesson._debug().points) === ptsBefore, 'practice miss costs no points');
+    await np.click('#fbCont');
+    ok(await np.evaluate(() => CAL.lesson._debug().idx) === 1, 'back to the pending questions after practice');
+
+    /* Next walks forward, Back walks back */
+    await np.click('#plNext');
+    ok(await np.evaluate(() => CAL.lesson._debug().idx) === 2, 'Next moves to the following question');
+    await np.click('#plPrev');
+    ok(await np.evaluate(() => CAL.lesson._debug().idx) === 1, 'Back returns again');
+
+    /* the arrows are real buttons: focus + Enter work */
+    await np.evaluate(() => document.getElementById('plNext').focus());
+    await np.keyboard.press('Enter');
+    ok(await np.evaluate(() => CAL.lesson._debug().idx) === 2, 'Enter on Next steps forward');
+    await np.evaluate(() => document.getElementById('plPrev').focus());
+    await np.keyboard.press('Enter');
+    ok(await np.evaluate(() => CAL.lesson._debug().idx) === 1, 'Enter on Back steps back');
+
+    /* skip to the end; with questions still pending, Next brings them home */
+    let g = 0;
+    while (g++ < 50 && await np.evaluate(() => {
+      const r = CAL.lesson._debug();
+      return r && r.phase === 'q' && r.idx < r.items.length - 1;
+    })){ await np.click('#plNext'); }
+    ok(await np.evaluate(() => { const r = CAL.lesson._debug(); return r.idx === r.items.length - 1; }),
+       'Next reaches the last question');
+    ok(await np.evaluate(() => !document.getElementById('plNext').disabled),
+       'Next offered at the end while a question is still pending');
+    await np.click('#plNext');
+    ok(await np.evaluate(() => {
+      const r = CAL.lesson._debug();
+      return r.idx < r.items.length - 1 && !r.done[r.items[r.idx].si];
+    }), 'from the end, Next jumps back to a pending question');
+
+    /* the lesson still finishes, unharmed, at full stars */
+    let nsteps = 0;
+    while (nsteps < 40){
+      nsteps++;
+      const ph = await np.evaluate(() => {
+        const r = CAL.lesson._debug();
+        if (!r) return 'closed';
+        return r.phase === 'celeb' ? 'celeb' : 'q';
+      });
+      if (ph !== 'q') break;
+      const kind = await answerCurrent(np);
+      if (kind === 'story' || kind === 'activity' || kind === 'match-none'){ await np.waitForTimeout(300); continue; }
+      if (await np.locator('#plCheck:enabled').count()) await np.click('#plCheck');
+      await np.waitForSelector('#plFb:not([hidden])');
+      await np.click('#fbCont');
+    }
+    ok(nsteps < 40, 'lesson completes after free navigation (steps=' + nsteps + ')');
+    ok(await np.locator('.cele').count() === 1, 'celebration shown after navigating');
+    ok(await np.locator('.cele-stars .cs.on').count() === 3,
+       'practice rounds cost nothing: still a 3-star finish');
+    ok(await np.locator('#plPrev, #plNext').count() === 0, 'no arrows on the celebration screen');
+    await np.screenshot({ path: OUT + '/15-nav-celebrate-360.png' });
+    ok(nerrs.length === 0, 'no console errors in navigation flow: ' + JSON.stringify(nerrs));
+    await nctx.close();
+  }
 
   /* ============ PHASE 2: 1280px + keyboard-only ============ */
   ctx = await browser.newContext({ viewport:{ width:1280, height:860 } });

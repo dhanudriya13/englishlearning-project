@@ -26,7 +26,7 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
     const ph = await p.evaluate(() => { const r=CAL.lesson._debug(); return r ? r.phase : 'closed'; });
     if (ph !== 'q') break;
     const want = await p.evaluate(() => {
-      const ex = CAL.lesson._debug().queue[0].ex;
+      const ex = CAL.lesson._debug().current.ex;
       const corr = ex.options.find(o=>o.ok).text;
       const els = Array.from(document.querySelectorAll('.opts .opt'));
       return els.findIndex(e => e.textContent.includes(corr)) + 1;
@@ -54,7 +54,7 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
   await p.click('.node.current');
   await p.waitForSelector('.opts .opt');
   await p.evaluate(() => {
-    const ex = CAL.lesson._debug().queue[0].ex;
+    const ex = CAL.lesson._debug().current.ex;
     const wrong = ex.options.find(o=>!o.ok).text;
     Array.from(document.querySelectorAll('.opts .opt')).find(x=>x.textContent.includes(wrong)).click();
   });
@@ -64,10 +64,16 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
   await p.screenshot({ path: OUT + '/40-fb-wrong-360.png' });
   ok(await p.evaluate(() => document.querySelector('.pl-fb').classList.contains('wrong')), 'wrong panel uses the soft orange style');
   ok(await p.evaluate(() => document.querySelector('.pl-fb').textContent.includes('Good try')), 'wrong panel says Good try');
-  const qlenBefore = await p.evaluate(() => CAL.lesson._debug().queue.length);
   const nSteps = await p.evaluate(() => CAL.D.LESSONS.ord1.steps.length);
+  const afterWrong = await p.evaluate(() => {
+    const r = CAL.lesson._debug();
+    return { solved: r.solved, pending: r.items.filter(i => !r.done[i.si]).length };
+  });
   await p.click('#fbCont');
-  ok(qlenBefore === nSteps + 1, 'wrong exercise was re-queued at the end (queue=' + qlenBefore + ')');
+  const idxAfter = await p.evaluate(() => CAL.lesson._debug().idx);
+  ok(afterWrong.solved === 0 && afterWrong.pending === nSteps,
+     'wrong answer stays pending for the gentle retry (pending=' + afterWrong.pending + ')');
+  ok(idxAfter === 1, 'Continue moves on to the next question (idx=' + idxAfter + ')');
   ok(errs.length === 0, 'no console errors in wrong flow: ' + JSON.stringify(errs));
   await p.close();
 
@@ -142,7 +148,7 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
     return !!pop && pop.hidden;
   }), 'bunny pop-up hidden while the question is up');
   await p.evaluate(() => {
-    const ex = CAL.lesson._debug().queue[0].ex;
+    const ex = CAL.lesson._debug().current.ex;
     const wrong = ex.options.find(o=>!o.ok).text;
     Array.from(document.querySelectorAll('.opts .opt')).find(x=>x.textContent.includes(wrong)).click();
   });
@@ -177,7 +183,7 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
   /* next question answered correctly -> confetti burst around the bunny */
   await p.waitForSelector('.opts .opt');
   await p.evaluate(() => {
-    const ex = CAL.lesson._debug().queue[0].ex;
+    const ex = CAL.lesson._debug().current.ex;
     const corr = ex.options.find(o=>o.ok).text;
     Array.from(document.querySelectorAll('.opts .opt')).find(x=>x.textContent.includes(corr)).click();
   });
@@ -247,7 +253,9 @@ const ok = (c,l)=>{ console.log((c?'PASS  ':'FAIL  ')+l); if(!c) failures.push(l
   await p.waitForSelector('.opts .opt');
   await p.evaluate(() => {
     const run = CAL.lesson._debug();
-    run.queue = [{ ex: run.L.steps.find(s => s.type === 'say'), si: 0 }];
+    const say = run.L.steps.find(s => s.type === 'say');
+    run.items = [{ ex: say, si: run.L.steps.indexOf(say) }];
+    run.idx = 0; run.done = {}; run.solved = 0;
     CAL.lesson.redraw();
     window.__wrongSfx = 0;
     const ow = CAL.sfx.wrong, ot = CAL.sfx.tryagain;

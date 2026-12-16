@@ -3,6 +3,8 @@
    - one exercise per screen, thick progress bar, X asks before leaving
    - CHECK (disabled until answered) → feedback panel slides up
    - wrong answers come back at the END of the lesson as a gentle retry
+   - Back / Next arrows step between questions: free movement both ways,
+     and revisiting an answered question is practice only (no new stars)
    - every finish is a celebration; stars are never taken away */
 (function(CAL){
 'use strict';
@@ -11,7 +13,7 @@ var lesson = CAL.lesson = {};
 
 var run = null;
 
-function denom(){ return run.solved + run.queue.length; }
+function denom(){ return run.items.length; }
 function pct(){ var d = denom(); return d ? Math.round(run.solved / d * 100) : 0; }
 
 /* warm the voice clips this lesson is about to speak */
@@ -49,7 +51,9 @@ lesson.open = function(id){
   preloadLesson(id);
   run = {
     id:id, L:L,
-    queue: orderSteps(L.steps),
+    items: orderSteps(L.steps),   /* every question, in a stable order */
+    idx: 0,                       /* the one currently on screen */
+    done: {},                     /* si -> true once answered correctly */
     solved:0,
     attempts:{}, misses:0, points:0, firstTry:0,
     phase:'q', fb:null, spokeAnswer:false, ended:false
@@ -113,7 +117,7 @@ function renderStep(){
   hideBunnyPop();
   var st = h.$('plStage');
   st.innerHTML = '';
-  var item = run.queue[0];
+  var item = run.items[run.idx];
   var ctx = {
     finish: function(correct){ grade(correct); },
     announce: shell.announce
@@ -121,28 +125,31 @@ function renderStep(){
   var ctl = CAL.ex.mount(item.ex, st, ctx);
   run.ctl = ctl;
   run.current = item;
+  run.checkBtn = null;            /* only a CHECK step owns the button */
 
   /* progress */
   h.$('plFill').style.width = pct() + '%';
   h.$('plBar').setAttribute('aria-valuenow', String(pct()));
   h.$('plCount').textContent = run.solved + '/' + denom();
 
-  /* footer */
+  /* footer: Back arrow | main action | Next arrow */
   var fi = h.$('plFootInner');
   fi.innerHTML = '';
+  run.prevBtn = mkNav(fi, 'prev');
   if (ctl.kind === 'story'){
-    mkBtn(fi, 'btn primary big', ctl.goLabel || h.t('storyGo'), function(){ run.solved++; advance(); }, 'plGo');
+    mkBtn(fi, 'btn primary big', ctl.goLabel || h.t('storyGo'), function(){ markDone(run.current); advance(); }, 'plGo');
   } else if (ctl.kind === 'activity'){
     /* the activity's own button (inside the stage) calls ctx.finish */
-    fi.innerHTML = '<p style="margin:0;color:var(--ink-2)">'+h.esc(h.t('activityNote'))+'</p>';
+    fi.insertAdjacentHTML('beforeend', '<p style="margin:0;color:var(--ink-2)">'+h.esc(h.t('activityNote'))+'</p>');
   } else if (ctl.auto){
-    fi.innerHTML = '<p style="margin:0;color:var(--ink-2)">'+h.esc(ctl.hintLine || '')+'</p>';
+    fi.insertAdjacentHTML('beforeend', '<p style="margin:0;color:var(--ink-2)">'+h.esc(ctl.hintLine || '')+'</p>');
   } else {
     run.checkBtn = mkBtn(fi, 'btn primary big', h.t('check'), onCheck, 'plCheck');
     run.checkBtn.disabled = true;
     if (ctl.ready) run.checkBtn.disabled = !ctl.ready();
     if (ctl.onSelect) ctl.onSelect(function(ok){ run.checkBtn.disabled = !ok; });
   }
+  run.nextBtn = mkNav(fi, 'next');
 
   if (ctl.focusFirst) { var f = st.querySelector(ctl.focusFirst); if (f) f.focus(); }
   else st.focus({preventScroll:true});
@@ -156,6 +163,61 @@ function mkBtn(parent, cls, label, fn, id){
   parent.appendChild(b);
   return b;
 }
+/* Back / Next arrows flanking the main action (>=60px targets, aria-labelled,
+   native <button>s so Tab + Enter work; the next arrow is the back chevron
+   flipped in CSS). */
+function mkNav(parent, dir){
+  var next = dir === 'next';
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'btn nav' + (next ? ' nx' : '');
+  b.id = next ? 'plNext' : 'plPrev';
+  b.setAttribute('aria-label', h.esc(h.t(next ? 'next' : 'back')));
+  b.innerHTML = CAL.ico('back', 26, true);
+  b.disabled = next ? !canNext() : !canPrev();
+  b.addEventListener('click', next ? goNext : goPrev);
+  parent.appendChild(b);
+  return b;
+}
+
+/* ================= Back / Next: move freely between questions =================
+   Next walks forward (or, on the last question, jumps to anything still
+   pending so skipped questions always come home before the celebration);
+   Back walks back through seen questions. Answering an already-finished
+   question again is practice only — grade() gives feedback but no stars. */
+function firstPending(){
+  for (var i = 0; i < run.items.length; i++){
+    if (!run.done[run.items[i].si]) return i;
+  }
+  return -1;
+}
+function canPrev(){ return run.phase === 'q' && h.$('plFb').hidden && run.idx > 0; }
+function canNext(){
+  if (run.phase !== 'q' || !h.$('plFb').hidden) return false;
+  if (run.idx < run.items.length - 1) return true;
+  var t = firstPending();
+  return t >= 0 && t !== run.idx;    /* at the end only while a pending question exists elsewhere */
+}
+function goPrev(){ if (!canPrev()) return; CAL.sfx.tap(); run.idx--; renderStep(); }
+function goNext(){
+  if (!canNext()) return;
+  CAL.sfx.tap();
+  run.idx = (run.idx < run.items.length - 1) ? run.idx + 1 : firstPending();
+  renderStep();
+}
+function markDone(item){
+  if (run.done[item.si]) return;
+  run.done[item.si] = true;
+  run.solved++;
+}
+/* the next question to work on after finishing one: forward first, then
+   anything still pending behind us (missed or skipped come back at the end) */
+function nextPending(from){
+  var items = run.items, i;
+  for (i = from + 1; i < items.length; i++) if (!run.done[items[i].si]) return i;
+  for (i = 0; i <= from; i++) if (!run.done[items[i].si]) return i;
+  return -1;
+}
 
 /* ================= grading + feedback ================= */
 function onCheck(){
@@ -164,22 +226,29 @@ function onCheck(){
 }
 function grade(correct){
   var item = run.current, si = item.si;
-  h.trackAnswer(correct);                              /* lifetime + daily stats */
-  run.attempts[si] = (run.attempts[si] || 0) + 1;
-  if (correct){
-    var pts = run.attempts[si] === 1 ? 2 : 1;
-    run.points += pts;
-    if (run.attempts[si] === 1) run.firstTry++;
-    run.lastPts = pts;
-    CAL.sfx.correct();
-  } else {
-    run.misses++;
-    run.queue.push({ex:item.ex, si:si});   /* practice again at the end */
+  var review = !!run.done[si];        /* already finished once: practice only */
+  if (review){
+    /* gentle feedback, but no stars, no stats and no un-doing progress —
+       tapping Back and Next can never farm rewards or lose lesson stars */
     run.lastPts = 0;
-    CAL.sfx.tryagain();
+    if (correct) CAL.sfx.correct(); else CAL.sfx.tryagain();
+  } else {
+    h.trackAnswer(correct);                              /* lifetime + daily stats */
+    run.attempts[si] = (run.attempts[si] || 0) + 1;
+    if (correct){
+      var pts = run.attempts[si] === 1 ? 2 : 1;
+      run.points += pts;
+      if (run.attempts[si] === 1) run.firstTry++;
+      run.lastPts = pts;
+      markDone(item);
+      CAL.sfx.correct();
+    } else {
+      run.misses++;
+      run.lastPts = 0;
+      CAL.sfx.tryagain();
+    }
   }
-  run.solved++;
-  showFeedback(correct);
+  showFeedback(correct, review);
 }
 /* Cali pops up BIG in the middle of the question area on feedback —
    she lives in the question section, not in the bottom panel. */
@@ -218,11 +287,12 @@ function hideBunnyPop(){
   var st = h.$('plStage'); if (st) st.classList.remove('bunny-on');
 }
 function advance(){
-  run.queue.shift();
   h.$('plFb').hidden = true;
   hideBunnyPop();
   h.stopSpeech();
-  if (!run.queue.length) { celebrate(); return; }
+  var t = nextPending(run.idx);
+  if (t < 0){ celebrate(); return; }   /* every question is finished */
+  run.idx = t;
   renderStep();
 }
 function fbContinue(){
@@ -230,7 +300,7 @@ function fbContinue(){
   advance();
 }
 
-function showFeedback(correct){
+function showFeedback(correct, review){
   var fb = h.$('plFb');
   var ctl = run.ctl;
   var praise = h.praise();
@@ -238,14 +308,18 @@ function showFeedback(correct){
   var hint = ctl.hintText ? ctl.hintText() : '';
   var sayAns = ctl.answerSay || ans.replace(/<[^>]+>/g,'');
 
+  /* practice rounds never show (or grant) a star */
+  var starSpan = (correct && !review)
+    ? ' <span style="color:var(--gold-d)">+'+run.lastPts+' '+h.esc(h.t('stars'))+'</span>' : '';
   var head = correct
-    ? CAL.ico('check-badge',34,true)+' '+h.esc(praise) + ' <span style="color:var(--gold-d)">+'+run.lastPts+' '+h.esc(h.t('stars'))+'</span>'
+    ? CAL.ico('check-badge',34,true)+' '+h.esc(praise) + starSpan
     : CAL.ico('retry',30,true)+' '+h.esc(h.t('goodTry'));
   var ansLine = '<div class="fb-ans">'+CAL.ico(correct?'star':'bulb',22,true)
     + '<span>'+(correct ? '' : h.esc(h.t('answerIs'))+': ')+'<span class="ans">'+ans+'</span></span>'
     + '<button class="mini" id="fbHear" type="button" aria-label="'+h.esc(h.t('hear'))+'">'+CAL.ico('speaker',22,true)+'</button></div>';
   var hintLine = (!correct && hint) ? '<p class="fb-hint">'+CAL.ico('leaf',20,true)+'<span>'+h.esc(hint)+'</span></p>' : '';
-  var retryLine = correct ? '' : '<p class="fb-hint">'+CAL.ico('path',20,true)+'<span>'+h.esc(h.t('retryNote'))+'</span></p>';
+  /* a finished question never "comes back" — it is already done */
+  var retryLine = (correct || review) ? '' : '<p class="fb-hint">'+CAL.ico('path',20,true)+'<span>'+h.esc(h.t('retryNote'))+'</span></p>';
 
   fb.className = 'pl-fb' + (correct ? '' : ' wrong');
   fb.setAttribute('role','status');
@@ -253,6 +327,9 @@ function showFeedback(correct){
     + ansLine + hintLine + retryLine + '</div>'
     + '<button class="btn big '+(correct?'primary':'warn')+'" id="fbCont" type="button">'+h.esc(h.t('cont'))+'</button></div>';
   fb.hidden = false;
+  /* the arrows live under the panel while it is up */
+  if (run.prevBtn) run.prevBtn.disabled = true;
+  if (run.nextBtn) run.nextBtn.disabled = true;
   showBunnyPop(correct);
   if (correct) bunnyConfetti();
 

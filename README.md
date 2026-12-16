@@ -53,7 +53,7 @@ js/02b-voicemap.js  GENERATED exact-text → clip-id map for the recorded voice 
 js/03-core.js       state, storage, voice (MP3-first + speechSynthesis fallback), Web Audio UI sounds
 js/04-shell.js      top bar, bottom tabs / sidebar, router, confirm dialog, toast, confetti
 js/05-path.js       Quiz tab: winding unit path with locked / current / done nodes
-js/06-lesson.js     lesson player: progress, retry-at-end queue, feedback, celebration
+js/06-lesson.js     lesson player: Back/Next question navigation, progress, retry-at-end, feedback, celebration
 js/07-exercises.js  the five exercise kinds (choice, match, build, gap, listen)
 js/08-rewards.js    sticker book
 js/09-settings.js   profiles, sound/calm/language, voice speed + fallback voice, teacher "unlock all", reset
@@ -242,7 +242,10 @@ Vercel never calls the ElevenLabs API.
 - No timers/lives/loss anywhere; wrong answers come back at the end of the lesson as practice.
 - One task per screen; touch targets ≥ 60px; works at 360px wide with no horizontal scroll.
 - Full keyboard support: `Enter` checks/continues, `1-3` pick options, `Esc` asks to leave,
-  `←`/`→` flip Learn cards.
+  `←`/`→` flip Learn cards, `Tab` + `Enter` drive the lesson's Back/Next arrows.
+- During a quiz you can step between questions with **Back** / **Next** arrows: revisiting an
+  answered question is practice only (no new stars), and skipped questions come back before the
+  lesson ends.
 - Visible focus rings, ARIA labels, `aria-live` feedback; every cue also has an icon + text.
 - `prefers-reduced-motion` and Calm mode disable all animation and confetti (Calm = none at all).
 - Speech (read-aloud) and UI sounds are optional: the app is fully usable without them.
