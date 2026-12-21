@@ -92,12 +92,12 @@ async function run(){
     await page0.evaluate(() => CAL.topics.render());
     ok(await page0.evaluate(() => document.body.classList.contains('picking')), 'body.picking set while picking');
     ok(await page0.evaluate(() => getComputedStyle(document.getElementById('tabbar')).display === 'none'), 'tab bar hidden on picker');
-    ok(await page0.locator('.ttile').count() === 7, 'seven topic tiles on picker');
+    ok(await page0.locator('.ttile').count() === 8, 'eight topic tiles on picker');
     ok(await page0.locator('.ttile.soon').count() === 2, 'two coming-soon tiles');
     ok((await page0.locator('.ttile.soon').count()) >= 0 && await page0.locator('.soon-pill').count() === 2,
        'coming-soon tiles carry a visible pill');
-    ok(await page0.locator('.tpick').count() === 5, 'five selectable topics with objective dropdowns');
-    ok(await page0.locator('.tpick .tobj[hidden]').count() === 5, 'objective dropdowns start closed');
+    ok(await page0.locator('.tpick').count() === 6, 'six selectable topics with objective dropdowns');
+    ok(await page0.locator('.tpick .tobj[hidden]').count() === 6, 'objective dropdowns start closed');
     ok(await page0.evaluate(() => CAL.D.TOPICS.filter(t => !t.soon).every(t => t.obj && t.obj[0] && t.obj[1])),
        'every topic has an English and Indonesian learning objective');
     await page0.screenshot({ path: OUT + '/00-picker-360.png' });
@@ -126,7 +126,7 @@ async function run(){
 
     await page0.click('#pickChip');
     ok(await page0.evaluate(() => document.body.classList.contains('picking')), 'Topics chip returns to picker');
-    ok(await page0.locator('.ttile').count() === 7, 'picker visible after Topics chip');
+    ok(await page0.locator('.ttile').count() === 8, 'picker visible after Topics chip');
 
     const saved = await page0.evaluate(() => {
       try { return JSON.parse(localStorage.getItem('cal_prefs')).topic; } catch(e){ return null; }
@@ -182,6 +182,88 @@ async function run(){
       await page0.waitForSelector('.node');
       ok(await page0.locator('.node').count() === 1, t.id + ' quiz shows its single lesson');
     }
+
+    /* Letter Brush: 26 Learn cards A–Z + one brush-tracing activity in order */
+    await page0.click('#pickChip');
+    await page0.waitForSelector('.ttile');
+    await page0.click('[data-topic="letters"].ttile');
+    ok(await page0.locator('#tobj-letters:not([hidden])').count() === 1
+       && (await page0.locator('#tobj-letters .objtxt').innerText()).length > 20,
+       'letters learning objective dropdown shown');
+    await page0.click('#btnCalm');                 /* calm mode: Show me is instant */
+    await page0.click('[data-start-topic="letters"]');
+    await page0.waitForSelector('.ltile');
+    ok(await page0.locator('.ltile').count() === 1, 'letters topic lists its learn set');
+    await page0.click('.ltile');
+    await page0.waitForSelector('.card .word');
+    ok(await page0.evaluate(() => document.querySelector('.card .word').textContent) === 'Aa',
+       'letters first card is Aa');
+    await page0.waitForFunction(() => {
+      const img = document.querySelector('.cardpic.realpic img');
+      return !!img && img.complete && img.naturalWidth > 0;
+    });
+    ok(await page0.evaluate(() => {
+      const img = document.querySelector('.cardpic.realpic img');
+      return !!img && img.getAttribute('src') === 'assets/letters/a-apple.jpg'
+        && document.querySelector('.letterphon .ipapill').textContent === '/æ/'
+        && document.querySelector('.letterphon .objword').textContent === 'Apple'
+        && document.querySelector('.card .sent').textContent === 'A is for Apple.';
+    }), 'letters first card shows real apple photo, phonetics and example word');
+    ok(await page0.evaluate(() => /of 26/.test(document.getElementById('pageTitle').textContent)),
+       'letters card set has 26 cards (A–Z)');
+    await page0.click('#nextBtn');
+    await page0.waitForTimeout(100);
+    ok(await page0.evaluate(() => document.querySelector('.card .word').textContent) === 'Bb',
+       'letters second card is Bb');
+    await page0.click('#tabbar .tab:nth-child(2)');   /* Quiz */
+    await page0.waitForSelector('.node');
+    ok(await page0.locator('.node').count() === 1, 'letters quiz shows its single lesson');
+    await page0.click('.node.current');
+    await page0.waitForSelector('#lbRoot');
+    ok((await page0.locator('#lbPrompt').innerText()).includes('Paint A and a'),
+       'Letter Brush opens on letter A');
+    ok(await page0.locator('#plActivity:disabled').count() === 1,
+       'Letter Brush waits for tracing before Next letter');
+    /* real brush strokes across the board trace the letter and enable Next */
+    const lbBox = await page0.locator('#lbInk').boundingBox();
+    for (let row = 0; row < 6; row++){
+      const y = lbBox.y + lbBox.height * (0.24 + row * 0.105);
+      const xa = lbBox.x + lbBox.width * (row % 2 ? 0.84 : 0.16);
+      const xb = lbBox.x + lbBox.width * (row % 2 ? 0.16 : 0.84);
+      await page0.mouse.move(xa, y);
+      await page0.mouse.down();
+      await page0.mouse.move(xb, y, { steps: 12 });
+      await page0.mouse.up();
+    }
+    await page0.waitForTimeout(80);
+    ok(await page0.locator('#plActivity:enabled').count() === 1
+       && (await page0.locator('#lbStatus').innerText()).includes('Beautiful painting'),
+       'painting with the brush completes letter A');
+    await page0.click('#plActivity');
+    await page0.waitForTimeout(50);
+    let ordered = true, allEnabled = true;
+    for (let k = 1; k < 26; k++){
+      const U = String.fromCharCode(65 + k), L = String.fromCharCode(97 + k);
+      const prompt = await page0.locator('#lbPrompt').innerText();
+      if (!prompt.includes('Paint ' + U + ' and ' + L)) ordered = false;
+      await page0.click('#lbShow');               /* instant in calm mode */
+      await page0.waitForTimeout(30);
+      if (await page0.locator('#plActivity:disabled').count()) allEnabled = false;
+      await page0.click('#plActivity');
+      if (k < 25) await page0.waitForTimeout(30);
+    }
+    ok(ordered, 'Letter Brush walks through B to Z alphabetically');
+    ok(allEnabled, 'Show me completes each letter and enables Next letter');
+    ok((await page0.locator('#plActivity').innerText()) === 'Finish',
+       'last letter turns Next letter into Finish');
+    await page0.waitForSelector('#plFb:not([hidden])');
+    await page0.click('#fbCont');
+    await page0.waitForSelector('.cele');
+    ok(await page0.locator('.cele').count() === 1, 'Letter Brush celebration shown');
+    await page0.click('#plDone');
+    await page0.waitForSelector('.node.done');
+    ok(await page0.locator('.node.done').getAttribute('data-lesson') === 'letters1',
+       'Letter Brush lesson marked done on the path');
     await ctx0.close();
   }
 
@@ -542,12 +624,19 @@ async function run(){
   await page.evaluate(() => document.querySelector('.node.current').focus());
   await page.keyboard.press('Enter');
   await page.waitForSelector('#plStage');
-  /* number keys select options, Enter checks/continues */
+  /* number keys select options, Enter checks/continues (pick the right one:
+     option cards are shuffled, so "1" is not always the correct answer) */
   await page.evaluate(() => document.activeElement.blur());
-  await page.keyboard.press('1');
+  const key = await page.evaluate(() => {
+    const ex = CAL.lesson._debug().current.ex;
+    const corr = ex.options.find(o => o.ok).text;
+    return Array.from(document.querySelectorAll('.opts .opt'))
+      .findIndex(b => b.textContent.includes(corr)) + 1;
+  });
+  await page.keyboard.press(String(key));
   await page.waitForTimeout(120);
   const enabled = await page.evaluate(() => !document.getElementById('plCheck').disabled);
-  ok(enabled, 'keyboard "1" selects an option and enables CHECK');
+  ok(enabled, 'number key selects an option and enables CHECK');
   await page.keyboard.press('Enter');
   await page.waitForSelector('#plFb:not([hidden])');
   await page.screenshot({ path: OUT + '/11-feedback-1280.png' });

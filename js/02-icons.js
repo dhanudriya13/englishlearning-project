@@ -154,6 +154,17 @@ var ICONS = {
           '<path d="M32 18v34" fill="none" '+INK+'/>'+
           '<path d="M17 28q10 5 10 14M47 28q-10 5-10 14" fill="none" '+INK+'/>',
 
+  /* Letter Brush (Letter Brush topic): a paintbrush painting the letter A */
+  letterbrush:'<text x="23" y="46" font-size="36" text-anchor="middle" fill="#a5d8ff" stroke="currentColor" stroke-width="3" stroke-linejoin="round" font-family="Fredoka,sans-serif" font-weight="700">A</text>'+
+              '<path d="M34 55c7-1 13 1 19 5" fill="none" stroke="#4c8df6" stroke-width="5" stroke-linecap="round"/>'+
+              '<path d="M39 45L54 17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>'+
+              '<path d="M51 11l10 6-5 10-9-6z" fill="#ff9f43" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'+
+              '<path d="M39 45c-5 1-8 4-9 10 6 1 10-1 13-5z" fill="#f783ac" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>',
+  brush:'<path d="M11 53c8-4 16-2 22 4" fill="none" stroke="#4c8df6" stroke-width="5" stroke-linecap="round"/>'+
+        '<path d="M27 42L51 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>'+
+        '<path d="M48 8l10 8-7 9-10-8z" fill="#ff9f43" '+INK+'/>'+
+        '<path d="M27 42q-9 1-13 11 9 4 17-2z" fill="#f783ac" '+INK+'/>',
+
   /* lessons, tabs & UI */
   badge1:'<rect x="6" y="16" width="52" height="32" rx="8" fill="#a5d8ff" '+INK+'/>'+
          '<text x="32" y="39" font-size="19" text-anchor="middle" fill="#243b53" stroke="none" font-family="Fredoka,sans-serif" font-weight="700">1-10</text>',
@@ -271,6 +282,7 @@ var LABELS = {
   hobbies:'ball', reading:'open book', singing:'microphone with a music note',
   drawing:'pencil drawing a line', swimming:'swimmer in water',
   carrot:'carrot', tomato:'tomato', corn:'corn cob', cabbage:'cabbage',
+  letterbrush:'letter A with a paintbrush', brush:'paintbrush',
   lock:'closed lock', 'lock-open':'open lock', cake:'birthday cake',
   balloon:'balloon', tap:'calendar with pointer', onin:'box with heart inside and star on top',
   star:'star', 'star-soft':'empty star', check:'check mark',

@@ -67,6 +67,7 @@ js/07-exercises.js  the five exercise kinds (choice, match, build, gap, listen)
 js/08-rewards.js    sticker book
 js/09-settings.js   profiles, sound/calm/language, voice speed + fallback voice, teacher "unlock all", reset
 js/10-birthday.js   My Birthday activity
+js/10-letterbrush.js Letter Brush activity: paint the alphabet A–Z with a finger, mouse or stylus
 js/11-learn.js      Learn tab: unscored study cards (PRD §4.3) with a "Try the quiz" bridge
 js/12-store.js      Store: spend stars on color/seasonal themes and Cali hats (voluntary, nothing lost)
 js/13-topics.js     topic picker (first screen): choose a topic, then Learn / Quiz show only that topic
@@ -103,9 +104,14 @@ Topics are data too, in `D.TOPICS` (`js/01-content.js`). Each topic:
 `D.TOPIC_DEFAULT` (`'calendar'`) is the fallback when a saved topic is unknown or
 still `soon:true`. The real topics are **My Calendar**, **Colors** (Red, Blue, Yellow,
 Green — from `colors.pdf`), **My Family** (Father, Mother, Brother, Sister — `family.pdf`),
-**Hobbies** (Reading, Singing, Drawing, Swimming — `hobbies.pdf`) and **Vegetables**
-(Carrot, Tomato, Corn, Cabbage — `vegetables.pdf`) — each with one Learn card set
-(4 cards) and one Quiz lesson. The current topic's unit list lives in `h.topicUnits()`, its Learn
+**Hobbies** (Reading, Singing, Drawing, Swimming — `hobbies.pdf`), **Vegetables**
+(Carrot, Tomato, Corn, Cabbage — `vegetables.pdf`) and **Letter Brush** (paint the
+whole alphabet A–Z in order on an easel with a finger, mouse or stylus — 26 Learn
+cards plus one interactive painting lesson with colour choices). Each Letter Brush
+Learn card shows a real object photo, the letter pair, its phonics sound and the
+example word (for example `Aa · /æ/ · Apple`). The photos live in
+`assets/letters/` with sources listed in `assets/letters/CREDITS.md`. The
+letter/example lines use the browser fallback voice until clips are recorded. The current topic's unit list lives in `h.topicUnits()`, its Learn
 card sets in `h.topicCards()`, its name in `h.topicName()`, and `h.topic()` resolves the
 saved id safely. To add a topic: create its lessons (in `D.UNITS`) and card sets (in
 `D.CARD_TOPICS`), then add a `D.TOPICS` entry listing those ids — the picker tile appears

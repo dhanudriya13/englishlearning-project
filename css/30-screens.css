@@ -549,6 +549,105 @@ select{
 .bdaycard .sent{font-size:1.3rem;margin:10px 0 0;overflow-wrap:anywhere}
 .bdaycard .sent b{background:var(--gold-t);padding:0 4px;border-radius:6px}
 
+/* ================= letter brush activity ================= */
+.lb{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.lb-head{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.lb-head .bunny{width:40px!important}
+.lb-headtx{min-width:0;text-align:left}
+.lb-title{
+  font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.28rem;line-height:1.15;
+  margin:0;display:flex;align-items:center;gap:5px;
+}
+.lb-sub{margin:1px 0 0;color:var(--ink-2);font-size:.86rem;line-height:1.2}
+.lb-strip{
+  display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;
+  width:100%;max-width:400px;margin:1px auto 0;
+}
+.lb-step{
+  display:flex;align-items:center;justify-content:center;min-height:21px;
+  border:2px solid var(--line);border-radius:6px;background:var(--paper);
+  color:var(--ink-2);font-family:'Fredoka',sans-serif;font-weight:600;font-size:.74rem;
+  transition:background var(--t-fast) ease,transform var(--t-fast) var(--spring);
+}
+.lb-step.done{background:var(--green-t);border-color:var(--green-d);color:var(--green-d)}
+.lb-step.cur{background:var(--orange);border-color:var(--ink);color:var(--ink);box-shadow:0 2px 0 var(--ink);transform:translateY(-1px)}
+.lb-prompt{
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.24rem;
+  text-align:center;margin:2px 0 0;
+}
+.lb-word{margin:0;font-size:1rem}
+/* the board sits in a little wooden painting easel with two stubby legs */
+.lb-easel{
+  position:relative;isolation:isolate;width:100%;max-width:308px;padding:7px;
+  background:linear-gradient(180deg,#edc48f,#d89f62);
+  border:var(--bw) solid var(--ink);border-radius:18px;
+  box-shadow:0 var(--edge) 0 var(--ink);margin-bottom:11px;
+}
+.lb-easel::before,.lb-easel::after{
+  content:"";position:absolute;bottom:-14px;width:13px;height:19px;z-index:-1;
+  background:#c48a50;border:3px solid var(--ink);border-top:0;border-radius:0 0 6px 6px;
+}
+.lb-easel::before{left:31px;transform:rotate(4deg)}
+.lb-easel::after{right:31px;transform:rotate(-4deg)}
+.lb-board{
+  position:relative;width:100%;aspect-ratio:9/7;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(255,212,59,.13), transparent 38%),
+    radial-gradient(circle at 84% 84%, rgba(76,141,246,.10), transparent 40%),
+    #fffdf7;
+  border:3px solid var(--ink);border-radius:11px;
+  box-shadow:0 3px 0 rgba(36,59,83,.28);overflow:hidden;touch-action:none;
+  transition:border-color var(--t) ease,box-shadow var(--t) ease;
+}
+.lb-board canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lb-board #lbInk{
+  touch-action:none;cursor:crosshair;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.lb-board.done{border-color:var(--green-d);box-shadow:0 3px 0 var(--green-d)}
+.lb-palette{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;width:100%;margin:1px 0}
+.lb-paint{
+  width:44px;height:44px;padding:0;border-radius:50%;position:relative;cursor:pointer;
+  background:var(--pc);border:3px solid var(--ink);box-shadow:0 3px 0 rgba(36,59,83,.32);
+  transition:transform var(--t-fast) var(--spring),box-shadow var(--t-fast) ease;
+}
+.lb-paint:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(36,59,83,.32)}
+.lb-paint[aria-pressed="true"]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink);transform:translateY(-2px)}
+.lb-paint[aria-pressed="true"]::after{
+  content:"";position:absolute;left:50%;top:50%;width:10px;height:6px;
+  border-left:3px solid #fff;border-bottom:3px solid #fff;
+  transform:translate(-50%,-62%) rotate(-45deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));
+}
+.lb-status{min-height:24px;margin:0;text-align:center;font-weight:600;color:var(--ink-2);font-size:.92rem}
+.lb-status.ok{color:var(--green-d)}
+.lb-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%}
+.lb-tools .btn{flex:1 1 90px;min-height:52px;padding:8px 6px;gap:5px;font-size:.92rem;white-space:nowrap}
+
+/* alphabet Learn card: letter, real object photo, phonics and example word */
+.cardpic.letterpic{
+  font-family:'Fredoka',sans-serif;font-weight:700;font-size:5.4rem;line-height:1;
+  color:var(--ink);letter-spacing:2px;padding:0 10px 4px;
+  text-shadow:3px 3px 0 rgba(255,255,255,.6);
+  border-bottom:5px dotted var(--ink);
+}
+.card-letter .band{padding:14px 12px 12px}
+.cardpic.realpic{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:min(150px,44vw);aspect-ratio:1/1;padding:6px;
+  background:#fff;border:var(--bw) solid var(--ink);border-radius:18px;
+  box-shadow:0 4px 0 rgba(36,59,83,.25);overflow:hidden;
+}
+.cardpic.realpic img{width:100%;height:100%;object-fit:contain;display:block;border-radius:12px}
+.card .sub.letterphon{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-style:normal;font-weight:600;margin-top:2px;
+}
+.letterphon .ipapill{
+  font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.2;
+  background:var(--gold-t);border:2px solid var(--ink);border-radius:999px;padding:2px 12px;
+}
+.letterphon .objword{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.35rem}
+
 /* ================= progress & statistics ================= */
 /* stat cards: one big friendly number each, tinted like the rest of the app */
 .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}

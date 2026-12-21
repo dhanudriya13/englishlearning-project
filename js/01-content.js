@@ -9,7 +9,7 @@
      match    — tap matching pairs (4th <-> fourth)
      build    — tap letter/word tiles to build a word or sentence
      gap      — fill the blank with in/on
-     activity — special full-screen activity (My Birthday)
+     activity — special full-screen activity (My Birthday, Letter Brush)
 
    Every answerable step has: say (en-GB read-aloud), a correct option,
    and a hint shown in the gentle "Good try!" panel. */
@@ -55,6 +55,54 @@ D.PRAISE = ['Great job!','Well done!','You got it!','Wow, super!','Nice one!','A
 /* Gentle "not yet" lines (kind "tryagain"). Same rule: encourage, never
    discourage — these replace any wording that sounds like a correction. */
 D.RETRY = ['Good try! Let\u2019s look again.','Nice try! Listen one more time.','Almost there! Try another one.','Take your time. Tap the speaker to hear it.','That\u2019s okay. Have another go!','So close! Think about it one more time.'];
+
+/* ================= Letter Brush: alphabet practice A–Z =================
+   One entry per letter, always in alphabetical order. `u`/`l` are the
+   uppercase/lowercase forms the child traces; `word` is the friendly
+   example shown on the Learn card and read by the Hear it button. */
+D.LETTERS = [
+  {u:'A', l:'a', word:'Apple',    phon:'/æ/',  img:'assets/letters/a-apple.jpg'},
+  {u:'B', l:'b', word:'Ball',     phon:'/b/',  img:'assets/letters/b-ball.jpg'},
+  {u:'C', l:'c', word:'Cat',      phon:'/k/',  img:'assets/letters/c-cat.jpg'},
+  {u:'D', l:'d', word:'Dog',      phon:'/d/',  img:'assets/letters/d-dog.jpg'},
+  {u:'E', l:'e', word:'Egg',      phon:'/e/',  img:'assets/letters/e-egg.jpg'},
+  {u:'F', l:'f', word:'Fish',     phon:'/f/',  img:'assets/letters/f-fish.jpg'},
+  {u:'G', l:'g', word:'Grapes',   phon:'/ɡ/',  img:'assets/letters/g-grapes.jpg'},
+  {u:'H', l:'h', word:'Hat',      phon:'/h/',  img:'assets/letters/h-hat.jpg'},
+  {u:'I', l:'i', word:'Igloo',    phon:'/ɪ/',  img:'assets/letters/i-igloo.jpg'},
+  {u:'J', l:'j', word:'Jam',      phon:'/dʒ/', img:'assets/letters/j-jam.jpg'},
+  {u:'K', l:'k', word:'Kite',     phon:'/k/',  img:'assets/letters/k-kite.jpg'},
+  {u:'L', l:'l', word:'Leaf',     phon:'/l/',  img:'assets/letters/l-leaf.jpg'},
+  {u:'M', l:'m', word:'Moon',     phon:'/m/',  img:'assets/letters/m-moon.jpg'},
+  {u:'N', l:'n', word:'Nest',     phon:'/n/',  img:'assets/letters/n-nest.jpg'},
+  {u:'O', l:'o', word:'Orange',   phon:'/ɒ/',  img:'assets/letters/o-orange.jpg'},
+  {u:'P', l:'p', word:'Pumpkin',  phon:'/p/',  img:'assets/letters/p-pumpkin.jpg'},
+  {u:'Q', l:'q', word:'Quilt',    phon:'/kw/', img:'assets/letters/q-quilt.jpg'},
+  {u:'R', l:'r', word:'Rainbow',  phon:'/r/',  img:'assets/letters/r-rainbow.jpg'},
+  {u:'S', l:'s', word:'Sun',      phon:'/s/',  img:'assets/letters/s-sun.jpg'},
+  {u:'T', l:'t', word:'Tulip',    phon:'/t/',  img:'assets/letters/t-tulip.jpg'},
+  {u:'U', l:'u', word:'Umbrella', phon:'/ʌ/',  img:'assets/letters/u-umbrella.jpg'},
+  {u:'V', l:'v', word:'Van',      phon:'/v/',  img:'assets/letters/v-van.jpg'},
+  {u:'W', l:'w', word:'Water',    phon:'/w/',  img:'assets/letters/w-water.jpg'},
+  {u:'X', l:'x', word:'Xylophone',phon:'/z/',  img:'assets/letters/x-xylophone.jpg'},
+  {u:'Y', l:'y', word:'Yo-yo',    phon:'/j/',  img:'assets/letters/y-yoyo.jpg'},
+  {u:'Z', l:'z', word:'Zebra',    phon:'/z/',  img:'assets/letters/z-zebra.jpg'}
+];
+D.letterPhrase = function(x){ return x.u + '. ' + x.u + ' is for ' + x.word + '.'; };
+D.letterCards = function(){
+  return D.LETTERS.map(function(x){
+    return {
+      letter:x.u,
+      word:x.word,
+      phon:x.phon,
+      img:x.img,
+      big:x.u + x.l,
+      sub:x.phon + ' · ' + x.word,
+      sent:x.u + ' is for ' + x.word + '.',
+      say:D.letterPhrase(x)
+    };
+  });
+};
 
 D.STORY_TEXT  = "Today is 6th April. It is Mala's 9th birthday. We put up balloons. We sing Happy Birthday. Our teacher gives her a cake. Mala is happy!";
 D.THANKS_TEXT = 'Thanksgiving is in November. It is a family day. We eat turkey. We say thank you. Children help in the kitchen.';
@@ -218,7 +266,8 @@ D.UNITS = [
   {id:'colors',hue:'h-gold',  nm:['Colors','Warna'],                 ico:'colors', lessons:['colors1']},
   {id:'fam',  hue:'h-gold',   nm:['My Family','Keluargaku'], ico:'heart',   lessons:['fam1']},
   {id:'hob',  hue:'h-blue',   nm:['Hobbies','Hobi'],          ico:'hobbies', lessons:['hob1']},
-  {id:'veg',  hue:'h-green',  nm:['Vegetables','Sayuran'],    ico:'carrot',  lessons:['veg1']}
+  {id:'veg',  hue:'h-green',  nm:['Vegetables','Sayuran'],    ico:'carrot',  lessons:['veg1']},
+  {id:'letters', hue:'h-orange', nm:['Letter Brush','Kuas Huruf'], ico:'letterbrush', lessons:['letters1']}
 ];
 
 D.LESSONS = {
@@ -458,7 +507,11 @@ D.LESSONS = {
         say:'Which one is cabbage?',
         options:[{text:'Carrot', icon:'carrot'},{text:'Corn', icon:'corn'},{text:'Cabbage', ok:true, icon:'cabbage'}],
         hint:{k:'hintDay', v:{i:'Kubis', a:'cabbage'}} }
-    ]}
+    ]},
+
+  /* --- Letter Brush: paint the alphabet A–Z in order with a paintbrush --- */
+  letters1:{ unit:'letters', hue:'h-orange', ico:'letterbrush', nm:['Alphabet A–Z','Alfabet A–Z'],
+    steps:[ {type:'activity', act:'letterbrush'} ]}
 };
 
 D.ordinalCards = function(from,to){
@@ -519,7 +572,9 @@ D.CARD_TOPICS = [
       {pic:'tomato',  big:'Tomato',  sub:'Bahasa: Tomat',  sent:'The tomato is red.',    say:'Tomato. The tomato is red.'},
       {pic:'corn',    big:'Corn',    sub:'Bahasa: Jagung', sent:'The corn is yellow.',   say:'Corn. The corn is yellow.'},
       {pic:'cabbage', big:'Cabbage', sub:'Bahasa: Kubis',  sent:'The cabbage is green.', say:'Cabbage. The cabbage is green.'}
-    ]}
+    ]},
+  {id:'letters', ico:'letterbrush', hue:'h-orange', coff:7, nm:['Alphabet A–Z','Alfabet A–Z'], quiz:'letters1',
+    cards:D.letterCards()}
 ];
 
 /* flat path order = unlock order */
@@ -533,6 +588,13 @@ D.ORDER = D.UNITS.reduce(function(acc,u){ return acc.concat(u.lessons); },[]);
    Extra topics are pure data: add one here and it appears on the picker —
    no UI code changes needed once its units/cards exist. */
 D.TOPICS = [
+  { id:'letters', hue:'h-orange', ico:'letterbrush', coff:7,
+    nm:['Letter Brush','Kuas Huruf'],
+    dsc:['Paint letters A to Z in order','Lukis huruf A sampai Z berurutan'],
+    obj:['Paint all 26 letters of the alphabet in order, A to Z, with a paintbrush using a finger, mouse or stylus.',
+         'Melukis ke-26 huruf alfabet secara berurutan, A sampai Z, dengan kuas cat memakai jari, mouse, atau stylus.'],
+    units:['letters'],
+    cards:['letters'] },
   { id:'calendar', hue:'h-blue',   ico:'calendar', coff:0,
     nm:['My Calendar','Kalender Saya'],
     dsc:['Days, months and birthdays','Hari, bulan, dan ulang tahun'],
@@ -668,6 +730,24 @@ D.T = {
   storyRead:  ['Read the story. Take your time.','Baca ceritanya. Santai ya.'],
   storyGo:    ['I am ready!','Aku siap!'],
   activityNote:['Make your card, read it out, then press the green button.','Buat kartumu, bacakan, lalu tekan tombol hijau.'],
+  /* ---- Letter Brush activity ---- */
+  lbTitle:    ['Letter Brush','Kuas Huruf'],
+  lbSay:      ['Letter Brush. Paint the letters from A to Z.','Kuas Huruf. Lukis huruf dari A sampai Z.'],
+  lbNote:     ['Paint A to Z with your finger or mouse.','Lukis A sampai Z dengan jari atau mouse.'],
+  lbPrompt:   ['Paint {a} and {b}','Lukis {a} dan {b}'],
+  lbWord:     ['{a} is for {w}','{a} untuk {w}'],
+  lbStatusStart:['Paint {a} with your finger or mouse!','Lukis {a} dengan jari atau mouse!'],
+  lbStatusDone:['Beautiful painting! Tap “{b}”.','Lukisan bagus! Ketuk “{b}”.'],
+  lbPaintColors:['Paint colours','Warna cat'],
+  lbColorAria:['Paint with {c}','Cat dengan {c}'],
+  lbShow:     ['Show me','Tunjukkan'],
+  lbClear:    ['Clear','Hapus'],
+  lbNextLetter:['Next letter','Huruf berikutnya'],
+  lbFinish:   ['Finish','Selesai'],
+  lbStep:     ['Letter {a} of 26','Huruf {a} dari 26'],
+  lbBoardAria:['Painting board for letter {a}. Draw with a finger, mouse or stylus.','Papan lukis huruf {a}. Gambar dengan jari, mouse, atau stylus.'],
+  lbDoneTitle:['A to Z!','A sampai Z!'],
+  lbDoneSay:  ['A to Z! You painted all the letters.','A sampai Z! Kamu sudah melukis semua huruf.'],
   iDidIt:     ['I did it!','Aku sudah!'],
   tapThe:     ['Tap the {a}.','Ketuk yang ke-{a}.'],
   caldate:    ['DATE','TANGGAL'],

@@ -57,7 +57,9 @@ learn.renderCard = function(autoSpeak){
   /* the toggle only governs translation lines ("Bahasa: …");
      content lines like the in/on rules are always visible */
   var isTr  = c.sub && /^Bahasa:/.test(c.sub);
-  var sub   = (c.sub && (!isTr || CAL.ui.showTr)) ? '<p class="sub">'+h.esc(c.sub)+'</p>' : '';
+  var sub   = c.letter && c.phon
+    ? '<p class="sub letterphon"><span class="ipapill">'+h.esc(c.phon)+'</span><span class="objword">'+h.esc(c.word)+'</span></p>'
+    : (c.sub && (!isTr || CAL.ui.showTr)) ? '<p class="sub">'+h.esc(c.sub)+'</p>' : '';
   var hasTr = t.cards.some(function(x){ return /^Bahasa:/.test(x.sub || ''); });
   var trBtn = hasTr
     ? '<button class="chip trbtn" id="trBtn" type="button" aria-pressed="'+CAL.ui.showTr+'" '
@@ -74,7 +76,11 @@ learn.renderCard = function(autoSpeak){
   var color = D.PASTELS[colorIdx];
   var deep  = D.PASTEL_DEEP[colorIdx];
   var photo = c.photo;
-  var picHtml = isBunnyNum
+  var picHtml = c.letter
+    ? (c.img
+        ? '<span class="cardpic realpic"><img src="'+h.esc(c.img)+'" alt="'+h.esc(c.word)+'" loading="eager" decoding="async"></span>'
+        : '<span class="cardpic letterpic" role="img" aria-label="'+h.esc(c.letter)+'">'+h.esc(c.letter)+'</span>')
+    : isBunnyNum
     ? CAL.numPhoto(c.n, 'cardpic numphoto', D.oForm(c.n))
     : isNum
       ? '<span class="cardpic">'+CAL.numBadge(c.shape||0, c.n, D.oSuffix(c.n), 164, color)+'</span>'
@@ -117,7 +123,7 @@ learn.renderCard = function(autoSpeak){
     +   trBtn
     + '</div>'
     + '<p class="progress" id="pageTitle" tabindex="-1">'+h.esc(h.tf('cardOf',{a:view.card+1,b:t.cards.length}))+'</p>'
-    + '<div class="card pop" style="background:'+color+'">'
+    + '<div class="card pop'+(c.letter ? ' card-letter' : '')+'" style="background:'+color+'">'
     +   '<div class="band" style="background:'+deep+'">'+picHtml+'</div>'
     +   '<div class="word">'+h.esc(c.big)+'</div>'+sub
     +   '<p class="sent">'+h.esc(c.sent)+'</p>'

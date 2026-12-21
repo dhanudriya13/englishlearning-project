@@ -475,7 +475,9 @@ ex.mount = function(exdata, stage, ctx){
     case 'gap':      return mkGap(exdata, root, ctx);
     case 'say':      return mkSay(exdata, root, ctx);
     case 'story':    return mkStory(exdata, root, ctx);
-    case 'activity': return CAL.birthday.mount(root, ctx);
+    case 'activity':
+      if (exdata.act === 'letterbrush' && CAL.letterbrush) return CAL.letterbrush.mount(root, ctx);
+      return CAL.birthday.mount(root, ctx);
     default:         return mkChoice(exdata, root, ctx, false);
   }
 };

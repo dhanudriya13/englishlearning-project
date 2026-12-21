@@ -26,7 +26,7 @@ function preloadLesson(id){
     if (st.target) out.push(st.target);
     if (st.pairs) st.pairs.forEach(function(p){ out.push(p.l); out.push(p.r); });
     if (st.type === 'gap' && st.sentence) out.push(st.sentence.replace('___', st.answer));
-    if (st.type === 'activity'){
+    if (st.type === 'activity' && st.act === 'birthday'){
       var bd = CAL.vars.birthday || {m:0, d:1};
       out.push('My birthday is in '+D.MONTHS[bd.m]+'. It is on the '+D.ORD[bd.d]+' of '+D.MONTHS[bd.m]+'.');
     }
@@ -139,8 +139,17 @@ function renderStep(){
   if (ctl.kind === 'story'){
     mkBtn(fi, 'btn primary big', ctl.goLabel || h.t('storyGo'), function(){ markDone(run.current); advance(); }, 'plGo');
   } else if (ctl.kind === 'activity'){
-    /* the activity's own button (inside the stage) calls ctx.finish */
-    fi.insertAdjacentHTML('beforeend', '<p style="margin:0;color:var(--ink-2)">'+h.esc(h.t('activityNote'))+'</p>');
+    /* the activity owns its flow: either it puts a primary button in the
+       footer (Letter Brush) or its own in-stage button calls ctx.finish (Birthday) */
+    if (ctl.footBtn){
+      run.actBtn = mkBtn(fi, 'btn primary big', h.esc(ctl.footBtn.label), function(){
+        if (run.actBtn.disabled) return;
+        ctl.footBtn.click();
+      }, 'plActivity');
+      run.actBtn.disabled = !!ctl.footBtn.disabled;
+    } else {
+      fi.insertAdjacentHTML('beforeend', '<p style="margin:0;color:var(--ink-2)">'+h.esc(ctl.note || h.t('activityNote'))+'</p>');
+    }
   } else if (ctl.auto){
     fi.insertAdjacentHTML('beforeend', '<p style="margin:0;color:var(--ink-2)">'+h.esc(ctl.hintLine || '')+'</p>');
   } else {
